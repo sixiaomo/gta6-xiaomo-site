@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'public/**'
+      - 'gta6.html'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
