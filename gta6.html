@@ -156,9 +156,35 @@ h2{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(26px,3.4vw,
 
 /* ===== 卡片 ===== */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.eng-cards{grid-template-columns:repeat(2,1fr);gap:18px}
-.eng-cards .card{padding:22px 24px}
-.eng-cards .card p{margin-top:11px}
+.eng4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.eng-card{
+  position:relative;display:flex;flex-direction:column;
+  padding:24px 20px 20px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.eng-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--ec,#8b5cf6),transparent);
+}
+.eng-card::after{
+  content:"";position:absolute;left:50%;top:-90px;width:240px;height:150px;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ec,#8b5cf6) 20%,transparent),transparent);
+}
+.eng-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16);box-shadow:0 26px 50px -34px rgba(0,0,0,.95)}
+.eng-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.eng-no{font-size:11px;letter-spacing:2.4px;color:rgba(255,255,255,.3);font-variant-numeric:tabular-nums}
+.eng-card h3{font-size:17px;font-weight:500;letter-spacing:.2px;line-height:1.35;margin-bottom:10px}
+.eng-card h3 small{display:block;margin-top:5px;font-size:11px;font-weight:400;letter-spacing:.5px;color:var(--dim)}
+.eng-card p{font-size:12.8px;line-height:1.78;color:#a6a6bb}
+.eng-card p b{color:#e8e4ff;font-weight:500}
+.eng-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.eng-meta span{
+  font-size:10.8px;letter-spacing:.2px;color:#b7b3cd;
+  border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:3px 8px;white-space:nowrap;
+}
 .card{
   background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;
@@ -248,6 +274,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
   .mp-grid{grid-template-columns:1fr;gap:32px}
   .dl-card{grid-template-columns:1fr;gap:26px;padding:26px}
   .shot-grid.three{grid-template-columns:1fr}
+  .eng4{grid-template-columns:1fr 1fr}
   .nav nav{display:none}
 }
 @media (max-width:640px){
@@ -256,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
   .stats-in{grid-template-columns:1fr 1fr}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
-  .cards,.shot-grid{grid-template-columns:1fr}
+  .cards,.shot-grid,.eng4{grid-template-columns:1fr}
   .live .live-state{display:none}
   .hero{min-height:auto}
   .hero-in{padding:88px 0 60px}
@@ -443,29 +470,30 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
       <h2>四套引擎，按你的显卡选</h2>
       <p class="sec-desc">同一个游戏目录，四套转译层。启动器里点一下换，不用改环境变量、不用重装。</p>
     </div>
-    <div class="cards">
-      <div class="card">
-        <div class="ico">◉</div>
-        <h3>Darner 5.4<span class="badge ok">正式</span></h3>
-        <p>做得最细的一条线：四档预设、<b>约 70 项画质开关</b>、上一局日志自检都在它上面。<b>默认就是它</b>，本机 RTX 5060 Ti 实测可跑。</p>
+    <div class="eng4">
+      <div class="eng-card" style="--ec:#8b5cf6">
+        <div class="eng-top"><span class="eng-no">01</span><span class="badge ok">正式</span></div>
+        <h3>Darner 5.4<small>默认引擎 · 最成熟的一条线</small></h3>
+        <p>四档预设、<b>约 70 项画质开关</b>、上一局日志自检都在它上面。本机 RTX 5060 Ti 实测可跑。</p>
+        <div class="eng-meta"><span>DX12 转译</span><span>画质 94 项</span><span>实测可跑</span></div>
       </div>
-      <div class="card">
-        <div class="ico">◈</div>
-        <h3>Victory-Neo<span class="badge ok">可用</span></h3>
-        <p>另一条独立实现的转译路线。和 Darner 共用同一份设置文件，<b>引擎键互斥</b>，切过去不会被上一套参数污染。本机实测能稳在 58 fps。</p>
+      <div class="eng-card" style="--ec:#22d3ee">
+        <div class="eng-top"><span class="eng-no">02</span><span class="badge ok">可用</span></div>
+        <h3>Victory-Neo<small>独立实现 · 与 Darner 互斥</small></h3>
+        <p>第二条独立转译路线，共用同一份设置文件，<b>引擎键互斥</b>，切过去不会被上一套参数污染。</p>
+        <div class="eng-meta"><span>DX12</span><span>实测 58 fps</span><span>共享存档</span></div>
       </div>
-      <div class="card">
-        <div class="ico">▣</div>
-        <h3>Mandy / Leonida<span class="badge beta">新接 · D3D12</span></h3>
-        <p>第四套，直接走 D3D12 的另一条实现路径，和前三套的转译思路完全不同。<b>键鼠照 GTA5 PC 布局</b>：WASD 走、IJKL 视角、左键开火、右键瞄准，键位由启动器从同一份 bindings.ini 转写过去，游戏里的按钮提示也切成键盘图标。<br />
-        要求 <b>D3D12\D3D12Core.dll</b>（Agility SDK，shader model 6.6），Win10 自带的只到 6.5，缺了起不来。画质由启动器写成环境变量（渲染比例 / DLSS 档 / 帧生成），存档和其他三套共用。</p>
+      <div class="eng-card" style="--ec:#e24bd0">
+        <div class="eng-top"><span class="eng-no">03</span><span class="badge beta">新接</span></div>
+        <h3>Mandy / Leonida<small>D3D12 原生 · 键鼠照 GTA5 布局</small></h3>
+        <p>第四条路线，直接走 D3D12。键位由启动器从 bindings.ini 转写，<b>游戏里的提示也切成键盘图标</b>。</p>
+        <div class="eng-meta"><span>D3D12</span><span>键鼠原生</span><span>需 Agility SDK</span></div>
       </div>
-      <div class="card">
-        <div class="ico">✦</div>
-        <h3>Vesper 0.9.2<span class="badge beta">内测 · AMD 专用</span></h3>
-        <p>上游 <b>monte-alt/vesper</b>，Rust 重写、走硬件光追。要求 <b>AMD Radeon RDNA2（RX 6000）及以上</b>。<br />
-        本机（N 卡）实测：1440p 约 <b>2 fps</b>、1080p 降采样 <b>8–9 fps</b>，<b>不代表 AMD 实机</b>。<br />
-        它目前<b>只有鼠标视角，没有 WASD 键盘移动</b>——要键盘玩得接手柄或键位映射工具。</p>
+      <div class="eng-card" style="--ec:#ffb547">
+        <div class="eng-top"><span class="eng-no">04</span><span class="badge beta">内测</span></div>
+        <h3>Vesper 0.9.2<small>Rust 重写 · 走硬件光追</small></h3>
+        <p>上游 monte-alt/vesper，要求 <b>AMD RDNA2 及以上</b>。本机 N 卡 1440p 约 2 fps，不代表 AMD 实机。</p>
+        <div class="eng-meta"><span>RDNA2+</span><span>光追</span><span>仅鼠标视角</span></div>
       </div>
     </div>
     <p class="mp-note">N 卡上跑 Vesper 会出现成批 compute 管线报错、显存吃紧，这是引擎自身路径问题，不是启动器 bug。想稳就先别在 N 卡上开它。</p>
