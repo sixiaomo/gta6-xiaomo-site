@@ -528,11 +528,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
           <li>在线人数、启动公告、意见反馈、自动检查更新、开机自启</li>
           <li>包内自带 D3D12、DLSS、FSR 运行库，解压即用，不用再补 dll</li>
         </ul>
-        <div class="dl-btns">
-          <button class="btn btn-main" id="dlBtn">↓ 下载整合包（166 MB）</button>
-          <a class="btn btn-ghost" href="https://pan.xunlei.com/s/VP4Jwgc9gR5AI8ZAOH85EhvRA1?pwd=5eek" target="_blank" rel="noopener">迅雷网盘备用</a>
+                <div class="dl-btns">
+          <a class="btn btn-main" id="dlBtn" href="https://github.com/sixiaomo/gta6-xiaomo-site/releases/download/v5.0.0/XiaomoLauncher5.0-full-20261205.zip">↓ 直链下载（166 MB）</a>
+          <a class="btn btn-ghost" href="https://pan.xunlei.com/s/VP4Jwgc9gR5AI8ZAOH85EhvRA1?pwd=5eek" target="_blank" rel="noopener">迅雷网盘</a>
+          <a class="btn btn-ghost" href="https://pan.quark.cn/s/361ecf74e1ff" target="_blank" rel="noopener">夸克网盘</a>
           <button class="btn btn-ghost" id="shaBtn">复制校验码</button>
         </div>
+        <p class="req" style="margin-top:10px">直链走 GitHub Releases，国内速度不稳时切迅雷 / 夸克；三个都是同一个 166.5 MB 整包，不用都下。</p>
         <p class="req">系统要求：Windows 10 1909 以上 / Windows 11 64 位 · 支持 DirectX 12 的显卡 · 建议 16 GB 内存 · 免装 .NET</p>
       </div>
       <div class="dl-info">
@@ -540,6 +542,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
           <dt>版本</dt><dd>5.0.0（2026-12-05）</dd>
           <dt>引擎</dt><dd>4 套，界面内切换</dd>
           <dt>整合包</dt><dd>166.5 MB，解压即用</dd>
+          <dt>包 SHA256</dt><dd class="mono">FCC6DBE25F09…</dd>
           <dt>启动器 exe</dt><dd>57.6 MB 单文件，免装 .NET</dd>
           <dt>exe SHA256</dt><dd class="mono">5CDD136FD1B5…</dd>
           <dt>在线更新</dt><dd>启动 8 秒后自动检查</dd>
@@ -620,8 +623,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 <script>
 (function () {
   var ONLINE_API = "https://xiaomo-launcher-d3fnx19n106399e8-1320062521.ap-shanghai.app.tcloudbase.com";
-  var SHA = "5CDD136FD1B5";
-  var DOWNLOAD_URL = "https://pan.quark.cn/s/361ecf74e1ff";
+  var SHA = "FCC6DBE25F09";
+  var DOWNLOAD_URL = "https://github.com/sixiaomo/gta6-xiaomo-site/releases/download/v5.0.0/XiaomoLauncher5.0-full-20261205.zip";
 
   var elNum = document.getElementById('liveNum');
   var elState = document.getElementById('liveState');
@@ -668,16 +671,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 
   document.getElementById('shaBtn').addEventListener('click', function () {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(SHA).then(function () { toast('已复制 SHA256 前 12 位：' + SHA); },
-        function () { toast('SHA256 前 12 位：' + SHA); });
+      navigator.clipboard.writeText(SHA).then(function () { toast('已复制整合包 SHA256 前 12 位：' + SHA); },
+        function () { toast('整合包 SHA256 前 12 位：' + SHA); });
     } else {
-      toast('SHA256 前 12 位：' + SHA);
+      toast('整合包 SHA256 前 12 位：' + SHA);
     }
   });
 
   document.getElementById('dlBtn').addEventListener('click', function () {
     if (DOWNLOAD_URL) { window.location.href = DOWNLOAD_URL; return; }
-    toast('直链没打开的话，复制页面下方的网盘地址，或核对校验码：' + SHA);
+    toast('直链没打开的话，用下面的迅雷或夸克网盘，校验码：' + SHA);
   });
 
 })();
