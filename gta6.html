@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>小寞启动器 V5.0 · 四引擎 GTA6 整合包</title>
-<meta name="description" content="小寞启动器 5.0：Darner 5.4 / Victory-Neo / Mandy·Leonida / Vesper 四套引擎收进一个窗口，57.96 MB 单文件，内含实机截图与在线更新。" />
+<meta name="description" content="小寞启动器 5.0：Darner 5.4 / Victory-Neo / Mandy·Leonida / Vesper 四套引擎收进一个窗口，166 MB 整合包解压即用，内置 D3D12、DLSS、FSR 运行库，免装 .NET。" />
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" />
 <style>
 :root{
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
     <h1>四套引擎<br /><em>一个窗口</em>搞定</h1>
     <p class="lead">选引擎、调画质、起游戏，全在一个界面里。GTA6 的四条转译路线收进同一套设置，<b>不用再改环境变量、不用再翻配置文件</b>。</p>
     <div class="hero-btns">
-      <a class="btn btn-main" href="#download">↓ 下载 V5.0（57.57 MB）</a>
+      <a class="btn btn-main" href="#download">↓ 下载 V5.0（整合包 166 MB）</a>
       <a class="btn btn-ghost" href="#shots">看实机截图</a>
     </div>
     <p class="shot-note">背景图是本机 RTX 5060 Ti 上跑出来的真实画面，只裁掉了引擎自己叠的帧率数字，未做合成。</p>
@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
     <div class="stat"><div class="k">V5.0</div><div class="l">启动器版本</div></div>
     <div class="stat"><div class="k">4<em>套</em></div><div class="l">可选引擎</div></div>
     <div class="stat"><div class="k">94<em>项</em></div><div class="l">画质开关（按引擎）</div></div>
-    <div class="stat"><div class="k">57.57<em>MB</em></div><div class="l">单文件，免装 .NET</div></div>
+    <div class="stat"><div class="k">166<em>MB</em></div><div class="l">整合包，四引擎全带</div></div>
   </div>
 </div>
 
@@ -535,15 +535,24 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
     <div class="sec-head">
       <div class="sec-tag">Download</div>
       <h2>下载 5.0</h2>
-      <p class="sec-desc">单个 exe，免装 .NET，双击就跑。引擎和游戏目录在设置里选一次，之后开机只用点启动。</p>
+      <p class="sec-desc">一个压缩包，解压就能用：启动器 + 四个引擎 + D3D12 / DLSS / FSR 运行库全在里面，免装 .NET。游戏目录在设置里选一次，之后开机只用点启动。</p>
     </div>
     <div class="dl-card">
       <div>
         <h3 class="dl-title">小寞启动器 <span>V5.0</span></h3>
-        <p class="dl-sub">单文件自包含 · Windows 64 位 · 四引擎（Darner 5.4 / Victory-Neo / Mandy·Leonida / Vesper）<br />
-        引擎 exe 与游戏本体需自备，启动器只负责选引擎、调画质、起进程。</p>
+        <p class="dl-sub">整合包 166 MB · Windows 64 位 · 四引擎（Darner 5.4 / Victory-Neo / Mandy·Leonida / Vesper）<br />
+        含 D3D12 Agility SDK、DLSS 帧生成与 DLSS-D、FSR3 帧生成运行库、修改器，只差游戏本体。</p>
+        <ul style="margin:14px 0 0;padding-left:18px;font-size:13px;line-height:1.95;color:inherit">
+          <li>引擎从 4.6 的单引擎 Darner 扩成四套可选，一个窗口里切换</li>
+          <li>画质页按引擎生成开关，引擎内 F1 改动自动同步回启动器</li>
+          <li>四引擎存档统一管理，支持导入导出与一键备份</li>
+          <li>键位窗双击改键，一键同步到四个引擎（含灵敏度）</li>
+          <li>在线人数、启动公告、意见反馈、自动检查更新、开机自启</li>
+          <li>包内自带 D3D12、DLSS、FSR 运行库，解压即用，不用再补 dll</li>
+        </ul>
         <div class="dl-btns">
-          <button class="btn btn-main" id="dlBtn">↓ 下载（57.57 MB）</button>
+          <button class="btn btn-main" id="dlBtn">↓ 下载整合包（166 MB）</button>
+          <a class="btn btn-ghost" href="https://pan.xunlei.com/s/VP4Jwgc9gR5AI8ZAOH85EhvRA1?pwd=5eek" target="_blank" rel="noopener">迅雷网盘备用</a>
           <button class="btn btn-ghost" id="shaBtn">复制校验码</button>
         </div>
         <p class="req">系统要求：Windows 10 1909 以上 / Windows 11 64 位 · 支持 DirectX 12 的显卡 · 建议 16 GB 内存 · 免装 .NET</p>
@@ -552,8 +561,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
         <dl>
           <dt>版本</dt><dd>5.0.0（2026-12-05）</dd>
           <dt>引擎</dt><dd>4 套，界面内切换</dd>
-          <dt>单文件</dt><dd>57.57 MB</dd>
-          <dt>exe SHA256</dt><dd class="mono">3E614352C952…</dd>
+          <dt>整合包</dt><dd>166.5 MB，解压即用</dd>
+          <dt>启动器 exe</dt><dd>57.6 MB 单文件，免装 .NET</dd>
+          <dt>exe SHA256</dt><dd class="mono">5CDD136FD1B5…</dd>
           <dt>在线更新</dt><dd>启动 8 秒后自动检查</dd>
           <dt>更新说明</dt><dd>更新窗里直接看，不用找文件</dd>
         </dl>
@@ -631,9 +641,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 
 <script>
 (function () {
-  var ONLINE_API = "https://stat.mysticorient.asia";
-  var SHA = "3E614352C952";
-  var DOWNLOAD_URL = "";
+  var ONLINE_API = "https://xiaomo-launcher-d3fnx19n106399e8-1320062521.ap-shanghai.app.tcloudbase.com";
+  var SHA = "5CDD136FD1B5";
+  var DOWNLOAD_URL = "https://pan.quark.cn/s/361ecf74e1ff";
 
   var elNum = document.getElementById('liveNum');
   var elState = document.getElementById('liveState');
@@ -668,7 +678,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 
   function refreshOnline() {
     if (!ONLINE_API) { setState('统计未接入'); return; }
-    fetch(ONLINE_API.replace(/\/+$/, '') + '/stat', { cache: 'no-store' })
+    fetch(ONLINE_API.replace(/\/+$/, '') + '/health', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(paint)
       .catch(function () { setState(gotOnce ? '暂时连不上' : '统计未接入'); });
@@ -689,7 +699,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 
   document.getElementById('dlBtn').addEventListener('click', function () {
     if (DOWNLOAD_URL) { window.location.href = DOWNLOAD_URL; return; }
-    toast('下载直链还没挂上，先复制校验码核对离线包：' + SHA);
+    toast('直链没打开的话，复制页面下方的网盘地址，或核对校验码：' + SHA);
   });
 
 })();
