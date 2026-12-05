@@ -528,12 +528,14 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
           <li>在线人数、启动公告、意见反馈、自动检查更新、开机自启</li>
           <li>包内自带 D3D12、DLSS、FSR 运行库，解压即用，不用再补 dll</li>
         </ul>
-                <div class="dl-btns">
-          <a class="btn btn-main" id="dlBtn" href="https://github.com/sixiaomo/gta6-xiaomo-site/releases/download/v5.0.0/XiaomoLauncher5.0-full-20261205.zip">↓ 直链下载（166 MB）</a>
+                        <div class="dl-btns">
+          <a class="btn btn-main" id="dlBtn" href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/dl/XiaomoLauncher5.0-full-20261205.zip">↓ 国内直链下载（166 MB）</a>
           <a class="btn btn-ghost" href="https://pan.xunlei.com/s/VP4Jwgc9gR5AI8ZAOH85EhvRA1?pwd=5eek" target="_blank" rel="noopener">迅雷网盘</a>
           <a class="btn btn-ghost" href="https://pan.quark.cn/s/361ecf74e1ff" target="_blank" rel="noopener">夸克网盘</a>
+          <a class="btn btn-ghost" href="https://github.com/sixiaomo/gta6-xiaomo-site/releases/download/v5.0.0/XiaomoLauncher5.0-full-20261205.zip" target="_blank" rel="noopener">GitHub 备用</a>
           <button class="btn btn-ghost" id="shaBtn">复制校验码</button>
         </div>
+        <p class="req" style="margin-top:10px">国内直链走腾讯云开发 CDN（上海），实测 166 MB 约两分钟；GitHub 直链只作备用，国内慢就换迅雷 / 夸克。三个都是同一个整包，不用都下。</p>
         <p class="req" style="margin-top:10px">直链走 GitHub Releases，国内速度不稳时切迅雷 / 夸克；三个都是同一个 166.5 MB 整包，不用都下。</p>
         <p class="req">系统要求：Windows 10 1909 以上 / Windows 11 64 位 · 支持 DirectX 12 的显卡 · 建议 16 GB 内存 · 免装 .NET</p>
       </div>
@@ -624,7 +626,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 (function () {
   var ONLINE_API = "https://xiaomo-launcher-d3fnx19n106399e8-1320062521.ap-shanghai.app.tcloudbase.com";
   var SHA = "FCC6DBE25F09";
-  var DOWNLOAD_URL = "https://github.com/sixiaomo/gta6-xiaomo-site/releases/download/v5.0.0/XiaomoLauncher5.0-full-20261205.zip";
+  var DOWNLOAD_URL = "https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/dl/XiaomoLauncher5.0-full-20261205.zip";
 
   var elNum = document.getElementById('liveNum');
   var elState = document.getElementById('liveState');
@@ -680,7 +682,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg2
 
   document.getElementById('dlBtn').addEventListener('click', function () {
     if (DOWNLOAD_URL) { window.location.href = DOWNLOAD_URL; return; }
-    toast('直链没打开的话，用下面的迅雷或夸克网盘，校验码：' + SHA);
+    toast('打不开就换迅雷或夸克网盘，校验码：' + SHA);
   });
 
 })();
