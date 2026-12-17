@@ -362,12 +362,12 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="hero-copy">
     <span class="hero-badge rv in"><span class="dot"></span>XINMO 6.0.3 · 14 款引擎 · SHA256 已校验</span>
     <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,196,87,.45);background:linear-gradient(135deg,rgba(255,176,64,.16),rgba(64,224,208,.10));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#ffd27a;font-size:15px">🚀 XINMO 6.0.3 稳定版已发布（2026-12-17 仅 F8 重发）· 建议所有旧版本更新</b><br>
-      6.0.3 集成最新引擎：VODKA 升级官方 v0.7.6（含 Reflex 2 Frame Warp 310.7、D3D12/DLSS/FSR/Streamline 全套运行库，真机进世界与 F10/Reflex 验证通过）、dilih-stable 1.4.2-zh，并随包加入 AMD 实验引擎 VIda rt-v2.0.1 与 ReVIctory-ZH v0.10.0（AMD 显卡可在引擎仓库按需启用）；桥新增 vodka 已知构建自适应识别与版本展示，前端关于版本号同步 6.0.3。延续多引擎统一管理、窗口化、分辨率预设、键位与 Mods / 存档 / 诊断能力。旧版（4.x / 5.x）配置与 6.0 不通用，建议下载整包全新安装：<br><b style="color:#7fe7ff">【2026-12-17 重发 · 仅保留 F8 WorldSmith 注入通道】</b>为避免多个修改器同时注入冲突，本版默认关闭 F1 Kerosene 与 F4 GHST/旧 Travers（不再随包启用），仅保留 F8 小寞 WorldSmith；F8 为投放式 mod，完全关闭游戏后由启动器自动投放，重启游戏后按 F8 调出。如需恢复 F1/F4，可从旧版包或备份取回对应文件。
+      <b style="color:#ffd27a;font-size:15px">🚀 XINMO 6.0.3 稳定版已发布（2026-12-17 仅 F8 重发 · VODKA v0.7.7）· 建议所有旧版本更新</b><br>
+      6.0.3 集成最新引擎：VODKA 升级官方 v0.7.7（含 Reflex 2 Frame Warp 310.7、D3D12/DLSS/FSR/Streamline 全套运行库，已通过命名管道 engine.list 冒烟与包内 SHA256 校验）、dilih-stable 1.4.2-zh，并随包加入 AMD 实验引擎 VIda rt-v2.0.1 与 ReVIctory-ZH v0.10.0（AMD 显卡可在引擎仓库按需启用）；桥新增 vodka 已知构建自适应识别与版本展示，前端关于版本号同步 6.0.3。延续多引擎统一管理、窗口化、分辨率预设、键位与 Mods / 存档 / 诊断能力。旧版（4.x / 5.x）配置与 6.0 不通用，建议下载整包全新安装：<br><b style="color:#7fe7ff">【2026-12-17 重发 · 仅保留 F8 WorldSmith 注入通道】</b>为避免多个修改器同时注入冲突，本版默认关闭 F1 Kerosene 与 F4 GHST/旧 Travers（不再随包启用），仅保留 F8 小寞 WorldSmith；F8 为投放式 mod，完全关闭游戏后由启动器自动投放，重启游戏后按 F8 调出。如需恢复 F1/F4，可从旧版包或备份取回对应文件。
       <a href="#download" style="color:#7fe7ff;font-weight:700;text-decoration:none">官网下载</a> ·
       <a href="https://github.com/sixiaomo/XINMO-Launcher/releases/tag/v6.0.3" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub Release</a> ·
-      <a href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-setup.exe" target="_blank" rel="noopener" style="color:#7fe7ff;text-decoration:none">setup.exe（1244MB）</a> ·
-      <a href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-portable.zip" target="_blank" rel="noopener" style="color:#7fe7ff;text-decoration:none">portable.zip（1721MB）</a>
+      <a href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-setup.exe" target="_blank" rel="noopener" style="color:#7fe7ff;text-decoration:none">setup.exe（1247MB）</a> ·
+      <a href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-portable.zip" target="_blank" rel="noopener" style="color:#7fe7ff;text-decoration:none">portable.zip（1724MB）</a>
     </div>
     <h1>
       <span class="hl"><span>多引擎一键切换，</span></span>
@@ -392,7 +392,7 @@ html.js .rv.in{opacity:1;transform:none}
     <span class="float-pill p2">弹幕 Ctrl+Alt+C</span>
     <div class="console-bar"><i></i><i></i><i></i><span>XINMO CONSOLE · 实时预览</span></div>
     <div class="console-rows" id="consoleRows">
-      <button class="crow" type="button" data-engine="vodka"><span class="cbadge">VDK</span><span class="cmeta"><b>VODKA v0.7.6-official</b><small>NVIDIA 主力推荐 · Reflex2 · engines/vodka</small></span><span class="ctag">主力</span></button>
+      <button class="crow" type="button" data-engine="vodka"><span class="cbadge">VDK</span><span class="cmeta"><b>VODKA v0.7.7-official</b><small>NVIDIA 主力推荐 · Reflex2 · engines/vodka</small></span><span class="ctag">主力</span></button>
       <button class="crow" type="button" data-engine="dilih"><span class="cbadge">DLH</span><span class="cmeta"><b>dilih-stable 1.4.2-zh</b><small>DLSS / FSR / D3D12Core</small></span><span class="ctag">稳定</span></button>
       <button class="crow" type="button" data-engine="larp"><span class="cbadge">LARP</span><span class="cmeta"><b>LARP LarpCity v1.3.1</b><small>官方 LarpCity 分支</small></span><span class="ctag">稳定</span></button>
       <button class="crow" type="button" data-engine="cnf"><span class="cbadge">CNF</span><span class="cmeta"><b>LARP CNF-MNK</b><small>原生键鼠稳定向</small></span><span class="ctag">键鼠</span></button>
@@ -459,10 +459,10 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="dl-grid">
     <article class="dl-card glass rv">
       <h3><span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>XINMO-6.0.3-setup.exe</h3>
-      <span class="dl-status">已签名 · CloudBase CDN 直链 · 1243.74 MiB</span>
+      <span class="dl-status">已签名 · CloudBase CDN 直链 · 1246.66 MiB</span>
       <div class="dl-meta">
-        <div><b>大小：</b>1,304,157,808 B（1243.74 MiB）</div>
-        <div><b>SHA256：</b><span class="mono">9d41c1a5a3b5fe170a93620c6f24e5e8f83d019bac54c05758800602e734d55f</span></div>
+        <div><b>大小：</b>1,307,221,216 B（1246.66 MiB）</div>
+        <div><b>SHA256：</b><span class="mono">b44d9e940e398000a0ca60b0560f4b219f5abc52c8d3f9801d10de8e19d8700e</span></div>
         <div><b>签名：</b>CN=Xiaomo Launcher（自签名 · 含时间戳）</div>
       </div>
       <button class="btn btn-primary magnetic" type="button" data-dl="setup"><span class="shine"></span>下载 setup.exe</button>
@@ -470,10 +470,10 @@ html.js .rv.in{opacity:1;transform:none}
     </article>
     <article class="dl-card glass rv">
       <h3><span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8m18 0H3m18 0-2-5H5L3 8m9 5v6m0-6-3 3m3-3 3 3"/></svg></span>XINMO-6.0.3-portable.zip</h3>
-      <span class="dl-status">CloudBase CDN 直链 · 免安装 · 1720.70 MiB</span>
+      <span class="dl-status">CloudBase CDN 直链 · 免安装 · 1724.46 MiB</span>
       <div class="dl-meta">
-        <div><b>大小：</b>1,804,285,551 B（1720.70 MiB）</div>
-        <div><b>SHA256：</b><span class="mono">1dc39e035573e4b1c28ea868c1327dbe97609b3724b7b3a3a917d6ac3528897b</span></div>
+        <div><b>大小：</b>1,808,229,232 B（1724.46 MiB）</div>
+        <div><b>SHA256：</b><span class="mono">c2b3624da310c38cdfff2725085d872643a0a0326528d586364317eabefff5d5</span></div>
         <div><b>校验方式：</b>downloads/SHA256SUMS.txt</div>
       </div>
       <button class="btn btn-primary magnetic" type="button" data-dl="portable"><span class="shine"></span>下载 zip 便携版</button>
@@ -593,7 +593,7 @@ var FINE=window.matchMedia('(pointer:fine)').matches;
 
 /* ---------------- 真实引擎数据（14 款：NVIDIA 9 / AMD 5，本机已装 11） ---------------- */
 var ENGINES=[
- {id:'vodka',name:'VODKA',ver:'v0.7.6-official（Reflex 2 Frame Warp 310.7）',gpu:'nvidia',gpuLabel:'NVIDIA 推荐',badge:'VDK',status:'main',path:'engines/vodka',desc:'6.0.3 集成官方 v0.7.6：vodka.exe 约 30.58MB、GUI 壳 0.7.6，随包 NVIDIA Reflex 2 Frame Warp 310.7（nvngx_latewarp.dll，NVIDIA 签名）与 D3D12/DLSS/DLSSRR/Streamline/FSR/XeSS 全套运行库；真机进世界、F10 与 Reflex 加载验证通过。官方 v0.7.6 的 F10 菜单主体为英文，中文 F10 可回退 f10zh 汉化构建。',scene:'NVIDIA 显卡、追求最新官方构建与 Reflex 2 帧扭曲的玩家。',notes:'版本号以 engines/vodka 内安装包与客户端显示为准；首次启动按提示选择游戏根目录。'},
+ {id:'vodka',name:'VODKA',ver:'v0.7.7-official（Reflex 2 Frame Warp 310.7）',gpu:'nvidia',gpuLabel:'NVIDIA 推荐',badge:'VDK',status:'main',path:'engines/vodka',desc:'6.0.3 集成官方 v0.7.7：vodka.exe 约 36.61MB、GUI 壳 0.7.7，随包 NVIDIA Reflex 2 Frame Warp 310.7（nvngx_latewarp.dll，NVIDIA 签名）与 D3D12/DLSS/DLSSRR/Streamline/FSR/XeSS 全套运行库；已通过命名管道 engine.list 冒烟与包内 SHA256 校验，真机进世界/F10/Reflex 待 owner 补测。官方 v0.7.7 的 F10 菜单主体为英文，中文 F10 可回退 f10zh 汉化构建。',scene:'NVIDIA 显卡、追求最新官方构建与 Reflex 2 帧扭曲的玩家。',notes:'版本号以 engines/vodka 内安装包与客户端显示为准；首次启动按提示选择游戏根目录。'},
  {id:'dilih',name:'dilih-stable',ver:'1.4.2-zh（6b78f73 · 2026-12-14）',gpu:'nvidia',gpuLabel:'NVIDIA',badge:'DLH',status:'stable',path:'engines/dilih',desc:'6.0.3 集成 dilih-stable 1.4.2-zh（RicerBoy/DropItLikeItsHot，commit 6b78f73，2026-12-14），bin 内 larp.exe（通用，约 23.86MB）与 larp-avx2.exe（AVX2，约 24.21MB）双构建，含 DLSS/FSR/D3D12 运行库。',scene:'NVIDIA 显卡、需要 DLSS / FSR 与较新稳定分支的玩家。',notes:'F10 打开引擎菜单，F1 / F9 查看性能面板（不同引擎略有差异）；具体功能以客户端为准。'},
  {id:'larp',name:'LARP LarpCity',ver:'v1.3.1（01a5913 · 2026-12-12）',gpu:'nvidia',gpuLabel:'NVIDIA',badge:'LARP',status:'stable',path:'engines/larp',desc:'BUILD 记录 release/v1.3.1（commit 01a5913403c77f5f86823079791e963f92998daf），官方 LarpCity 分支。',scene:'NVIDIA 显卡、偏好 LARP 官方分支与社区更新的玩家。',notes:'AMD 版本见列表第 9 条；引擎商标归原作者所有。'},
  {id:'cnf',name:'LARP CNF-MNK',ver:'v2026.12.08-mnk-stability',gpu:'nvidia',gpuLabel:'NVIDIA · 原生键鼠',badge:'CNF',status:'mnk',path:'engines/cnf-mnk',desc:'CNF-MNK-UPDATE-1208.txt 记录 v2026.12.08-mnk-stability（2026-12-11 部署，来源 CNF-Mouse-Keyboard-v2026.12.08-mnk-stability.zip），原生键鼠稳定向分支。',scene:'使用原生键鼠、希望减少手柄映射层的玩家。',notes:'键鼠映射以引擎内设置为准；引擎更新后键位可由启动器备份恢复。'},
@@ -861,8 +861,8 @@ document.addEventListener('click',function(e){var row=e.target.closest('[data-en
 
 /* ---------------- 下载弹层（ready=true，公网直链 + 网盘备用） ---------------- */
 var DL={
-  setup:{name:'XINMO-6.0.3-setup.exe',size:'1,304,157,808 B（1243.74 MiB）',sha:'9d41c1a5a3b5fe170a93620c6f24e5e8f83d019bac54c05758800602e734d55f',url:'https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-setup.exe',path:'downloads/XINMO-6.0.3-setup.exe',ready:true,status:'CloudBase 国内 CDN 公网直链已上线（资产大小与 SHA256 见上，上传后经 --verify 校验）；已用作者自签名证书签名（CN=Xiaomo Launcher，含 DigiCert 时间戳），全新电脑 SmartScreen 仍可能提示“更多信息 → 仍要运行”。GitHub Release 备用页：https://github.com/sixiaomo/gta6-xiaomo-site/releases/tag/v6.0.3。'},
-  portable:{name:'XINMO-6.0.3-portable.zip',size:'1,804,285,551 B（1720.70 MiB）',sha:'1dc39e035573e4b1c28ea868c1327dbe97609b3724b7b3a3a917d6ac3528897b',url:'https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-portable.zip',path:'downloads/XINMO-6.0.3-portable.zip',ready:true,status:'CloudBase 国内 CDN 公网直链已上线（资产大小与 SHA256 见上，上传后经 --verify 校验）；免安装解压即用，建议放在非系统盘。GitHub Release 备用页：https://github.com/sixiaomo/XINMO-Launcher/releases/tag/v6.0.3。'}
+  setup:{name:'XINMO-6.0.3-setup.exe',size:'1,307,221,216 B（1246.66 MiB）',sha:'b44d9e940e398000a0ca60b0560f4b219f5abc52c8d3f9801d10de8e19d8700e',url:'https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-setup.exe',path:'downloads/XINMO-6.0.3-setup.exe',ready:true,status:'CloudBase 国内 CDN 公网直链已上线（资产大小与 SHA256 见上，上传后经 --verify 校验）；已用作者自签名证书签名（CN=Xiaomo Launcher，含 DigiCert 时间戳），全新电脑 SmartScreen 仍可能提示“更多信息 → 仍要运行”。GitHub Release 备用页：https://github.com/sixiaomo/gta6-xiaomo-site/releases/tag/v6.0.3。'},
+  portable:{name:'XINMO-6.0.3-portable.zip',size:'1,808,229,232 B（1724.46 MiB）',sha:'c2b3624da310c38cdfff2725085d872643a0a0326528d586364317eabefff5d5',url:'https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-portable.zip',path:'downloads/XINMO-6.0.3-portable.zip',ready:true,status:'CloudBase 国内 CDN 公网直链已上线（资产大小与 SHA256 见上，上传后经 --verify 校验）；免安装解压即用，建议放在非系统盘。GitHub Release 备用页：https://github.com/sixiaomo/XINMO-Launcher/releases/tag/v6.0.3。'}
 };
 var dModal=$('#downloadModal'),dlKey=null;
 function openDownload(key){
