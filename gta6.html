@@ -360,7 +360,16 @@ html.js .rv.in{opacity:1;transform:none}
 <!-- ============ SCENE 1 首屏 ============ -->
 <section class="hero" id="hero" aria-label="首屏">
   <div class="hero-copy">
-    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22 · 修复包 r4：联机开房/加入房间 + F9/F10 中文问号修复）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
+    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22 · 修复包 r5：创建房间自动 UPnP 端口映射 + 跨网检测/组网引导 · 默认修改器换成 GTAVI Master）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
+    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(126,232,150,.55);background:linear-gradient(135deg,rgba(126,232,150,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
+      <b style="color:#9df2b0;font-size:15px">🎮 XINMO 7.0.0 修复包 r5（2026-12-22）：创建房间自动 UPnP 端口映射 + 跨网检测 / 组网引导 · 默认修改器换成 GTAVI Master</b><br>
+      <b>自动打通公网端口</b>：点<b>「开房并开始游戏」</b>时，启动器在开 vimp host 的同时用 UPnP 找家里路由器要端口映射——UDP SSDP 发现 IGD → 解析网关 XML → SOAP <code>AddPortMapping</code>，<b>TCP + UDP 都加</b>（描述 <code>XINMO7-VIMP</code>，租期 120 分钟，网关只支持永久租期 / 端口冲突自动重试）；进度条多一步<b>「正在打通公网端口（UPnP）…」</b>，全程最多等 4.6 秒、必回结果、<b>不阻塞开房</b>。成功后界面显示<b>「✓ 公网端口已自动映射（TCP/UDP）」</b>+ 公网 IP / 局域网 IP + 网关型号 + 耗时，邀请码照旧发给朋友即可跨网直连。<br>
+      <b>失败不挡开房</b>：给出中文原因 + 可折叠指引——路由器开 UPnP / 手动转发 UDP+TCP 端口 / 用 Radmin VPN·ZeroTier 同网段 / 同 Wi-Fi 直连；网关的 <code>GetExternalIPAddress</code> 与 ipify·icanhazip 合并判定 NAT：出口是运营商大内网（CGNAT 100.64–100.127）或路由器 WAN 口是内网地址（双重 NAT）时直接提示需端口转发或组网工具，邀请码自动退回局域网地址（格式不变，加入流程完全兼容）。<br>
+      <b>清理</b>：关闭房间 / 取消开房 / 退出程序自动 <code>DeletePortMapping</code> 并回读验证映射已删（结果写 <code>userData\vimp-upnp.log</code>）；纯 Node 内置模块实现，不引新依赖。<br>
+      <b>默认修改器 → GTAVI Master</b>：启动游戏时<b>自动注入的默认修改器从 WorldSmith 换成 GTAVI Master</b>（注入式，游戏内 <b>Insert / Home</b> 开菜单，桥的 F8 备用转发为 Insert）。旧配置里记的旧默认（worldsmith / xiaoluo，或早期测试留下的 vicex）启动时自动迁移一次到 GTAVI Master；之后手动切回 WorldSmith 会被记住、不再改回。「04 修改器」页顶部「默认修改器」默认高亮 GTAVI Master，<b>WorldSmith（投放式 F8）与 ViceX（F5）卡片照旧保留</b>，可随时手动切换或点【注入】；工作台「系统」页诊断行同步显示「默认 GTAVI Master · 目标 GTAVI Master（master）」。<br>
+      实测：中兴 ZXHN E2633 路由器真机 UDP+TCP 双映射成功（0.77 秒）、关闭后删除并验证 714 不存在、零残留；mock 网关单测 40/40；live 录屏无闪烁。<br>
+      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
+    </div>
     <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,196,84,.6);background:linear-gradient(135deg,rgba(255,196,84,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
       <b style="color:#ffd98a;font-size:15px">🎮 XINMO 7.0.0 修复包 r4（2026-12-22）：联机「创建房间 / 加入房间」+ 一键邀请码 · F9/F10 中文问号修复</b><br>
       <b>联机</b>：ONLINE 联机页并排两个大按钮——<b>「创建房间（房主）」</b>和<b>「加入房间」</b>，原「▶ 一键联机」收窄保留在下方快捷入口。当房主：选人数（2–32）、端口（默认 7788）、房间密码（默认随机 4 位，可「随机」或留空）→「开房并开始游戏」，自动执行 <code>vimp host --lan</code> 开服并把你自己拉进房；面板给出可复制的<b>「XM7-」一键邀请码</b>与<b>邀请文本</b>（带「已复制 ✓」提示）、本机局域网 IP 和公网 IP，并提示同一 Wi-Fi 直接连 / 远程朋友需在路由器把 UDP 端口转发到本机。加入方：点「加入房间」→ 粘贴好友的邀请码（整段邀请文本也行）或直接填 <code>IP:端口</code> → 一键解析地址/端口/密码并自动 <code>vimp play</code> 拉起 VODKA；邀请码写错/被改动会给中文原因；最近去过的房间自动记住，点一下即可再进；「关闭房间」/取消联机/退出都会把 vimp host 与 vimp-server 收干净。<br>
