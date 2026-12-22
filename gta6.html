@@ -360,7 +360,19 @@ html.js .rv.in{opacity:1;transform:none}
 <!-- ============ SCENE 1 首屏 ============ -->
 <section class="hero" id="hero" aria-label="首屏">
   <div class="hero-copy">
-    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
+    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22 · 修复包 r4：联机开房/加入房间 + F9/F10 中文问号修复）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
+    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,196,84,.6);background:linear-gradient(135deg,rgba(255,196,84,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
+      <b style="color:#ffd98a;font-size:15px">🎮 XINMO 7.0.0 修复包 r4（2026-12-22）：联机「创建房间 / 加入房间」+ 一键邀请码 · F9/F10 中文问号修复</b><br>
+      <b>联机</b>：ONLINE 联机页并排两个大按钮——<b>「创建房间（房主）」</b>和<b>「加入房间」</b>，原「▶ 一键联机」收窄保留在下方快捷入口。当房主：选人数（2–32）、端口（默认 7788）、房间密码（默认随机 4 位，可「随机」或留空）→「开房并开始游戏」，自动执行 <code>vimp host --lan</code> 开服并把你自己拉进房；面板给出可复制的<b>「XM7-」一键邀请码</b>与<b>邀请文本</b>（带「已复制 ✓」提示）、本机局域网 IP 和公网 IP，并提示同一 Wi-Fi 直接连 / 远程朋友需在路由器把 UDP 端口转发到本机。加入方：点「加入房间」→ 粘贴好友的邀请码（整段邀请文本也行）或直接填 <code>IP:端口</code> → 一键解析地址/端口/密码并自动 <code>vimp play</code> 拉起 VODKA；邀请码写错/被改动会给中文原因；最近去过的房间自动记住，点一下即可再进；「关闭房间」/取消联机/退出都会把 vimp host 与 vimp-server 收干净。<br>
+      <b>VODKA F9 / F10 中文问号</b>：已定位为汉化构建的屏显文本引擎只内嵌了拉丁字体（Archivo），遇到汉字字形缺失就统一回退成「?」。现已内嵌一份微软雅黑常用汉字子集（759 字、768 字形）并给屏显引擎加上「拉丁字体 → 内嵌汉字字体 → 系统字体」三级回退：游戏内 F9 性能浮层（帧时间 / 1% 低帧 / 正在准备着色器 / 整机 / 显存 / 管线…）与 F10 设置菜单五个页签（画面 / 显示 / 控制 / 按键绑定 / 高级）全部正常显示简体中文，不再出现问号（少量上游本就没有中文词条的英文原样保留，如着色器编译横幅、<code>Colour filter</code>、FPS/Esc/Tab）。<br>
+      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
+    </div>
+    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(126,232,150,.55);background:linear-gradient(135deg,rgba(126,232,150,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
+      <b style="color:#9df2b0;font-size:15px">🎮 XINMO 7.0.0 修复包 r3（2026-12-22）：联机一键傻瓜化 · 启动器全界面手柄操控</b><br>
+      <b>联机</b>：联机卡打开只剩一个「▶ 一键联机」大按钮——自动准备官方 VI:MP（本机已有直接复用）、自动带上上次连过的服务器（没连过用内置默认）、自动认游戏本体并拉起，下面四步中文进度（准备客户端 → 准备游戏与昵称 → 启动游戏 → 进入服务器），随时可「取消联机」，失败给白话原因（如「端口不对：要在 1–65535 之间」）；IP / 端口 / 密码 / 服务器列表 / 打开官方窗口 / 换联机方式全部折进「高级设置 ▾」，平时不用看；退出或取消后引擎 mods 目录的 ViceHook / vi_radio / PersistentBodyguards 自动还原，不丢模组。
+      <b>手柄</b>：左摇杆 / 十字键移动焦点，<b>A</b> 确认，<b>B</b> 返回 / 关弹层，<b>LB·RB</b> 换页、切卡片与工作台面板，<b>X</b> 直达联机，<b>Y</b> 回首页，<b>Start</b> 开关主菜单（长按 1.2 秒进按键校准），启动键须同时按 LT+RT 再按 A 防误触；检测到手柄才显示焦点环与底部按键提示条，改用键盘鼠标自动收起，输入框打字时摇杆与 A 不生效（B 退出输入），启动器窗口不在前台时不抢手柄；设置页「界面」新增「手柄操控启动器」开关（默认开）。
+      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
+    </div>
     <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(64,224,208,.55);background:linear-gradient(135deg,rgba(64,224,208,.16),rgba(255,176,64,.10));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
       <b style="color:#7fe7ff;font-size:15px">🚀 XINMO 7.0.0 已上线（2026-12-22 修复包 · 单引擎 Xiaomo · VODKA v0.9.0-rc.4 汉化）</b><br>
       7.0 主线只保留 <b>Xiaomo（VODKA）</b> 一套引擎，6 个旧引擎全部下线。12.22 修复包把昨晚反馈的几件事一次修完：<b>大厅</b>不再误报离线（云端可达时的空大厅按在线空态显示，不再弹「离线本机留言板」）；<b>云身份恢复码</b>统一为 <code>XM-XXXX-XXXX-XXXX</code>（XM + 12 位 = 14 个字母数字，连字符可留可不留），旧「16 位」误拒已修；<b>联机</b>面板地址 / 端口 / 密码真正交给官方 vimp.exe，并新增「打开官方 VI:MP 窗口」（VI:MP 已随上游 v0.3.6）；首页清单的 <b>VODKA 核心 / 数据目录 / 缓存目录</b> 已写入上游启动器配置；<b>运行库</b> 20 项全部校验通过（D3D12 Agility SDK 1.620.2、SDL3 3.4.20、DLSS 310.9.16、DLSS Ray Reconstruction 310.9.16、FSR / XeSS / Streamline / MFG 全套）；<b>桥</b>修复命名管道关闭竞态与 8 实例上限耗尽；<b>引擎</b>跟进上游 VODKA v0.9.0-rc.4（AMD RDNA 光追卡死修复、NVIDIA DXCache 启动冻结修复）；删掉虚拟内存桩 / 问卷占位等无效按钮，键位表改回 VODKA 真实按键。
