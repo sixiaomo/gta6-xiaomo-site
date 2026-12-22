@@ -360,7 +360,16 @@ html.js .rv.in{opacity:1;transform:none}
 <!-- ============ SCENE 1 首屏 ============ -->
 <section class="hero" id="hero" aria-label="首屏">
   <div class="hero-copy">
-    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22 · 修复包 r5：创建房间自动 UPnP 端口映射 + 跨网检测/组网引导 · 默认修改器换成 GTAVI Master）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
+    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22 · 修复包 r6：VODKA 引擎更新至正式版 v0.9.0 · 汉化重做 / F9/F10 全中文）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
+    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(127,231,255,.6);background:linear-gradient(135deg,rgba(64,224,208,.20),rgba(126,232,150,.14));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
+      <b style="color:#7fe7ff;font-size:15px">⚡ XINMO 7.0.0 修复包 r6（2026-12-22）：VODKA 更新至正式版 v0.9.0 · 汉化重做 · F9/F10 全中文无问号</b><br>
+      <b>上游正式版</b>：VODKA 官方仓库已发布 <b>v0.9.0 正式版</b>（GitHub release 已取消 pre-release，2026-12-22 发布，tag <code>v0.9.0</code> / commit <code>e71f45ab581e…</code>，不再是 rc.4）。7.0 内置引擎从 v0.9.0-rc.4 整包升级到官方 win64 正式版：<code>vodka.exe</code>、<code>vodka-launcher.exe</code>（0.9.0）、CHANGELOG / README / 许可证同步；<code>vodka.exe.orig</code> 保留官方原版（SHA256 <code>815B6AB5…CB87</code>，官方 win64 包 <code>c748557f…a437e</code> 校验一致）。<br>
+      <b>汉化按 v0.9.0 重做</b>：把 rc.4 同款汉化补丁（zh-CN i18n 词典 + Advisor 限帧提示 + 设置菜单/显存行本地化 + 内嵌 <code>HanSubset</code> 中文字体）移植到 v0.9.0 源码重新编译（不是照搬旧二进制）；v0.9.0 新增的「16x 各向异性过滤 / 全细节反射 / 贴图锐度（锐利 / 柔和）/ 显存占用」等词条全部补齐中文，中文字体子集按新词典重新生成（缺字 0）。新汉化 <code>vodka.exe</code> <b>831C3AAF…D8C6</b>（38,837,248 B）。<br>
+      <b>F9 / F10 全中文</b>：真机启动实测逐张截图核对——F9 性能浮层（紧凑 / 完整）与 F10 设置菜单五个页签（画面 / 显示 / 控制 / 按键绑定 / 高级）中文正常、<b>无「?」</b>；F10 页脚显示 <code>VODKA 0.9.0</code>。<br>
+      <b>桥 v8 · 前端 v12</b>：引擎种子改为 <code>UpstreamTag=v0.9.0</code>、<code>UpstreamCommit=e71f45ab…</code>、<code>Name=VODKA v0.9.0</code>；首屏、引擎页、工作台、闲聊回复统一显示 <b>VODKA v0.9.0 正式版（汉化）</b>，「检查更新」不再提示 rc.4。<b>现场保留</b>：mods（ViceHook.dll / PersistentBodyguards / vi_radio）206 个文件哈希未变，<code>launcher-config.json</code>、<code>settings.ini</code>、dlss / fsr / xess / streamline 原样；启动到 title 无崩溃、着色器正常，一键联机 / 创建房间（UPnP 自动映射）/ 加入房间回归通过。<br>
+      <b>新安装包</b>：<code>Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6.exe</code>（沿用非固实 <code>lzma2/normal</code>，318,703,740 B，SHA256 <code>A1C938EE…84AB</code>）；静默安装 312/312 文件哈希一致。<br>
+      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
+    </div>
     <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(126,232,150,.55);background:linear-gradient(135deg,rgba(126,232,150,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
       <b style="color:#9df2b0;font-size:15px">🎮 XINMO 7.0.0 修复包 r5（2026-12-22）：创建房间自动 UPnP 端口映射 + 跨网检测 / 组网引导 · 默认修改器换成 GTAVI Master</b><br>
       <b>自动打通公网端口</b>：点<b>「开房并开始游戏」</b>时，启动器在开 vimp host 的同时用 UPnP 找家里路由器要端口映射——UDP SSDP 发现 IGD → 解析网关 XML → SOAP <code>AddPortMapping</code>，<b>TCP + UDP 都加</b>（描述 <code>XINMO7-VIMP</code>，租期 120 分钟，网关只支持永久租期 / 端口冲突自动重试）；进度条多一步<b>「正在打通公网端口（UPnP）…」</b>，全程最多等 4.6 秒、必回结果、<b>不阻塞开房</b>。成功后界面显示<b>「✓ 公网端口已自动映射（TCP/UDP）」</b>+ 公网 IP / 局域网 IP + 网关型号 + 耗时，邀请码照旧发给朋友即可跨网直连。<br>
@@ -383,7 +392,7 @@ html.js .rv.in{opacity:1;transform:none}
       <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
     </div>
     <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(64,224,208,.55);background:linear-gradient(135deg,rgba(64,224,208,.16),rgba(255,176,64,.10));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#7fe7ff;font-size:15px">🚀 XINMO 7.0.0 已上线（2026-12-22 修复包 · 单引擎 Xiaomo · VODKA v0.9.0-rc.4 汉化）</b><br>
+      <b style="color:#7fe7ff;font-size:15px">🚀 XINMO 7.0.0 已上线（2026-12-22 修复包 · 单引擎 Xiaomo · VODKA v0.9.0 正式版 汉化）</b><br>
       7.0 主线只保留 <b>Xiaomo（VODKA）</b> 一套引擎，6 个旧引擎全部下线。12.22 修复包把昨晚反馈的几件事一次修完：<b>大厅</b>不再误报离线（云端可达时的空大厅按在线空态显示，不再弹「离线本机留言板」）；<b>云身份恢复码</b>统一为 <code>XM-XXXX-XXXX-XXXX</code>（XM + 12 位 = 14 个字母数字，连字符可留可不留），旧「16 位」误拒已修；<b>联机</b>面板地址 / 端口 / 密码真正交给官方 vimp.exe，并新增「打开官方 VI:MP 窗口」（VI:MP 已随上游 v0.3.6）；首页清单的 <b>VODKA 核心 / 数据目录 / 缓存目录</b> 已写入上游启动器配置；<b>运行库</b> 20 项全部校验通过（D3D12 Agility SDK 1.620.2、SDL3 3.4.20、DLSS 310.9.16、DLSS Ray Reconstruction 310.9.16、FSR / XeSS / Streamline / MFG 全套）；<b>桥</b>修复命名管道关闭竞态与 8 实例上限耗尽；<b>引擎</b>跟进上游 VODKA v0.9.0-rc.4（AMD RDNA 光追卡死修复、NVIDIA DXCache 启动冻结修复）；删掉虚拟内存桩 / 问卷占位等无效按钮，键位表改回 VODKA 真实按键。
       <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
     </div>
