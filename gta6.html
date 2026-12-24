@@ -85,9 +85,9 @@ code{font-family:var(--mono);font-size:.9em}
 
 /* ============ 首屏 ============ */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;z-index:1;padding-top:var(--nav-h)}
-.hero-inner{position:relative;z-index:2;width:100%}
+.hero-inner{position:relative;z-index:2}
 .hero-badge{
-  display:inline-flex;align-items:center;gap:10px;
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;
   font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink2);
   border:1px solid var(--line);border-radius:999px;padding:8px 16px;margin-bottom:34px;
 }
@@ -228,7 +228,11 @@ section{position:relative;z-index:1;padding:120px 0}
   .dl-side .mono-note{text-align:left}
   .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
   .footer-bottom{flex-direction:column;align:flex-start}
-  .hero h1{font-size:clamp(44px,13vw,64px)}
+  .hero h1{font-size:clamp(32px,9.5vw,44px);line-height:1.08;letter-spacing:0}
+  .hero h1 .en{letter-spacing:.18em}
+  .hero-badge{padding:7px 12px;font-size:11px;letter-spacing:.08em}
+  .hero-sub{font-size:15px}
+  .hero-figure{margin-top:40px}
 }
 </style>
 </head>
