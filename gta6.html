@@ -1,992 +1,567 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>XINMO 6.0 · GTA6 多引擎启动器</title>
+<title>XINMO 7.0 · 小寞启动器 VODKA 版 | 官网</title>
+<meta name="description" content="小寞启动器 XINMO 7.0：基于 VODKA v0.9.0 汉化内核的 GTA6 启动器。一键启动、联机开房、邀请码、修改器自动注入、Mods 管理、全界面手柄操控。Windows 10/11 x64。">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="256x256" href="assets/logo.png">
-<link rel="apple-touch-icon" href="assets/logo.png">
-<meta name="description" content="小寞启动器 XINMO 6.0：全屏实时粒子海岸夜城、滚动汇聚 XINMO 镜头、玻璃控制台与 14 款引擎矩阵。VODKA、dilih、LARP、CNF 等一键切换，弹幕 Overlay、键位备份、在线更新，Windows 10/11 x64。">
+<meta name="theme-color" content="#000000">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* ============ 设计令牌 ============ */
+/* ============ 设计令牌（参考 alche.studio 视觉语言：纯黑底 / 白字 / 等宽标签 / 大字排版） ============ */
 :root{
-  --bg:#05070f; --bg2:#0a1020; --bg3:#0d1530;
-  --cyan:#38bdf8; --sky:#7dd3fc; --teal:#22d3ee;
-  --pink:#ff4d8d; --orange:#ff9a3c; --violet:#a855f7;
-  --ink:#eaf6ff; --ink2:#b9cbe0; --ink3:#7f93ad;
-  --line:rgba(125,211,252,.22); --line2:rgba(125,211,252,.12);
-  --glass:rgba(13,22,44,.55); --glass2:rgba(20,34,66,.42);
-  --radius:18px; --radius-lg:26px;
-  --shadow:0 24px 70px -24px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08);
+  --bg:#000; --bg2:#0a0a0c; --ink:#fff; --ink2:#bababa; --ink3:#7e7e7e;
+  --line:rgba(255,255,255,.16); --line2:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.04);
+  --mono:"IBM Plex Mono","Google Sans Code","Cascadia Code",Consolas,"Courier New",monospace;
+  --sans:"Acumin Pro","Acumin","IBM Plex Sans","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Big Caslon","Source Han Serif SC","Noto Serif SC",Georgia,serif;
   --ease:cubic-bezier(.22,1,.36,1);
-  --nav-h:64px;
+  --nav-h:72px;
+  --maxw:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.65;
-  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  line-height:1.65; letter-spacing:.04em; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; text-size-adjust:100%;
 }
-::selection{background:rgba(56,189,248,.35);color:#fff}
-img{max-width:100%;display:block}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(20,24,48,.55) 0%, transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(40,24,60,.35) 0%, transparent 55%);
+}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
-ul{list-style:none}
-.mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.86em}
-:focus-visible{outline:none}
-/* 全局流动炫彩描边（交互 6） */
-@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{
-  outline:2px solid transparent; outline-offset:3px; border-radius:10px;
-  background-image:linear-gradient(var(--bg2),var(--bg2)),
-    conic-gradient(from var(--ang),var(--teal),var(--sky),var(--pink),var(--violet),var(--teal));
-  background-origin:border-box; background-clip:padding-box,border-box;
-  border:1px solid transparent; animation:spinBorder 3.2s linear infinite;
+ul,ol{list-style:none}
+img{max-width:100%;display:block}
+code{font-family:var(--mono);font-size:.9em}
+::selection{background:rgba(255,255,255,.22);color:#fff}
+.wrap{width:90%;max-width:var(--maxw);margin:0 auto}
+.mono{font-family:var(--mono)}
+
+/* ============ 顶部导航 ============ */
+.header{
+  position:fixed; top:0; left:0; right:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 50px; transition:opacity .4s ease,background .4s ease,transform .4s ease;
 }
-@keyframes spinBorder{to{--ang:360deg}}
+.header.is-hidden{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.08em}
+.brand img{width:28px;height:28px}
+.brand .brand-name{font-family:var(--mono);font-size:15px;letter-spacing:.18em}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ink2);position:relative;transition:color .3s ease}
+.nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover{color:#fff}
+.nav a:hover::after{transform:scaleX(1)}
+.header-cta{
+  font-family:var(--mono);font-size:13px;letter-spacing:.08em;
+  border:1px solid #fff; border-radius:2px; padding:10px 18px;
+  transition:background .3s ease,color .3s ease;
+}
+.header-cta:hover{background:#fff;color:#000}
+.menu-btn{display:none;width:34px;height:34px;position:relative}
+.menu-btn span,.menu-btn::before,.menu-btn::after{content:"";position:absolute;left:6px;width:22px;height:1.5px;background:#fff;transition:.3s}
+.menu-btn::before{top:9px}.menu-btn span{top:16px}.menu-btn::after{top:23px}
+
+/* 移动抽屉 */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(300px,78vw);z-index:80;
+  background:#050505;border-left:1px solid var(--line2);
+  transform:translateX(100%);transition:transform .35s var(--ease);
+  display:flex;flex-direction:column;padding:28px 24px;gap:6px;
+}
+.drawer.is-open{transform:translateX(0)}
+.drawer-backdrop.is-open{opacity:1;pointer-events:auto}
+.drawer-close{align-self:flex-end;font-size:22px;color:var(--ink2);margin-bottom:18px}
+.drawer a{font-family:var(--mono);font-size:15px;letter-spacing:.1em;padding:13px 0;border-bottom:1px solid var(--line2);color:var(--ink)}
+.drawer .header-cta{margin-top:18px;text-align:center}
+
+/* ============ 首屏 ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;z-index:1;padding-top:var(--nav-h)}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink2);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;margin-bottom:34px;
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.hero h1{
+  font-family:var(--sans);font-weight:600;line-height:.92;letter-spacing:-.01em;
+  font-size:clamp(52px,9vw,118px); margin-bottom:26px;
+}
+.hero h1 .en{display:block;font-family:var(--mono);font-weight:300;font-size:clamp(14px,1.6vw,20px);letter-spacing:.28em;color:var(--ink2);margin-bottom:18px}
+.hero-sub{max-width:560px;font-size:clamp(15px,1.6vw,18px);color:var(--ink2);margin-bottom:38px}
+.hero-sub strong{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:14px;letter-spacing:.08em;
+  padding:15px 28px;border:1px solid #fff;border-radius:2px;
+  transition:background .3s ease,color .3s ease,border-color .3s ease;
+}
+.btn.primary{background:#fff;color:#000}
+.btn.primary:hover{background:#bababa;border-color:#bababa}
+.btn.ghost:hover{background:#fff;color:#000}
+.btn .arr{transition:transform .3s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.hero-figure{margin-top:56px;position:relative}
+.hero-figure img{width:100%;border:1px solid var(--line2);border-radius:14px;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.hero-figure figcaption{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.1em}
+
+/* 背景跑马灯大字（参考站 marquee bg） */
+.marquee{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;overflow:hidden;z-index:0;pointer-events:none;width:100%}
+.marquee .strip{display:inline-block;font-family:var(--serif);font-weight:600;font-size:clamp(90px,18vw,244px);letter-spacing:.08em;color:rgba(255,255,255,.06);white-space:nowrap}
+.marquee .row{display:flex;overflow:hidden}
+.marquee .row:nth-child(2){margin-top:-2vw}
+
+/* ============ 通用章节 ============ */
+section{position:relative;z-index:1;padding:120px 0}
+.sec-label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--ink2);margin-bottom:18px}
+.sec-head h2{font-family:var(--sans);font-weight:600;font-size:clamp(34px,5vw,80px);line-height:.95;letter-spacing:0;margin-bottom:22px}
+.sec-head p{max-width:620px;color:var(--ink2);font-size:clamp(14px,1.5vw,16px)}
+.sec-head{margin-bottom:60px}
+
+/* 特性网格 */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{
+  position:relative;border:1px solid var(--line2);border-radius:18px;padding:28px;
+  background:var(--glass);transition:border-color .3s ease,background .3s ease,transform .3s ease;
+  overflow:hidden;
+}
+.feature:hover{border-color:var(--line);background:rgba(255,255,255,.06);transform:translateY(-3px)}
+.feature .f-tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink3);margin-bottom:16px}
+.feature h3{font-size:20px;font-weight:600;margin-bottom:12px;letter-spacing:.02em}
+.feature p{color:var(--ink2);font-size:14px;line-height:1.8}
+.feature .f-ico{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;margin-bottom:18;color:#fff}
+.feature .f-ico svg{width:20px;height:20px}
+
+/* 作品/截图列表（参考 WorksListItem） */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.shot{display:block}
+.shot .shot-media{position:relative;overflow:hidden;border-radius:12px;margin-bottom:18px}
+.shot .shot-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s var(--ease)}
+.shot:hover .shot-media img{transform:scale(1.04)}
+.shot .shot-meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink3);margin-bottom:8px}
+.shot .shot-meta .cat{color:var(--ink2)}
+.shot h3{font-size:17px;font-weight:600}
+
+/* 更新日志 */
+.updates{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.update{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line2)}
+.update .u-date{font-family:var(--mono);font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.update .u-date .u-tag{display:block;margin-top:6px;color:var(--ink2)}
+.update h3{font-size:18px;font-weight:600;margin-bottom:10px}
+.update p{color:var(--ink2);font-size:14px;line-height:1.8}
+.update p code{color:#fff}
+.build-table{width:100%;border-collapse:collapse;margin-top:40px}
+.build-table th,.build-table td{padding:14px 16px;text-align:left;border:1px solid var(--line2);font-size:14px}
+.build-table th{background:rgba(255,255,255,.05);font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--ink2)}
+.build-table td:first-child{font-weight:600;width:22%;color:var(--ink2)}
+.build-table td code{font-size:12px;color:#fff}
+
+/* 下载 */
+.dl-card{border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--glass)}
+.dl-info h3{font-size:22px;font-weight:600;margin-bottom:14px;word-break:break-all}
+.dl-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--mono);font-size:13px;color:var(--ink2);margin-bottom:18px}
+.dl-meta b{color:#fff;font-weight:500}
+.dl-sha{font-family:var(--mono);font-size:12px;color:var(--ink3);word-break:break-all;line-height:1.7}
+.dl-side{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.dl-side .mono-note{font-size:12px;color:var(--ink3);max-width:260px;text-align:right}
+.dl-alt{margin-top:18px;color:var(--ink3);font-size:13px}
+.dl-alt a{color:var(--ink2);text-decoration:underline}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line2);padding:22px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;font-size:16px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{font-family:var(--mono);color:var(--ink3);transition:transform .3s ease}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq .faq-body{margin-top:14px;color:var(--ink2);font-size:14px;line-height:1.8;max-width:760px}
+.faq .faq-body code{color:#fff}
+
+/* 页脚 */
+.footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:80px 0 40px;margin-top:40px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:56px}
+.footer h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink3);margin-bottom:18px;font-weight:500}
+.footer ul{display:flex;flex-direction:column;gap:12px}
+.footer ul a{font-size:14px;color:var(--ink2);transition:color .3s ease}
+.footer ul a:hover{color:#fff}
+.footer-contact{display:flex;gap:14px;flex-wrap:wrap}
+.footer-contact a{border:1px solid #7e7e7e;border-radius:2px;padding:12px 20px;font-family:var(--mono);font-size:13px;transition:background .3s,color .3s,border-color .3s}
+.footer-contact a:hover{background:#fff;color:#000;border-color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line2);padding-top:28px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.footer-bottom .logo{display:flex;align-items:center;gap:10px;color:#fff}
+.footer-bottom .logo img{width:22px;height:22px}
+
+/* 滚动显现（无 JS 时内容默认可见） */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee .strip{animation:none}
 }
-/* ============ 背景场景 ============ */
-#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(3,6,14,.55) 100%),
-             linear-gradient(180deg,rgba(5,7,15,.25),transparent 22%,transparent 70%,rgba(5,7,15,.6));}
-.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:transparent;pointer-events:none}
-.progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--teal),var(--sky),var(--pink));box-shadow:0 0 14px rgba(56,189,248,.8)}
-/* ============ 导航 ============ */
-.nav{position:sticky;top:14px;z-index:50;display:flex;align-items:center;gap:18px;
-  margin:14px auto 0;max-width:1240px;padding:10px 16px;border-radius:999px;
-  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(150%);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--shadow)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
-.brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 2px 10px rgba(0,0,0,.55),0 0 0 1px rgba(148,197,255,.22);object-fit:cover}
-.brand small{display:block;font-size:10px;color:var(--ink3);font-weight:600;letter-spacing:2px}
-.nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{padding:8px 14px;border-radius:999px;font-size:14px;color:var(--ink2);transition:.25s var(--ease);position:relative}
-.nav-links a:hover{color:#fff;background:rgba(56,189,248,.12);box-shadow:inset 0 0 0 1px var(--line)}
-.nav-cta{padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;color:#04121f;
-  background:linear-gradient(120deg,var(--teal),var(--sky));box-shadow:0 8px 24px -8px rgba(56,189,248,.8);white-space:nowrap}
-.nav-cta:hover{filter:brightness(1.08)}
-.menu-btn{display:none;margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
-  background:var(--glass2);align-items:center;justify-content:center}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{content:"";display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.25s}
-.menu-btn span::before{position:absolute;top:-6px}.menu-btn span::after{position:absolute;top:6px}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(82vw,340px);z-index:80;padding:84px 26px 26px;
-  background:linear-gradient(180deg,rgba(12,22,46,.96),rgba(6,10,22,.98));border-left:1px solid var(--line);
-  backdrop-filter:blur(22px);transform:translateX(102%);transition:transform .38s var(--ease);box-shadow:-30px 0 80px rgba(0,0,0,.6)}
-.drawer.open{transform:none}
-.drawer a{display:block;padding:15px 12px;font-size:17px;border-bottom:1px solid var(--line2);color:var(--ink2)}
-.drawer a:hover{color:#fff}
-.drawer .nav-cta{display:inline-block;margin-top:22px}
-.drawer-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);font-size:20px}
-.drawer-backdrop{position:fixed;inset:0;z-index:70;background:rgba(3,6,14,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}
-.drawer-backdrop.open{opacity:1;pointer-events:auto}
-/* ============ 通用 ============ */
-main{position:relative;z-index:2}
-section{position:relative;padding:96px 24px;max-width:1240px;margin:0 auto}
-.sec-head{max-width:760px;margin-bottom:40px}
-.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:3px;color:var(--teal);
-  font-weight:700;text-transform:uppercase;margin-bottom:14px}
-.sec-label::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--teal),transparent)}
-.sec-head h2{font-size:clamp(28px,4.2vw,46px);line-height:1.18;font-weight:900;letter-spacing:.5px}
-.sec-head h2 em{font-style:normal;background:linear-gradient(100deg,var(--teal),var(--sky) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sec-head p{color:var(--ink2);margin-top:14px;font-size:16px}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius-lg);
-  backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:var(--shadow)}
-/* ============ S1 首屏 ============ */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding-top:120px;padding-bottom:90px}
-.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;font-size:13px;color:var(--sky);
-  background:rgba(56,189,248,.09);border:1px solid var(--line);margin-bottom:24px}
-.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.45;transform:scale(.8)}}
-.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.08;font-weight:900;letter-spacing:1px}
-.hero h1 .hl{display:block;overflow:hidden}
-.hero h1 .hl>span{display:inline-block;transform:translateY(110%);animation:rise .9s var(--ease) forwards}
-.hero h1 .hl:nth-child(2)>span{animation-delay:.12s}
-.hero h1 .hl:nth-child(3)>span{animation-delay:.24s}
-@keyframes rise{to{transform:none}}
-.hero h1 .grad{background:linear-gradient(100deg,var(--teal),var(--sky) 40%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{margin:22px 0 30px;color:var(--ink2);font-size:clamp(15px,1.5vw,18px);max-width:560px}
-.hero-sub b{color:var(--ink)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:800;font-size:16px;
-  overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,filter .25s;will-change:transform}
-.btn-primary{color:#04121f;background:linear-gradient(120deg,var(--teal),var(--sky));box-shadow:0 14px 34px -12px rgba(56,189,248,.9)}
-.btn-primary:hover{box-shadow:0 18px 44px -12px rgba(56,189,248,1)}
-.btn-ghost{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.04)}
-.btn-ghost:hover{background:rgba(56,189,248,.12);box-shadow:inset 0 0 0 1px var(--line)}
-.btn .shine{position:absolute;top:0;bottom:0;width:46%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);pointer-events:none}
-.btn:hover .shine{animation:shine .85s ease}
-@keyframes shine{to{left:130%}}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(3.4);opacity:0}}
-.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px;max-width:560px}
-.kpi{padding:14px 12px;border-radius:16px;background:var(--glass2);border:1px solid var(--line2);text-align:center}
-.kpi b{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:900;background:linear-gradient(120deg,var(--sky),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.kpi span{font-size:12px;color:var(--ink3)}
-/* 右侧玻璃控制台 */
-.console{position:relative;padding:20px;border-radius:var(--radius-lg);transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform}
-.console::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),rgba(34,211,238,.0),rgba(34,211,238,.7),rgba(255,77,141,.55),rgba(168,85,247,.5),rgba(34,211,238,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;pointer-events:none;animation:spinBorder 6s linear infinite}
-.console-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.console-bar i{width:11px;height:11px;border-radius:50%;display:block}
-.console-bar i:nth-child(1){background:#ff5f57}.console-bar i:nth-child(2){background:#febc2e}.console-bar i:nth-child(3){background:#28c840}
-.console-bar span{margin-left:8px;font-size:12px;color:var(--ink3);letter-spacing:1.5px}
-.console-rows{display:flex;flex-direction:column;gap:9px}
-.crow{display:flex;align-items:center;gap:13px;width:100%;padding:12px 14px;border-radius:15px;text-align:left;
-  background:rgba(255,255,255,.035);border:1px solid var(--line2);transition:.28s var(--ease);position:relative;overflow:hidden}
-.crow .cbadge{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:12px;
-  color:#04121f;background:linear-gradient(135deg,var(--teal),var(--sky));box-shadow:0 6px 18px -6px rgba(56,189,248,.8)}
-.crow .cmeta{min-width:0;flex:1}
-.crow .cmeta b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crow .cmeta small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crow .ctag{flex:0 0 auto;font-size:10.5px;padding:3px 9px;border-radius:999px;color:var(--sky);background:rgba(56,189,248,.1);border:1px solid var(--line)}
-.crow:hover,.crow:focus-visible{background:rgba(56,189,248,.12);border-color:var(--line);transform:translateX(4px);box-shadow:0 10px 30px -14px rgba(56,189,248,.7)}
-.console.spotlight .crow:not(:hover):not(:focus-visible){opacity:.42;filter:saturate(.55)}
-.console-foot{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
-.launch-btn{position:relative;width:64px;height:64px;border-radius:50%;flex:0 0 auto;font-weight:900;font-size:13px;color:#04121f;
-  background:radial-gradient(circle at 32% 28%,#a5f3fc,var(--teal) 55%,#0ea5e9);box-shadow:0 0 0 0 rgba(34,211,238,.55),0 14px 30px -10px rgba(34,211,238,.9);animation:breathe 2.6s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:0 0 0 14px rgba(34,211,238,0),0 14px 30px -10px rgba(34,211,238,.9)}}
-.launch-btn:active{transform:scale(.94)}
-.console-foot .cf-txt b{font-size:14px;display:block}.console-foot .cf-txt small{color:var(--ink3);font-size:12px}
-.float-pill{position:absolute;font-size:11px;padding:6px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);
-  backdrop-filter:blur(10px);color:var(--sky);pointer-events:none;animation:floaty 5s ease-in-out infinite}
-.float-pill.p1{top:-16px;right:26px}.float-pill.p2{bottom:-14px;left:20px;animation-delay:1.4s;color:var(--pink);border-color:rgba(255,77,141,.3)}
-@keyframes floaty{50%{transform:translateY(-9px)}}
-.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink3);font-size:11px;letter-spacing:3px;z-index:3}
-.scroll-hint .mouse{width:22px;height:36px;border:1.5px solid var(--line);border-radius:12px;position:relative}
-.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--teal);animation:wheel 1.6s infinite}
-@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
-/* ============ S2 下潜镜头 ============ */
-.dive{height:190vh;padding:0;max-width:none}
-.dive-sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;padding:0 24px}
-.dive-inner{max-width:880px;will-change:transform,opacity}
-.dive-inner .sec-label{justify-content:center}
-.dive-inner h2{font-size:clamp(34px,6vw,72px);font-weight:900;line-height:1.12;letter-spacing:2px}
-.dive-inner h2 .grad{background:linear-gradient(100deg,var(--teal),var(--sky),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.dive-inner p{color:var(--ink2);margin:22px auto 0;max-width:620px;font-size:17px}
-.dive-meter{margin:34px auto 0;max-width:420px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.dive-meter i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--pink));box-shadow:0 0 14px rgba(56,189,248,.7)}
-.dive-pct{margin-top:12px;font-size:13px;color:var(--ink3);letter-spacing:2px}
-/* 锚点跳转避开 sticky 导航 */
-section[id]{scroll-margin-top:92px}
-/* 汇聚峰值时 DOM 标题淡出，让粒子字形成为主角 */
-.dive-inner h2,.dive-inner p{transition:opacity .22s ease}
-/* ============ S3 引擎矩阵 ============ */
-.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.filter-pill{padding:9px 20px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:.25s}
-.filter-pill[aria-pressed="true"]{color:#04121f;background:linear-gradient(120deg,var(--teal),var(--sky));border-color:transparent;box-shadow:0 8px 22px -10px rgba(56,189,248,.9)}
-.engine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.ecard{position:relative;padding:22px;border-radius:20px;cursor:pointer;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s,border-color .3s,opacity .3s,filter .3s;will-change:transform}
-.ecard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(125,211,252,.16),transparent 60%)}
-.ecard:hover::after,.ecard:focus-visible::after{opacity:1}
-.engine-grid.spotlight .ecard:not(:hover):not(:focus-within){opacity:.4;filter:saturate(.5)}
-.e-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
-.e-badge{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#04121f;background:linear-gradient(135deg,var(--teal),var(--sky))}
-.e-top h3{font-size:16.5px;font-weight:800}
-.e-ver{font-size:11.5px;color:var(--ink3);margin-top:2px}
-.e-status{margin-left:auto;flex:0 0 auto;font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:700}
-.st-main{color:#04121f;background:var(--teal)}.st-stable{color:#a7f3d0;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4)}
-.st-mnk{color:var(--sky);background:rgba(56,189,248,.14);border:1px solid var(--line)}.st-custom{color:#fcd34d;background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.35)}
-.e-desc{font-size:13px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.e-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin:13px 0;font-size:12px;color:var(--ink3)}
-.e-meta b{color:var(--ink2);font-weight:700;margin-right:5px}
-.e-foot{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--teal);font-weight:700}
-.e-foot svg{width:15px;height:15px}
-/* 水波彩蛋 */
-.water-panel{margin-top:34px;padding:0;overflow:hidden;position:relative;height:230px;border-radius:var(--radius-lg)}
-#waterCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.water-hint{position:absolute;left:20px;top:16px;font-size:13px;color:var(--sky);pointer-events:none;display:flex;align-items:center;gap:8px}
-.water-hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
-/* ============ 特性浮层 ============ */
-.feature-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.fchip{padding:20px;border-radius:18px;background:var(--glass2);border:1px solid var(--line2);transition:.3s var(--ease)}
-.fchip:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 18px 44px -22px rgba(56,189,248,.7)}
-.fchip .fi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;background:rgba(56,189,248,.12);border:1px solid var(--line);color:var(--teal)}
-.fchip .fi svg{width:20px;height:20px}
-.fchip h3{font-size:15.5px;margin-bottom:6px}.fchip p{font-size:13px;color:var(--ink2)}
-/* ============ 下载 ============ */
-.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.dl-card{padding:28px;border-radius:var(--radius-lg);position:relative;overflow:hidden}
-.dl-card h3{font-size:21px;font-weight:900;display:flex;align-items:center;gap:11px}
-.dl-card .dl-ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(56,189,248,.08));border:1px solid var(--line);color:var(--teal)}
-.dl-card .dl-ico svg{width:22px;height:22px}
-.dl-meta{margin:16px 0;display:grid;gap:8px;font-size:13.5px;color:var(--ink2)}
-.dl-meta b{color:var(--ink);font-weight:700}
-.dl-status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;margin:6px 0 16px;
-  color:#fcd34d;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
-.dl-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#fbbf24;box-shadow:0 0 9px #fbbf24}
-.dl-card .btn{width:100%;justify-content:center}
-.dl-hint{margin-top:13px;font-size:12px;color:var(--ink3);text-align:center}
-/* ============ FAQ ============ */
-.faq-list{display:grid;gap:12px;max-width:860px}
-.faq-item{border-radius:16px;background:var(--glass2);border:1px solid var(--line2);overflow:hidden;transition:border-color .3s}
-.faq-item[open]{border-color:var(--line);background:rgba(20,34,66,.5)}
-.faq-item summary{list-style:none;cursor:pointer;padding:19px 22px;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:"+";font-size:22px;color:var(--teal);font-weight:400;transition:transform .3s var(--ease);flex:0 0 auto}
-.faq-item[open] summary::after{transform:rotate(45deg)}
-.faq-item .faq-body{padding:0 22px 20px;color:var(--ink2);font-size:14px}
-/* ============ 支持 ============ */
-.support-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;padding:38px;border-radius:var(--radius-lg)}
-.support-panel h2{font-size:clamp(24px,3vw,34px);font-weight:900;margin-bottom:14px}
-.support-panel p{color:var(--ink2);margin-bottom:12px}
-.support-panel .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.contact-chip{padding:9px 16px;border-radius:999px;font-size:13px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink2)}
-.qr-box{justify-self:center;text-align:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.qr-box img{width:188px;height:188px;border-radius:14px;background:#fff;padding:8px}
-.qr-box small{display:block;margin-top:12px;color:var(--ink3);font-size:12px}
-/* ============ 页脚 ============ */
-footer{position:relative;z-index:2;border-top:1px solid var(--line2);padding:40px 24px 56px;text-align:center;color:var(--ink3);font-size:13px;background:rgba(5,7,15,.55);backdrop-filter:blur(10px)}
-footer .fbrand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:var(--ink);margin-bottom:12px}
-footer .fbrand img{width:28px;height:28px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(148,197,255,.18);object-fit:cover}
-footer p{max-width:720px;margin:6px auto}
-/* ============ 弹层 ============ */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-backdrop{position:absolute;inset:0;background:rgba(3,6,14,.72);backdrop-filter:blur(8px);animation:fade .25s ease}
-@keyframes fade{from{opacity:0}}
-.modal-box{position:relative;width:min(640px,calc(100vw - 24px));max-height:86vh;overflow-y:auto;border-radius:24px;padding:30px;
-  background:linear-gradient(180deg,rgba(18,30,58,.97),rgba(9,15,32,.98));border:1px solid var(--line);box-shadow:var(--shadow);
-  animation:pop .32s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
-.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);font-size:18px;color:var(--ink2)}
-.modal-close:hover{color:#fff;background:rgba(255,255,255,.07)}
-.modal-box h3{font-size:23px;font-weight:900;padding-right:44px}
-.modal-box .m-sub{color:var(--teal);font-size:13px;margin:6px 0 18px}
-.modal-list{display:grid;gap:11px;margin:16px 0}
-.modal-list li{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:13.5px;padding:11px 14px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
-.modal-list .k{color:var(--ink3);font-weight:700}
-.modal-note{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line2);padding-top:14px;margin-top:8px}
-.dl-modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.dl-modal-actions .btn{flex:1;min-width:180px;justify-content:center}
-.dl-path{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line2);font-size:12.5px}
-.dl-path code{flex:1;overflow-wrap:anywhere;color:var(--sky)}
-.copy-btn{flex:0 0 auto;padding:7px 13px;border-radius:9px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--sky)}
-/* ============ 入场降级 ============ */
-html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-html.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none}}
+
 /* ============ 响应式 ============ */
-@media (max-width:1024px){
-  .hero{grid-template-columns:1fr;gap:40px;padding-top:110px}
-  .nav-links,.nav-cta{display:none}.menu-btn{display:flex}
-  .support-panel{grid-template-columns:1fr}
+@media only screen and (max-width:950px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
 }
-@media (max-width:768px){
-  section{padding:72px 18px}
-  .hero{padding-top:104px}
-  .kpi-strip{grid-template-columns:repeat(2,1fr)}
-  .dl-grid{grid-template-columns:1fr}
-  .engine-grid{grid-template-columns:1fr}
-  .console{padding:16px}
-  .float-pill.p1{right:10px}.float-pill.p2{left:10px}
-  .modal-box{padding:24px 20px;max-height:88vh}
-  .modal-list li{grid-template-columns:56px 1fr}
-  .scroll-hint{display:none}
-  .water-panel{height:200px}
+@media only screen and (max-width:768px){
+  .header{padding:18px 20px}
+  .nav,.header .header-cta{display:none}
+  .menu-btn{display:block}
+  section{padding:80px 0}
+  .feature-grid{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .update{grid-template-columns:1fr;gap:8px}
+  .dl-card{grid-template-columns:1fr}
+  .dl-side{align-items:flex-start}
+  .dl-side .mono-note{text-align:left}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer-bottom{flex-direction:column;align:flex-start}
+  .hero h1{font-size:clamp(44px,13vw,64px)}
 }
-@media (max-height:900px) and (min-width:1025px){
-  .hero{padding-top:104px;padding-bottom:58px}
-  .kpi-strip{margin-top:26px}
-}
-@media (max-width:390px){
-  .hero h1{font-size:34px}
-  .hero-cta .btn{width:100%;justify-content:center}
-  .kpi-strip{gap:9px}.kpi{padding:11px 8px}
-  .nav{margin-top:10px;padding:8px 12px}
-  .brand small{display:none}
-  .modal-box{width:calc(100vw - 24px);padding:22px 16px}
-  .dl-path{flex-direction:column;align-items:stretch}
-}
-/* 网盘备用通道 */
-.pan-box{position:relative;z-index:1;margin-top:22px;padding:24px 28px;border-radius:22px;border:1px solid var(--line);background:var(--glass)}
-.pan-head{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.pan-head b{font-size:16px;color:var(--ink)}
-.pan-head span{font-size:13px;color:var(--ink3);line-height:1.7}
-.pan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.pan-item{display:flex;flex-direction:column;gap:9px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(13,22,44,.55);text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease,background .18s ease}
-.pan-item:hover{transform:translateY(-2px);border-color:rgba(125,211,252,.45);background:rgba(56,189,248,.07)}
-.pan-top{display:flex;align-items:center;gap:9px}
-.pan-badge{flex:none;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;color:#06121f;background:linear-gradient(135deg,#7dd3fc,#a5b4fc)}
-.pan-badge.quark{background:linear-gradient(135deg,#fbbf24,#fb7185);color:#1a0e05}
-.pan-name{font-size:14px;font-weight:800;color:var(--ink)}
-.pan-link{font-size:11.5px;color:var(--ink3);word-break:break-all;line-height:1.55;font-family:ui-monospace,Consolas,monospace}
-.pan-code{font-size:12px;color:var(--teal);font-weight:700}
-.pan-go{margin-top:auto;font-size:12.5px;font-weight:800;color:var(--cyan)}
-.e-status.st-install{color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}
-@media (max-width:860px){.pan-grid{grid-template-columns:1fr}.pan-box{padding:20px 18px}}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-<header class="nav" role="banner">
-  <a class="brand" href="#hero" aria-label="XINMO 首页">
-    <img src="assets/logo.png" alt="XINMO 启动器图标" width="30" height="30">
-    <span>XINMO<small>小寞启动器 · 6.0</small></span>
+<!-- ===== 顶部导航 ===== -->
+<header class="header" id="header">
+  <a class="brand" href="#hero" aria-label="XINMO 7.0 首页">
+    <img src="assets/logo.png" alt="XINMO">
+    <span class="brand-name">XINMO 7.0</span>
   </a>
-  <nav class="nav-links" aria-label="主导航">
+  <nav class="nav" aria-label="主导航">
     <a href="#features">特性</a>
-    <a href="#engines">引擎矩阵</a>
+    <a href="#updates">更新</a>
     <a href="#download">下载</a>
     <a href="#faq">常见问题</a>
-    <a href="#support">支持</a>
   </nav>
-  <button class="nav-cta" type="button" data-dl="setup">下载 6.0.3</button>
+  <a class="header-cta" href="#download">下载 7.0.0</a>
   <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileDrawer"><span></span></button>
 </header>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="移动端导航" hidden>
+<aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="移动端导航">
   <button class="drawer-close" id="drawerClose" aria-label="关闭菜单">✕</button>
   <a href="#features">特性</a>
-  <a href="#engines">引擎矩阵</a>
+  <a href="#updates">更新</a>
   <a href="#download">下载</a>
   <a href="#faq">常见问题</a>
-  <a href="#support">支持</a>
-  <button class="nav-cta" type="button" data-dl="setup">下载 6.0.3</button>
+  <a class="header-cta" href="#download">下载 7.0.0</a>
 </aside>
 
 <main>
-<!-- ============ SCENE 1 首屏 ============ -->
+<!-- ===== 首屏 ===== -->
 <section class="hero" id="hero" aria-label="首屏">
-  <div class="hero-copy">
-    <span class="hero-badge rv in"><span class="dot"></span>XINMO 7.0.0 已上线（2026-12-22 · 修复包 r6b：补打 5 套修改器组件 tools\ + 自动注入时机修复 · VODKA v0.9.0 汉化 / F9/F10 全中文）· 单引擎 Xiaomo · 本页下载区＝6.0.3 多引擎版</span>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,196,84,.7);background:linear-gradient(135deg,rgba(255,196,84,.18),rgba(255,128,64,.10));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#ffd27a;font-size:15px">⚠️ XINMO 7.0.0 补包 r6b（2026-12-22）：修复 R6 安装包漏打 5 套修改器组件（tools\ 全量补入）+ 自动注入时机修复（GTAVI Master 菜单实测可打开）</b><br>
-      <b>问题</b>：R6 安装包装好后修改器页三张卡缺文件、GTAVI Master 注入不了——排查确认 <b>R6 的 payload / stage / setup 漏打了整个 <code>tools\</code> 目录</b>（旧打包脚本显式排除 tools，安装脚本又用 <code>Excludes: tools\*</code> 兜底排除），只有老机器的 live 目录还留着工具。另外桥读 gta6master 日志 <code>Registered thread count: 0.</code> 被末尾句点卡住，标题界面太早注入后不卸载不重试，带 0 线程硬挂进剧情再开菜单会让游戏崩溃。<br>
-      <b>r6b 修复</b>：① 把 live 的 <b>5 套修改器工具全量补进 payload / stage / 安装包</b>：<code>tools\gta6master</code>（gta6master-cli.exe 注入器 / gta6master.dll 菜单 DLL / gta6master.exe 加载器 / 说明·docs·examples）、<code>tools\worldsmith</code>、<code>tools\vicex-larp</code>、<code>tools\k6mod</code>、<code>tools\cheatmenu</code>，共 <b>65 文件 55,421,604 B</b>，安装后与 live 逐文件哈希一致；② <b>桥 v10</b>：标题/加载界面（窗口标题 <code>draws/frame</code>&lt;300）不注入，进入单机剧情脚本线程就绪后再自动注入（实测脚本线程 64，Insert/F8 打开中文菜单成功），并修复线程数 <code>0.</code> 解析作为卸载兜底；③ 前端 <b>v13 / 公告 v700r6b</b>。<br>
-      <b>VODKA v0.9.0 汉化与 F9/F10 全中文不变</b>：F9 紧凑/完整、F10 画面/显示/控制/按键绑定/高级 逐张截图核对无「?」；GTAVI Master 中文菜单真实截屏（<code>gta6master.Menu</code> 840×780 可见）；联机（开房 UPnP / 邀请码 / 关闭清理 / 加入 / 错误提示 / 一键联机）、启动器五卡 / 键盘 / 手柄 / 工作台 / Mods / 公告全功能真机回归通过。<br>
-      <b>新安装包</b>：<code>Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6b.exe</code>（非固实 <code>lzma2/normal</code>，<b>340,214,172 B</b>，SHA256 <code>C3188AE9BEA9CAE799D9AE43C285054A7000EAD28C7A6607F463F09C98FC4A84</code>）；干净目录静默安装 exit 0，<b>379 文件（含 tools 65 文件）与 stage 哈希一致</b>。建议直接下载 r6b 覆盖安装（现场 mods / 设置 / 存档不动）。<br>
-      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#ffd27a;font-weight:700;text-decoration:none">GitHub 仓库</a>
-    </div>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(127,231,255,.6);background:linear-gradient(135deg,rgba(64,224,208,.20),rgba(126,232,150,.14));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#7fe7ff;font-size:15px">⚡ XINMO 7.0.0 修复包 r6（2026-12-22）：VODKA 更新至正式版 v0.9.0 · 汉化重做 · F9/F10 全中文无问号</b><br>
-      <b>上游正式版</b>：VODKA 官方仓库已发布 <b>v0.9.0 正式版</b>（GitHub release 已取消 pre-release，2026-12-22 发布，tag <code>v0.9.0</code> / commit <code>e71f45ab581e…</code>，不再是 rc.4）。7.0 内置引擎从 v0.9.0-rc.4 整包升级到官方 win64 正式版：<code>vodka.exe</code>、<code>vodka-launcher.exe</code>（0.9.0）、CHANGELOG / README / 许可证同步；<code>vodka.exe.orig</code> 保留官方原版（SHA256 <code>815B6AB5…CB87</code>，官方 win64 包 <code>c748557f…a437e</code> 校验一致）。<br>
-      <b>汉化按 v0.9.0 重做</b>：把 rc.4 同款汉化补丁（zh-CN i18n 词典 + Advisor 限帧提示 + 设置菜单/显存行本地化 + 内嵌 <code>HanSubset</code> 中文字体）移植到 v0.9.0 源码重新编译（不是照搬旧二进制）；v0.9.0 新增的「16x 各向异性过滤 / 全细节反射 / 贴图锐度（锐利 / 柔和）/ 显存占用」等词条全部补齐中文，中文字体子集按新词典重新生成（缺字 0）。新汉化 <code>vodka.exe</code> <b>831C3AAF…D8C6</b>（38,837,248 B）。<br>
-      <b>F9 / F10 全中文</b>：真机启动实测逐张截图核对——F9 性能浮层（紧凑 / 完整）与 F10 设置菜单五个页签（画面 / 显示 / 控制 / 按键绑定 / 高级）中文正常、<b>无「?」</b>；F10 页脚显示 <code>VODKA 0.9.0</code>。<br>
-      <b>桥 v8 · 前端 v12</b>：引擎种子改为 <code>UpstreamTag=v0.9.0</code>、<code>UpstreamCommit=e71f45ab…</code>、<code>Name=VODKA v0.9.0</code>；首屏、引擎页、工作台、闲聊回复统一显示 <b>VODKA v0.9.0 正式版（汉化）</b>，「检查更新」不再提示 rc.4。<b>现场保留</b>：mods（ViceHook.dll / PersistentBodyguards / vi_radio）206 个文件哈希未变，<code>launcher-config.json</code>、<code>settings.ini</code>、dlss / fsr / xess / streamline 原样；启动到 title 无崩溃、着色器正常，一键联机 / 创建房间（UPnP 自动映射）/ 加入房间回归通过。<br>
-      <b>R6 旧安装包（已作废）</b>：<code>Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6.exe</code> 漏打 <code>tools\</code> 5 套修改器组件，请改用上方 <b>r6b</b> 新包。
-      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
-    </div>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(126,232,150,.55);background:linear-gradient(135deg,rgba(126,232,150,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#9df2b0;font-size:15px">🎮 XINMO 7.0.0 修复包 r5（2026-12-22）：创建房间自动 UPnP 端口映射 + 跨网检测 / 组网引导 · 默认修改器换成 GTAVI Master</b><br>
-      <b>自动打通公网端口</b>：点<b>「开房并开始游戏」</b>时，启动器在开 vimp host 的同时用 UPnP 找家里路由器要端口映射——UDP SSDP 发现 IGD → 解析网关 XML → SOAP <code>AddPortMapping</code>，<b>TCP + UDP 都加</b>（描述 <code>XINMO7-VIMP</code>，租期 120 分钟，网关只支持永久租期 / 端口冲突自动重试）；进度条多一步<b>「正在打通公网端口（UPnP）…」</b>，全程最多等 4.6 秒、必回结果、<b>不阻塞开房</b>。成功后界面显示<b>「✓ 公网端口已自动映射（TCP/UDP）」</b>+ 公网 IP / 局域网 IP + 网关型号 + 耗时，邀请码照旧发给朋友即可跨网直连。<br>
-      <b>失败不挡开房</b>：给出中文原因 + 可折叠指引——路由器开 UPnP / 手动转发 UDP+TCP 端口 / 用 Radmin VPN·ZeroTier 同网段 / 同 Wi-Fi 直连；网关的 <code>GetExternalIPAddress</code> 与 ipify·icanhazip 合并判定 NAT：出口是运营商大内网（CGNAT 100.64–100.127）或路由器 WAN 口是内网地址（双重 NAT）时直接提示需端口转发或组网工具，邀请码自动退回局域网地址（格式不变，加入流程完全兼容）。<br>
-      <b>清理</b>：关闭房间 / 取消开房 / 退出程序自动 <code>DeletePortMapping</code> 并回读验证映射已删（结果写 <code>userData\vimp-upnp.log</code>）；纯 Node 内置模块实现，不引新依赖。<br>
-      <b>默认修改器 → GTAVI Master</b>：启动游戏时<b>自动注入的默认修改器从 WorldSmith 换成 GTAVI Master</b>（注入式，游戏内 <b>Insert / Home</b> 开菜单，桥的 F8 备用转发为 Insert）。旧配置里记的旧默认（worldsmith / xiaoluo，或早期测试留下的 vicex）启动时自动迁移一次到 GTAVI Master；之后手动切回 WorldSmith 会被记住、不再改回。「04 修改器」页顶部「默认修改器」默认高亮 GTAVI Master，<b>WorldSmith（投放式 F8）与 ViceX（F5）卡片照旧保留</b>，可随时手动切换或点【注入】；工作台「系统」页诊断行同步显示「默认 GTAVI Master · 目标 GTAVI Master（master）」。<br>
-      实测：中兴 ZXHN E2633 路由器真机 UDP+TCP 双映射成功（0.77 秒）、关闭后删除并验证 714 不存在、零残留；mock 网关单测 40/40；live 录屏无闪烁。<br>
-      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
-    </div>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,196,84,.6);background:linear-gradient(135deg,rgba(255,196,84,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#ffd98a;font-size:15px">🎮 XINMO 7.0.0 修复包 r4（2026-12-22）：联机「创建房间 / 加入房间」+ 一键邀请码 · F9/F10 中文问号修复</b><br>
-      <b>联机</b>：ONLINE 联机页并排两个大按钮——<b>「创建房间（房主）」</b>和<b>「加入房间」</b>，原「▶ 一键联机」收窄保留在下方快捷入口。当房主：选人数（2–32）、端口（默认 7788）、房间密码（默认随机 4 位，可「随机」或留空）→「开房并开始游戏」，自动执行 <code>vimp host --lan</code> 开服并把你自己拉进房；面板给出可复制的<b>「XM7-」一键邀请码</b>与<b>邀请文本</b>（带「已复制 ✓」提示）、本机局域网 IP 和公网 IP，并提示同一 Wi-Fi 直接连 / 远程朋友需在路由器把 UDP 端口转发到本机。加入方：点「加入房间」→ 粘贴好友的邀请码（整段邀请文本也行）或直接填 <code>IP:端口</code> → 一键解析地址/端口/密码并自动 <code>vimp play</code> 拉起 VODKA；邀请码写错/被改动会给中文原因；最近去过的房间自动记住，点一下即可再进；「关闭房间」/取消联机/退出都会把 vimp host 与 vimp-server 收干净。<br>
-      <b>VODKA F9 / F10 中文问号</b>：已定位为汉化构建的屏显文本引擎只内嵌了拉丁字体（Archivo），遇到汉字字形缺失就统一回退成「?」。现已内嵌一份微软雅黑常用汉字子集（759 字、768 字形）并给屏显引擎加上「拉丁字体 → 内嵌汉字字体 → 系统字体」三级回退：游戏内 F9 性能浮层（帧时间 / 1% 低帧 / 正在准备着色器 / 整机 / 显存 / 管线…）与 F10 设置菜单五个页签（画面 / 显示 / 控制 / 按键绑定 / 高级）全部正常显示简体中文，不再出现问号（少量上游本就没有中文词条的英文原样保留，如着色器编译横幅、<code>Colour filter</code>、FPS/Esc/Tab）。<br>
-      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
-    </div>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(126,232,150,.55);background:linear-gradient(135deg,rgba(126,232,150,.16),rgba(64,224,208,.12));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#9df2b0;font-size:15px">🎮 XINMO 7.0.0 修复包 r3（2026-12-22）：联机一键傻瓜化 · 启动器全界面手柄操控</b><br>
-      <b>联机</b>：联机卡打开只剩一个「▶ 一键联机」大按钮——自动准备官方 VI:MP（本机已有直接复用）、自动带上上次连过的服务器（没连过用内置默认）、自动认游戏本体并拉起，下面四步中文进度（准备客户端 → 准备游戏与昵称 → 启动游戏 → 进入服务器），随时可「取消联机」，失败给白话原因（如「端口不对：要在 1–65535 之间」）；IP / 端口 / 密码 / 服务器列表 / 打开官方窗口 / 换联机方式全部折进「高级设置 ▾」，平时不用看；退出或取消后引擎 mods 目录的 ViceHook / vi_radio / PersistentBodyguards 自动还原，不丢模组。
-      <b>手柄</b>：左摇杆 / 十字键移动焦点，<b>A</b> 确认，<b>B</b> 返回 / 关弹层，<b>LB·RB</b> 换页、切卡片与工作台面板，<b>X</b> 直达联机，<b>Y</b> 回首页，<b>Start</b> 开关主菜单（长按 1.2 秒进按键校准），启动键须同时按 LT+RT 再按 A 防误触；检测到手柄才显示焦点环与底部按键提示条，改用键盘鼠标自动收起，输入框打字时摇杆与 A 不生效（B 退出输入），启动器窗口不在前台时不抢手柄；设置页「界面」新增「手柄操控启动器」开关（默认开）。
-      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
-    </div>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(64,224,208,.55);background:linear-gradient(135deg,rgba(64,224,208,.16),rgba(255,176,64,.10));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#7fe7ff;font-size:15px">🚀 XINMO 7.0.0 已上线（2026-12-22 修复包 · 单引擎 Xiaomo · VODKA v0.9.0 正式版 汉化）</b><br>
-      7.0 主线只保留 <b>Xiaomo（VODKA）</b> 一套引擎，6 个旧引擎全部下线。12.22 修复包把昨晚反馈的几件事一次修完：<b>大厅</b>不再误报离线（云端可达时的空大厅按在线空态显示，不再弹「离线本机留言板」）；<b>云身份恢复码</b>统一为 <code>XM-XXXX-XXXX-XXXX</code>（XM + 12 位 = 14 个字母数字，连字符可留可不留），旧「16 位」误拒已修；<b>联机</b>面板地址 / 端口 / 密码真正交给官方 vimp.exe，并新增「打开官方 VI:MP 窗口」（VI:MP 已随上游 v0.3.6）；首页清单的 <b>VODKA 核心 / 数据目录 / 缓存目录</b> 已写入上游启动器配置；<b>运行库</b> 20 项全部校验通过（D3D12 Agility SDK 1.620.2、SDL3 3.4.20、DLSS 310.9.16、DLSS Ray Reconstruction 310.9.16、FSR / XeSS / Streamline / MFG 全套）；<b>桥</b>修复命名管道关闭竞态与 8 实例上限耗尽；<b>引擎</b>跟进上游 VODKA v0.9.0-rc.4（AMD RDNA 光追卡死修复、NVIDIA DXCache 启动冻结修复）；删掉虚拟内存桩 / 问卷占位等无效按钮，键位表改回 VODKA 真实按键。
-      <a href="https://github.com/sixiaomo/XINMO-Launcher" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub 仓库</a>
-    </div>
-    <div style="margin:14px 0 2px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,196,87,.45);background:linear-gradient(135deg,rgba(255,176,64,.16),rgba(64,224,208,.10));font-size:14px;line-height:1.75;color:#eef6ff;max-width:700px">
-      <b style="color:#ffd27a;font-size:15px">🚀 XINMO 6.0.3 稳定版已发布（2026-12-17 仅 F8 重发 · VODKA v0.7.7）· 建议所有旧版本更新</b><br>
-      6.0.3 集成最新引擎：VODKA 升级官方 v0.7.7（含 Reflex 2 Frame Warp 310.7、D3D12/DLSS/FSR/Streamline 全套运行库，已通过命名管道 engine.list 冒烟与包内 SHA256 校验）、dilih-stable 1.4.2-zh，并随包加入 AMD 实验引擎 VIda rt-v2.0.1 与 ReVIctory-ZH v0.10.0（AMD 显卡可在引擎仓库按需启用）；桥新增 vodka 已知构建自适应识别与版本展示，前端关于版本号同步 6.0.3。延续多引擎统一管理、窗口化、分辨率预设、键位与 Mods / 存档 / 诊断能力。旧版（4.x / 5.x）配置与 6.0 不通用，建议下载整包全新安装：<br><b style="color:#7fe7ff">【2026-12-17 重发 · 仅保留 F8 WorldSmith 注入通道】</b>为避免多个修改器同时注入冲突，本版默认关闭 F1 Kerosene 与 F4 GHST/旧 Travers（不再随包启用），仅保留 F8 小寞 WorldSmith；F8 为投放式 mod，完全关闭游戏后由启动器自动投放，重启游戏后按 F8 调出。如需恢复 F1/F4，可从旧版包或备份取回对应文件。
-      <a href="#download" style="color:#7fe7ff;font-weight:700;text-decoration:none">官网下载</a> ·
-      <a href="https://github.com/sixiaomo/XINMO-Launcher/releases/tag/v6.0.3" target="_blank" rel="noopener" style="color:#7fe7ff;font-weight:700;text-decoration:none">GitHub Release</a> ·
-      <a href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-setup.exe" target="_blank" rel="noopener" style="color:#7fe7ff;text-decoration:none">setup.exe（1247MB）</a> ·
-      <a href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-portable.zip" target="_blank" rel="noopener" style="color:#7fe7ff;text-decoration:none">portable.zip（1724MB）</a>
-    </div>
-    <h1>
-      <span class="hl"><span>多引擎一键切换，</span></span>
-      <span class="hl"><span>你的 <span class="grad">GTA6 启动器</span></span></span>
-      <span class="hl"><span>即点即进。</span></span>
+  <div class="marquee" aria-hidden="true">
+    <div class="row"><span class="strip">XINMO 7.0 · VODKA EDITION · GTA6 LAUNCHER ·&nbsp;</span></div>
+    <div class="row"><span class="strip">XINMO 7.0 · VODKA EDITION · GTA6 LAUNCHER ·&nbsp;</span></div>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="hero-badge rv in"><span class="dot"></span>VODKA v0.9.0 汉化内核 · 2026-12-24 构建 R6l</span>
+    <h1 class="rv in">
+      <span class="en">XINMO LAUNCHER 7.0</span>
+      为 GTA6 打造的<br>多引擎启动器
     </h1>
-    <p class="hero-sub">小寞启动器 XINMO 6.0：VODKA、dilih、LARP、CNF、Victory-Neo 等 14 款引擎，一键切换；<b>弹幕 Overlay（Ctrl+Alt+C）</b>、开黑留言板、画质挡位与键位自定义全部内置。右侧控制台可直接悬停体验，滚动查看引擎矩阵与下载。</p>
-    <div class="hero-cta">
-      <button class="btn btn-primary magnetic" type="button" data-dl="setup"><span class="shine"></span>下载 setup.exe</button>
-      <a class="btn btn-ghost magnetic" href="#engines">进入引擎矩阵</a>
+    <p class="hero-sub rv in">
+      小寞启动器 XINMO 7.0 基于 <strong>VODKA v0.9.0</strong> 汉化内核构建：一键启动、联机开房与邀请码、修改器自动注入、Mods 仓库管理、全界面手柄操控，全部内置在同一个启动器里。
+    </p>
+    <div class="hero-actions rv in">
+      <a class="btn primary" href="#download">下载安装版 <span class="arr">→</span></a>
+      <a class="btn ghost" href="#features">查看特性</a>
     </div>
-    <div class="kpi-strip" aria-label="产品概览">
-      <div class="kpi"><b data-count="14">0</b><span>引擎总数</span></div>
-      <div class="kpi"><b data-count="9">0</b><span>NVIDIA 引擎</span></div>
-      <div class="kpi"><b data-count="5">0</b><span>AMD 引擎</span></div>
-      <div class="kpi"><b data-count="0">0</b><span>虚假在线人数</span></div>
-    </div>
-  </div>
-
-  <div class="console glass tilt rv in" id="console" aria-label="交互控制台预览">
-    <span class="float-pill p1">FSR 4.1 · DLSS 310</span>
-    <span class="float-pill p2">弹幕 Ctrl+Alt+C</span>
-    <div class="console-bar"><i></i><i></i><i></i><span>XINMO CONSOLE · 实时预览</span></div>
-    <div class="console-rows" id="consoleRows">
-      <button class="crow" type="button" data-engine="vodka"><span class="cbadge">VDK</span><span class="cmeta"><b>VODKA v0.7.7-official</b><small>NVIDIA 主力推荐 · Reflex2 · engines/vodka</small></span><span class="ctag">主力</span></button>
-      <button class="crow" type="button" data-engine="dilih"><span class="cbadge">DLH</span><span class="cmeta"><b>dilih-stable 1.4.2-zh</b><small>DLSS / FSR / D3D12Core</small></span><span class="ctag">稳定</span></button>
-      <button class="crow" type="button" data-engine="larp"><span class="cbadge">LARP</span><span class="cmeta"><b>LARP LarpCity v1.3.1</b><small>官方 LarpCity 分支</small></span><span class="ctag">稳定</span></button>
-      <button class="crow" type="button" data-engine="cnf"><span class="cbadge">CNF</span><span class="cmeta"><b>LARP CNF-MNK</b><small>原生键鼠稳定向</small></span><span class="ctag">键鼠</span></button>
-      <button class="crow" type="button" data-engine="neo"><span class="cbadge">NEO</span><span class="cmeta"><b>Victory-Neo v2026.12.04</b><small>engines/neo · 含 D3D12</small></span><span class="ctag">稳定</span></button>
-    </div>
-    <div class="console-foot">
-      <button class="launch-btn magnetic" id="launchBtn" type="button" aria-label="一键启动（控制台预览，实际启动请在启动器内操作）">启动</button>
-      <div class="cf-txt"><b>一键启动 · 控制台预览</b><small>悬停引擎行聚焦点亮，点击查看详情；实际启动请在启动器内操作</small></div>
-    </div>
-  </div>
-
-  <div class="scroll-hint" aria-hidden="true"><span class="mouse"></span>SCROLL</div>
-</section>
-
-<!-- ============ SCENE 2 下潜 / 汇聚 ============ -->
-<section class="dive" id="dive" aria-label="滚动镜头：下潜与粒子汇聚">
-  <div class="dive-sticky">
-    <div class="dive-inner" id="diveInner">
-      <span class="sec-label">SCENE 02 · 连续镜头穿越</span>
-      <h2>海岸下潜，粒子<span class="grad">汇聚成 XINMO</span><br>再进入悬浮控制台空间</h2>
-      <p>这不是翻页淡入：滚动进度连续驱动背景粒子的汇聚弹簧、海岸到深空的色相过渡与标题缩放位移。继续向下，进入引擎矩阵。</p>
-      <div class="dive-meter" aria-hidden="true"><i id="diveBar"></i></div>
-      <div class="dive-pct" id="divePct">镜头进度 0%</div>
-    </div>
+    <figure class="hero-figure rv in">
+      <img src="media/hero-1.jpg" alt="XINMO 7.0 启动器主界面实机截图">
+      <figcaption>XINMO 7.0 · 启动器主界面（深色星空 / 玻璃拟态 / 大标题 XINMO7.0）</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ============ SCENE 3 引擎矩阵 ============ -->
-<section id="engines" aria-label="引擎矩阵">
-  <div class="sec-head rv">
-    <span class="sec-label">SCENE 03 · 悬浮控制台空间</span>
-    <h2>14 款引擎统一入口，<em>悬停聚焦、点击查看</em></h2>
-    <p>引擎清单共 14 款（NVIDIA 9 / AMD 5），本机已安装 11 款；VIda、ReVIctory 等可在引擎仓库按需安装。数据来自本机 engines 目录与 BUILD 记录，不编造版本。悬停或键盘 Tab 聚焦某张卡片时，其余卡片自动压暗；点击打开详情弹层（Esc 关闭、焦点陷阱）。</p>
-  </div>
-  <div class="filter-bar rv" role="group" aria-label="按显卡筛选引擎">
-    <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">全部 14</button>
-    <button class="filter-pill" type="button" data-filter="nvidia" aria-pressed="false">NVIDIA</button>
-    <button class="filter-pill" type="button" data-filter="amd" aria-pressed="false">AMD</button>
-  </div>
-  <div class="engine-grid" id="engineGrid" aria-live="polite"></div>
-
-  <div class="water-panel glass rv" id="waterPanel">
-    <canvas id="waterCanvas" aria-label="阻尼水波彩蛋：移动或触摸产生涟漪"></canvas>
-    <div class="water-hint">彩蛋 · 在水面移动 / 按住拖动（支持触摸），涟漪带阻尼回弹</div>
-  </div>
-</section>
-
-<!-- ============ 特性（后续章节精简浮层） ============ -->
+<!-- ===== 特性 ===== -->
 <section id="features" aria-label="核心特性">
-  <div class="sec-head rv">
-    <span class="sec-label">FEATURES · 真实能力</span>
-    <h2>不堆参数，只写<em>本机真实可用</em>的部分</h2>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-label">FEATURES · 真实能力</span>
+      <h2>不堆参数，只写本机真实可用的部分</h2>
+      <p>以下能力均已在 7.0 真机回归通过，覆盖启动、联机、修改器、Mods 与手柄全流程。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature rv">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/></svg></div>
+        <div class="f-tag">ENGINE · 内核</div>
+        <h3>VODKA v0.9.0 汉化内核</h3>
+        <p>引擎跟进官方正式版 v0.9.0，汉化按新版源码重做；F9 紧凑/完整、F10 画面/显示/控制/按键绑定/高级逐张核对，界面全中文、无「?」乱码。</p>
+      </article>
+      <article class="feature rv">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="m22 21-3.5-3.5"/></svg></div>
+        <div class="f-tag">ONLINE · 联机</div>
+        <h3>一键开房 · 邀请码联机</h3>
+        <p>联机页创建房间（房主）或直接加入；生成 <code>XM7-</code> 邀请码，支持人数、端口、密码设置；UPnP 自动打通 TCP+UDP 端口映射，并做局域网/公网与跨网类型检测。</p>
+      </article>
+      <article class="feature rv">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+        <div class="f-tag">TRAINER · 修改器</div>
+        <h3>修改器自动注入</h3>
+        <p>默认自动注入 GTAVI Master（Insert / Home 开菜单）；WorldSmith、ViceX 等保留可随时手动切换。5 套修改器工具组件（共 65 文件）已随安装包完整打齐。</p>
+      </article>
+      <article class="feature rv">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h.01M18 12h.01M9 12h6"/></svg></div>
+        <div class="f-tag">GAMEPAD · 手柄</div>
+        <h3>全界面手柄操控</h3>
+        <p>左摇杆/十字键移动焦点，A 确认、B 返回、LB/RB 换页切卡、X 直达联机、Y 回首页；焦点环与底部提示条仅在手柄操作时出现，全界面可用手柄走完。</p>
+      </article>
+      <article class="feature rv">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></div>
+        <div class="f-tag">MODS · 模组仓库</div>
+        <h3>Mods 仓库一键管理</h3>
+        <p>内置模组仓库，一键安装 / 卸载；联机前后自动备份并回拷 ViceHook 等运行文件，结束后核对哈希，避免 Mods 被联机流程改写。</p>
+      </article>
+      <article class="feature rv">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="f-tag">DIAG · 自检诊断</div>
+        <h3>工作台与版本自检</h3>
+        <p>工作台提供引擎、桥、版本与修改器目标的诊断行；可一键检查更新。安装包各组件哈希在打包与安装环节逐一回读校验，出错给中文原因说明。</p>
+      </article>
+    </div>
+
+    <div class="shots" style="margin-top:64px">
+      <a class="shot rv" href="#download">
+        <div class="shot-media"><img src="media/hero-1.jpg" alt="XINMO 7.0 星空主界面截图"></div>
+        <div class="shot-meta"><span class="cat">LAUNCHER / 主界面</span><span>2026.12</span></div>
+        <h3>深色星空 · 玻璃拟态控制台</h3>
+      </a>
+      <a class="shot rv" href="#features">
+        <div class="shot-media"><img src="media/hero-2.jpg" alt="XINMO 7.0 第二套配色界面截图"></div>
+        <div class="shot-meta"><span class="cat">LAUNCHER / 主题</span><span>2026.12</span></div>
+        <h3>同一启动器的第二套界面配色</h3>
+      </a>
+    </div>
   </div>
-  <div class="feature-chips" id="featureChips"></div>
 </section>
 
-<!-- ============ 下载 ============ -->
+<!-- ===== 更新日志 ===== -->
+<section id="updates" aria-label="更新说明">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-label">RELEASES · 更新记录</span>
+      <h2>7.0 修复包演进</h2>
+      <p>当前线上安装包为 7.0.0-R6l；下方为近期主要修复与新增项。</p>
+    </div>
+    <div class="updates">
+      <article class="update rv">
+        <div class="u-date">2026.12.24<span class="u-tag">R6l · 当前</span></div>
+        <div>
+          <h3>7.0.0-R6l 安装包</h3>
+          <p>现行 7.0 安装构建，<code>Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6l.exe</code>，539,470,990 B（514.5 MiB），SHA256 见下载区。建议直接在旧 7.0 上覆盖安装，现场 Mods / 设置 / 存档保留不动。</p>
+        </div>
+      </article>
+      <article class="update rv">
+        <div class="u-date">2026.12.22<span class="u-tag">r6b</span></div>
+        <div>
+          <h3>补打 5 套修改器组件 + 自动注入时机修复</h3>
+          <p>把 <code>tools\gta6master</code>、<code>worldsmith</code>、<code>vicex-larp</code>、<code>k6mod</code>、<code>cheatmenu</code> 共 65 文件完整补进 payload / stage / 安装包；桥在标题/加载界面不注入，进入单机剧情脚本线程就绪后再自动注入，并兼容线程数末尾句点解析。</p>
+        </div>
+      </article>
+      <article class="update rv">
+        <div class="u-date">2026.12.22<span class="u-tag">r6</span></div>
+        <div>
+          <h3>VODKA 引擎更新至官方正式版 v0.9.0</h3>
+          <p>汉化按 v0.9.0 源码重做，新增 UI 词条全部补中文；前端版本标签与引擎页、工作台统一显示 VODKA v0.9.0。</p>
+        </div>
+      </article>
+      <article class="update rv">
+        <div class="u-date">2026.12.22<span class="u-tag">r5</span></div>
+        <div>
+          <h3>UPnP 自动端口映射 · 默认修改器换 GTAVI Master</h3>
+          <p>创建房间时自动做 UPnP 映射（TCP+UDP），跨网检测公网 / 局域网 / CGNAT / 双重 NAT；默认自动注入修改器由 WorldSmith 切换为 GTAVI Master，WorldSmith 仍保留可手动切回。</p>
+        </div>
+      </article>
+      <article class="update rv">
+        <div class="u-date">2026.12.22<span class="u-tag">r4</span></div>
+        <div>
+          <h3>联机创建 / 加入房间 · XM7 邀请码 · 中文问号修复</h3>
+          <p>联机页并排提供「创建房间（房主）」「加入房间」两大模式，支持邀请码 / IP:端口 加入；修复 overlay 内嵌字体缺失导致 F9/F10 中文显示为「?」的问题。</p>
+        </div>
+      </article>
+      <article class="update rv">
+        <div class="u-date">2026.12.22<span class="u-tag">r3</span></div>
+        <div>
+          <h3>联机一键傻瓜化 · 全界面手柄操控</h3>
+          <p>联机收敛为一个「一键联机」主按钮，四步中文进度；新增游戏手柄全界面导航，设置页提供「手柄操控启动器」开关。</p>
+        </div>
+      </article>
+    </div>
+
+    <table class="build-table rv" aria-label="当前构建信息">
+      <tbody>
+        <tr><th colspan="2">当前构建（R6l）</th></tr>
+        <tr><td>引擎基线</td><td>VODKA v0.9.0（汉化版）</td></tr>
+        <tr><td>安装包</td><td><code>Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6l.exe</code></td></tr>
+        <tr><td>安装包大小</td><td>539,470,990 B（514.5 MiB）</td></tr>
+        <tr><td>适用系统</td><td>Windows 10 / 11 · x64</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 下载 ===== -->
 <section id="download" aria-label="下载">
-  <div class="sec-head rv">
-    <span class="sec-label">DOWNLOAD · 诚实状态</span>
-    <h2>安装包已上线 CloudBase 国内 CDN 与 GitHub Release，<em>点击直接下载</em></h2>
-    <p>setup 安装版与 portable 便携版均已发布到 <b>CloudBase 国内 CDN 公网直链</b>（下载区按钮直接下载，SHA256 校验通过、setup 已附加代码签名），并同步到 GitHub Release 作为备用通道；若 CloudBase 直链抽风，可改用 GitHub Release 或下方官方网盘。下载后可用 certutil / sha256sum 比对哈希。</p>
-  </div>
-  <div class="dl-grid">
-    <article class="dl-card glass rv">
-      <h3><span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>XINMO-6.0.3-setup.exe</h3>
-      <span class="dl-status">已签名 · CloudBase CDN 直链 · 1246.66 MiB</span>
-      <div class="dl-meta">
-        <div><b>大小：</b>1,307,221,216 B（1246.66 MiB）</div>
-        <div><b>SHA256：</b><span class="mono">b44d9e940e398000a0ca60b0560f4b219f5abc52c8d3f9801d10de8e19d8700e</span></div>
-        <div><b>签名：</b>CN=Xiaomo Launcher（自签名 · 含时间戳）</div>
-      </div>
-      <button class="btn btn-primary magnetic" type="button" data-dl="setup"><span class="shine"></span>下载 setup.exe</button>
-      <p class="dl-hint">安装版 · 全新电脑 SmartScreen 若提示“更多信息 → 仍要运行”；仅从官方直链与官方网盘获取。</p>
-    </article>
-    <article class="dl-card glass rv">
-      <h3><span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8m18 0H3m18 0-2-5H5L3 8m9 5v6m0-6-3 3m3-3 3 3"/></svg></span>XINMO-6.0.3-portable.zip</h3>
-      <span class="dl-status">CloudBase CDN 直链 · 免安装 · 1724.46 MiB</span>
-      <div class="dl-meta">
-        <div><b>大小：</b>1,808,229,232 B（1724.46 MiB）</div>
-        <div><b>SHA256：</b><span class="mono">c2b3624da310c38cdfff2725085d872643a0a0326528d586364317eabefff5d5</span></div>
-        <div><b>校验方式：</b>downloads/SHA256SUMS.txt</div>
-      </div>
-      <button class="btn btn-primary magnetic" type="button" data-dl="portable"><span class="shine"></span>下载 zip 便携版</button>
-      <p class="dl-hint">解压即用，建议放在非系统盘；公网直链抽风时用下方网盘备用通道。</p>
-    </article>
-  </div>
-
-  <div class="pan-box glass">
-    <div class="pan-head"><b>官方网盘备用通道</b><span>CloudBase / GitHub 官方直链抽风时使用；以下网盘当前为 XINMO 6.0.0 旧版备用包，6.0.3 网盘通道待作者上传后更新，升级请优先使用上方 6.0.3 官方直链。</span></div>
-    <div class="pan-grid">
-      <a class="pan-item" href="https://pan.xunlei.com/s/VP8jBQcUVnIqaZP0bURgIWalA1?pwd=me64" target="_blank" rel="noopener noreferrer">
-        <div class="pan-top"><span class="pan-badge">迅雷云盘</span><span class="pan-name">XINMO 6.0.0 旧版备用 · 通道一</span></div>
-        <div class="pan-link">pan.xunlei.com/s/VP8jBQcUVnIqaZP0bURgIWalA1</div>
-        <div class="pan-code">提取码：me64</div>
-        <span class="pan-go">打开网盘 ↗</span>
-      </a>
-      <a class="pan-item" href="https://pan.xunlei.com/s/VP8jBnmCmdp4TpGLIqCrLk9KA1?pwd=fepf" target="_blank" rel="noopener noreferrer">
-        <div class="pan-top"><span class="pan-badge">迅雷云盘</span><span class="pan-name">XINMO 6.0.0 旧版备用 · 通道二</span></div>
-        <div class="pan-link">pan.xunlei.com/s/VP8jBnmCmdp4TpGLIqCrLk9KA1</div>
-        <div class="pan-code">提取码：fepf</div>
-        <span class="pan-go">打开网盘 ↗</span>
-      </a>
-      <a class="pan-item" href="https://pan.quark.cn/s/0089aa3e8314" target="_blank" rel="noopener noreferrer">
-        <div class="pan-top"><span class="pan-badge quark">夸克网盘</span><span class="pan-name">小寞启动器 · 一键直装</span></div>
-        <div class="pan-link">pan.quark.cn/s/0089aa3e8314</div>
-        <div class="pan-code">夸克 App 打开 · 无需提取码</div>
-        <span class="pan-go">打开网盘 ↗</span>
-      </a>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-label">DOWNLOAD · 下载入口</span>
+      <h2>7.0 安装包已上线公网直链</h2>
+      <p>安装包经腾讯云 CloudBase 国内 CDN 分发，点击按钮直接下载；下载后可用下方哈希比对校验完整性。</p>
     </div>
+    <article class="dl-card rv">
+      <div class="dl-info">
+        <h3>Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6l.exe</h3>
+        <div class="dl-meta">
+          <span>版本 <b>7.0.0-R6l</b></span>
+          <span>大小 <b>514.5 MiB</b></span>
+          <span>系统 <b>Win10/11 x64</b></span>
+        </div>
+        <div class="dl-sha">SHA256：34E38B3118DE70081256743C4DC8C03FB21A7049DFD98139A9F5F62B9247C2B0</div>
+      </div>
+      <div class="dl-side">
+        <a class="btn primary" id="dlBtn" href="https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6l.exe">下载 setup.exe <span class="arr">→</span></a>
+        <span class="mono-note">Windows 可执行 certutil -hashfile 文件名 SHA256 比对上方哈希；浏览器整包下载即可。</span>
+      </div>
+    </article>
+    <p class="dl-alt rv">旧版 6.0 多引擎安装包仍保留在原 CloudBase 下载目录（downloads/SHA256SUMS.txt），本页仅提供 7.0；6.0 与 7.0 的配置、存档不通用，建议全新安装。</p>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
+<!-- ===== FAQ ===== -->
 <section id="faq" aria-label="常见问题">
-  <div class="sec-head rv">
-    <span class="sec-label">FAQ · 常见问题</span>
-    <h2>下载与使用前，<em>先看这几条</em></h2>
-  </div>
-  <div class="faq-list rv">
-    <details class="faq-item"><summary>setup.exe 和 portable.zip 怎么选？</summary><div class="faq-body">setup.exe 为安装版（约 1244 MiB），适合长期使用、需要开始菜单与卸载入口；portable.zip 为免安装便携版（约 1721 MiB），解压后即可运行，适合放 U 盘或多版本并存。两者均为 XINMO 6.0.3 同一构建，SHA256 见下载区与 downloads/SHA256SUMS.txt。</div></details>
-    <details class="faq-item"><summary>Windows 提示 SmartScreen / 未知发布者怎么办？</summary><div class="faq-body">安装包已用作者自签名证书签名（CN=Xiaomo Launcher，含 DigiCert 时间戳），但自签名证书不属于 Windows 信任的 CA 颁发，全新电脑首次运行仍可能提示“已保护你的电脑”。请先核对 SHA256 与 downloads/SHA256SUMS.txt 一致，再选择“更多信息 → 仍要运行”；正式 CA 代码签名证书需作者后续购买。请勿从官方直链与官方网盘以外的渠道获取安装包。</div></details>
-    <details class="faq-item"><summary>首次启动引擎为什么要编译着色器？</summary><div class="faq-body">Jaxe 等测试分支首次启动会编译着色器，耗时可能较长且风扇提速，属正常现象；请耐心等待，不要强制结束进程。不同引擎的性能面板热键略有差异，常见为 F1 / F9，引擎菜单为 F10，具体以客户端内提示为准。</div></details>
-    <details class="faq-item"><summary>弹幕 Overlay 的真实热键是什么？</summary><div class="faq-body">本机叠层热键为 <b>Ctrl+Alt+C</b>（来源启动器本机配置），弹幕与叠层仅在本机显示、不上传服务器；早期文档中出现过的 Ctrl+D / K / 1 / 2 / 3 并非真实热键，请勿使用。</div></details>
-    <details class="faq-item"><summary>“开黑”是跨玩家联机房间吗？</summary><div class="faq-body">不是。当前“开黑”是启动器内的<b>本机留言板</b>（localStorage 保存，不上传），用于本机记录与提醒；云端排行榜在 SQL 落地前仅显示“接入中”并提供本地兜底，不会伪造在线人数、榜单或评价。</div></details>
-    <details class="faq-item"><summary>公网下载和网盘备用通道？</summary><div class="faq-body">setup.exe 与 portable.zip 已发布到 <b>腾讯云 CloudBase 国内 CDN 公网 https 直链</b>（下载区按钮直接下载，资产大小与 SHA256 见下载弹层），并同步到 GitHub Release 作为备用；另提供迅雷云盘×2、夸克网盘官方备用通道（当前为 6.0.0 旧版，见下载区网盘卡片）。官方直链支持断点续传，浏览器整包下载可用；下载后可用 certutil -hashfile 文件名 SHA256（Windows）比对本页公布的哈希。</div></details>
-  </div>
-</section>
-
-<!-- ============ 支持 ============ -->
-<section id="support" aria-label="支持作者">
-  <div class="support-panel glass rv">
-    <div>
-      <span class="sec-label">SUPPORT · 支持作者</span>
-      <h2>喜欢的话，可请作者喝杯咖啡</h2>
-      <p>作者：欣寞（XINMO）。赞赏码为微信个人收款码（昵称“寞(**菠)”），扫码后请自行核对收款人。</p>
-      <p>邮箱 / QQ 群 / 微信群：<b>暂未公开</b>，后续由 owner 补充后再上线，本页不编造联系方式。</p>
-      <div class="contact-row">
-        <span class="contact-chip">作者：欣寞</span>
-        <span class="contact-chip">渠道：作者 / 内测群（待公开）</span>
-        <span class="contact-chip">反馈：启动器内留言板（本机）</span>
-      </div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-label">FAQ · 常见问题</span>
+      <h2>下载与使用前，先看这几条</h2>
     </div>
-    <div class="qr-box">
-      <img src="assets/support-qr.png" alt="作者微信赞赏码（昵称 寞(**菠)）" width="188" height="188" loading="lazy">
-      <small>微信赞赏码 · 扫码支持</small>
+    <div class="faq">
+      <details class="rv">
+        <summary>7.0 和 6.0 有什么区别？<span class="pm">+</span></summary>
+        <div class="faq-body">7.0 为单引擎 VODKA v0.9.0 汉化内核版本，主打联机、修改器注入、Mods 管理与手柄操控；6.0 是旧的多引擎版本。两者配置与存档不通用，建议下载整包全新安装，不要直接覆盖在 6.0 目录上。</div>
+      </details>
+      <details class="rv">
+        <summary>安装包多大？需要预留多少空间？<span class="pm">+</span></summary>
+        <div class="faq-body">7.0.0-R6l 安装包为 514.5 MiB（539,470,990 B），安装后请在安装盘预留至少 1.5 GB 可用空间，另留缓存与 Mods 存放空间。</div>
+      </details>
+      <details class="rv">
+        <summary>怎么校验下载下来的文件是否完整？<span class="pm">+</span></summary>
+        <div class="faq-body">Windows 下在文件所在目录执行 <code>certutil -hashfile Xinmo70-VODKA-rc3-HAN-Setup-7.0.0-R6l.exe SHA256</code>，与下载区公布的 SHA256（<code>34E38B31…C2B0</code>）比对，一致即未损坏。</div>
+      </details>
+      <details class="rv">
+        <summary>支持哪些操作系统？<span class="pm">+</span></summary>
+        <div class="faq-body">仅支持 Windows 10 / 11 的 x64 版本；其他系统与旧版 Windows 不在当前支持范围内。</div>
+      </details>
+      <details class="rv">
+        <summary>联机怎么开房和加入？<span class="pm">+</span></summary>
+        <div class="faq-body">在启动器联机页选择「创建房间（房主）」，设置人数 / 端口 / 密码后开房，复制 <code>XM7-</code> 邀请码发给好友；对方在「加入房间」粘贴邀请码即可。UPnP 会自动尝试映射 TCP+UDP；若网络为 CGNAT 或双重 NAT，可能需要在路由器侧手动转发端口。</div>
+      </details>
+      <details class="rv">
+        <summary>修改器和 Mods 安全吗？可以卸载吗？<span class="pm">+</span></summary>
+        <div class="faq-body">修改器与 Mods 均由启动器统一管理，可在界面内切换或卸载；联机流程会自动备份并回拷运行文件。请注意：联机 / 线上环境请遵守对应服务器规则，使用风险由使用者自行承担。</div>
+      </details>
+      <details class="rv">
+        <summary>旧 6.0 的下载链接还在吗？<span class="pm">+</span></summary>
+        <div class="faq-body">6.0 旧安装包仍在 CloudBase 原下载目录与历史渠道，本站点当前只维护 7.0 下载入口；需要 6.0 请通过历史记录获取。</div>
+      </details>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="fbrand"><img src="assets/logo.png" alt="XINMO 启动器图标">XINMO 小寞启动器 · 6.0.3</div>
-  <p>小寞启动器 XINMO 6.0 · 粒子沉浸版官网；原生 HTML/CSS/JS + Canvas2D，零外网 CDN 依赖。</p>
-  <p>引擎商标归各自所有者所有；版本与路径以本机 engines 目录及安装包为准。© 2026 欣寞</p>
-</footer>
-
-<!-- ============ 引擎详情弹层 ============ -->
-<div class="modal" id="engineModal" role="dialog" aria-modal="true" aria-labelledby="engineModalTitle" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-box" id="engineModalBox" tabindex="-1">
-    <button class="modal-close" type="button" data-close aria-label="关闭引擎详情">✕</button>
-    <h3 id="engineModalTitle">引擎</h3>
-    <div class="m-sub" id="engineModalVer"></div>
-    <p id="engineModalDesc" style="font-size:14px;color:var(--ink2)"></p>
-    <ul class="modal-list" id="engineModalList"></ul>
-    <p class="modal-note" id="engineModalNote"></p>
-  </div>
-</div>
-
-<!-- ============ 下载诚实弹层 ============ -->
-<div class="modal" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-box" id="downloadModalBox" tabindex="-1">
-    <button class="modal-close" type="button" data-close aria-label="关闭下载信息">✕</button>
-    <h3 id="dlModalTitle">下载信息</h3>
-    <div class="m-sub" id="dlModalSub"></div>
-    <div id="dlModalBody"></div>
-    <div class="dl-path"><code id="dlModalPath"></code><button class="copy-btn" id="dlCopyBtn" type="button">复制直链</button></div>
-    <div class="dl-modal-actions">
-      <button class="btn btn-ghost" type="button" data-close>我知道了</button>
-      <button class="btn btn-primary" id="dlModalPrimary" type="button"><span class="shine"></span><span id="dlModalPrimaryText">立即下载（https 直链）</span></button>
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>XINMO 7.0</h4>
+        <ul>
+          <li><a href="#hero">小寞启动器 7.0 · VODKA 版</a></li>
+          <li><a href="#features">核心特性</a></li>
+          <li><a href="#updates">更新记录</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="#features">特性</a></li>
+          <li><a href="#updates">更新</a></li>
+          <li><a href="#download">下载</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="#download">setup.exe 安装版</a></li>
+          <li><a href="#updates">当前构建信息</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系 / 支持</h4>
+        <div class="footer-contact">
+          <a href="#download">获取 7.0.0</a>
+          <a href="#faq">常见问题</a>
+        </div>
+      </div>
     </div>
-    <p class="modal-note">安装包经腾讯云 CloudBase 公网直链分发，点击“立即下载”通过完整 https 下载；网关暂不支持 Range 断点续传，浏览器整包下载可用，也可使用下载区官方网盘备用通道。</p>
+    <div class="footer-bottom">
+      <div class="logo"><img src="assets/logo.png" alt="XINMO">XINMO 7.0 · 小寞启动器</div>
+      <div>© <span id="year">2026</span> XINMO · 本站为非官方玩家工具站点</div>
+    </div>
   </div>
-</div>
+</footer>
 
 <script>
 (function(){
-'use strict';
-var $=function(s,r){return (r||document).querySelector(s);};
-var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
-var lerp=function(a,b,t){return a+(b-a)*t;};
-var smooth=function(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var FINE=window.matchMedia('(pointer:fine)').matches;
+  'use strict';
+  // 年份
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ---------------- 真实引擎数据（14 款：NVIDIA 9 / AMD 5，本机已装 11） ---------------- */
-var ENGINES=[
- {id:'vodka',name:'VODKA',ver:'v0.7.7-official（Reflex 2 Frame Warp 310.7）',gpu:'nvidia',gpuLabel:'NVIDIA 推荐',badge:'VDK',status:'main',path:'engines/vodka',desc:'6.0.3 集成官方 v0.7.7：vodka.exe 约 36.61MB、GUI 壳 0.7.7，随包 NVIDIA Reflex 2 Frame Warp 310.7（nvngx_latewarp.dll，NVIDIA 签名）与 D3D12/DLSS/DLSSRR/Streamline/FSR/XeSS 全套运行库；已通过命名管道 engine.list 冒烟与包内 SHA256 校验，真机进世界/F10/Reflex 待 owner 补测。官方 v0.7.7 的 F10 菜单主体为英文，中文 F10 可回退 f10zh 汉化构建。',scene:'NVIDIA 显卡、追求最新官方构建与 Reflex 2 帧扭曲的玩家。',notes:'版本号以 engines/vodka 内安装包与客户端显示为准；首次启动按提示选择游戏根目录。'},
- {id:'dilih',name:'dilih-stable',ver:'1.4.2-zh（6b78f73 · 2026-12-14）',gpu:'nvidia',gpuLabel:'NVIDIA',badge:'DLH',status:'stable',path:'engines/dilih',desc:'6.0.3 集成 dilih-stable 1.4.2-zh（RicerBoy/DropItLikeItsHot，commit 6b78f73，2026-12-14），bin 内 larp.exe（通用，约 23.86MB）与 larp-avx2.exe（AVX2，约 24.21MB）双构建，含 DLSS/FSR/D3D12 运行库。',scene:'NVIDIA 显卡、需要 DLSS / FSR 与较新稳定分支的玩家。',notes:'F10 打开引擎菜单，F1 / F9 查看性能面板（不同引擎略有差异）；具体功能以客户端为准。'},
- {id:'larp',name:'LARP LarpCity',ver:'v1.3.1（01a5913 · 2026-12-12）',gpu:'nvidia',gpuLabel:'NVIDIA',badge:'LARP',status:'stable',path:'engines/larp',desc:'BUILD 记录 release/v1.3.1（commit 01a5913403c77f5f86823079791e963f92998daf），官方 LarpCity 分支。',scene:'NVIDIA 显卡、偏好 LARP 官方分支与社区更新的玩家。',notes:'AMD 版本见列表第 9 条；引擎商标归原作者所有。'},
- {id:'cnf',name:'LARP CNF-MNK',ver:'v2026.12.08-mnk-stability',gpu:'nvidia',gpuLabel:'NVIDIA · 原生键鼠',badge:'CNF',status:'mnk',path:'engines/cnf-mnk',desc:'CNF-MNK-UPDATE-1208.txt 记录 v2026.12.08-mnk-stability（2026-12-11 部署，来源 CNF-Mouse-Keyboard-v2026.12.08-mnk-stability.zip），原生键鼠稳定向分支。',scene:'使用原生键鼠、希望减少手柄映射层的玩家。',notes:'键鼠映射以引擎内设置为准；引擎更新后键位可由启动器备份恢复。'},
- {id:'darner',name:'Darner',ver:'5.4 定制（以安装包为准）',gpu:'nvidia',gpuLabel:'NVIDIA · 定制',badge:'DAR',status:'custom',path:'engines/darner54',desc:'engines/darner54，darner.exe 约 21.1MB；本机定制整合版本，无独立 BUILD 文件，版本以安装包为准。',scene:'需要定制整合配置、按作者推荐挡位运行的玩家。',notes:'定制版参数以启动器内实际配置为准；如遇异常可切换其他引擎对比。'},
- {id:'neo',name:'Victory-Neo',ver:'v2026.12.04（以安装包为准）',gpu:'nvidia',gpuLabel:'NVIDIA',badge:'NEO',status:'stable',path:'engines/neo',desc:'engines/neo，victory-neo.exe 约 13.1MB，含 D3D12 运行目录；版本以安装包为准。',scene:'NVIDIA 显卡、想尝试 Victory-Neo 分支的玩家。',notes:'首次启动可能编译着色器，请耐心等待。'},
- {id:'leonida',name:'Leonida',ver:'v2026.12.06（以安装包为准）',gpu:'nvidia',gpuLabel:'NVIDIA · 手柄/键鼠',badge:'LEO',status:'custom',path:'engines/mandy',desc:'engines/mandy，leonida.exe 约 21.4MB，自带 D3D12Core.dll（约 3.3MB）与 D3D12 目录；launcher.cfg 记录手柄/键鼠混合绑定、渲染比例与 DLSS 质量等预设。',scene:'手柄或键鼠混合操作、需要 D3D12 运行时的玩家。',notes:'目录已自带 D3D12Core.dll；若被清理需重新校验引擎文件。'},
- {id:'jaxe',name:'Jaxe',ver:'2026.12.09（测试分支）',gpu:'nvidia',gpuLabel:'NVIDIA · 测试',badge:'JAX',status:'stable',path:'engines/jaxe-test',desc:'engines/jaxe-test（target 目录），NVIDIA 测试分支；版本以安装包为准。',scene:'NVIDIA 显卡、愿意尝鲜 Jaxe 测试分支的玩家。',notes:'首次启动需编译着色器，耗时较长；测试分支可能不稳定。'},
- {id:'larp-amd',name:'LARP AMD',ver:'v1.3.1（2026-12-11）',gpu:'amd',gpuLabel:'AMD',badge:'LARP',status:'stable',path:'engines/larp/bin',desc:'engines/larp/bin/larp-amd.exe 约 20.8MB；BUILD-amd.txt 记录 v1.3.1（2026-12-11 发布）。',scene:'AMD 显卡、使用 LARP 分支的玩家。',notes:'与 NVIDIA 版同为 v1.3.1，二进制按显卡平台区分。'},
- {id:'jaxe-amd',name:'Jaxe AMD',ver:'v2026.12.09.2',gpu:'amd',gpuLabel:'AMD',badge:'JAX',status:'stable',path:'engines/jaxe-test-amd',desc:'engines/jaxe-test-amd，jaxe-amd.exe 约 13.5MB，含 D3D12、isolated（bench / data / fidelityfx / logs 等）目录。',scene:'AMD 显卡、尝试 Jaxe AMD 分支的玩家。',notes:'首次启动编译着色器；isolated 目录为引擎运行数据，勿随意删除。'},
- {id:'vesper',name:'Vesper',ver:'v0.9.x（脚本标注 v0.9.2）',gpu:'amd',gpuLabel:'AMD RDNA2/3/4 · 手柄',badge:'VSP',status:'custom',path:'engines/vesper',desc:'engines/vesper，VesperLauncher.exe 约 20.7MB，附 启动Vesper.cmd / .ps1；脚本头部标注 Vesper v0.9.2（github.com/monte-alt/vesper），面向 AMD Radeon RDNA 2/3/4（RX 6000/7000/9000），手柄方案为主。',scene:'AMD RDNA2/3/4 显卡、使用手柄的玩家。',notes:'脚本标注 v0.9.2，实际版本以启动器 / 安装包为准；键鼠支持以引擎为准。'},
- {id:'foxhound',name:'Foxhound',ver:'v0.8.3.5',gpu:'nvidia',gpuLabel:'NVIDIA · 稳定老分支',badge:'FOX',status:'custom',path:'engines/foxhound',desc:'engines/foxhound，victory.exe 约 12.9MB；无 title profile 时锁 30 帧，Win10 需旁置 D3D12Core.dll，属稳定老分支。',scene:'NVIDIA 显卡、追求稳定帧率与老配置兼容的玩家。',notes:'Win10 需旁置 D3D12Core.dll；实际版本以启动器 / 安装包为准。'},
- {id:'vida',name:'VIda',ver:'rt-v2.0.1（已随包 · AMD 实验默认不启用）',gpu:'amd',gpuLabel:'AMD RDNA4 · FSR4',badge:'VID',status:'install',path:'engines/vida',desc:'6.0.3 已随包 VIda rt-v2.0.1（Zelbrad/VIda，victory.exe 约 111.86MB，SHA256 d38f2908…）；RDNA4（RX 9070）日常构建，带 FSR4 与新光追路径。仅认 RDNA4，N 卡启动会报错，默认不启用，AMD 用户可在引擎仓库按需开启。',scene:'AMD RDNA4（RX 9070 系列）显卡玩家。',notes:'仅支持 RDNA4；官方建议 FSR4 + DXR1.1 + 大显存/页面文件，实验阶段可能崩溃或缺纹理。'},
- {id:'revictory',name:'ReVIctory-ZH',ver:'v0.10.0-zh-build1（已随包 · AMD 实验默认不启用）',gpu:'amd',gpuLabel:'AMD RDNA4 · 光追',badge:'REV',status:'install',path:'engines/revictory',desc:'6.0.3 已随包 ReVIctory-ZH v0.10.0-zh-build1（remembering7896，中文汉化版，victory.exe 约 117.45MB，SHA256 60fca9b1…）；VIctory 的 RDNA4 分支，FSR3 加光追改进。仅认 RDNA4，默认不启用，AMD 用户可在引擎仓库按需开启。',scene:'AMD RDNA4 显卡、需要光追与 FSR3 的玩家。',notes:'仅支持 RDNA4；中文汉化版哈希与英文种子不同，桥显示 hash-unknown 但不阻断；安装前先确认显卡型号。'}
-];
-var STATUS={main:['st-main','主力'],stable:['st-stable','稳定'],mnk:['st-mnk','键鼠'],custom:['st-custom','定制'],install:['st-install','按需安装']};
-var FEATURES=[
- {t:'多引擎一键启动',d:'共 14 款引擎（NVIDIA 9 / AMD 5），覆盖 N 卡、A 卡与原生键鼠 / 手柄；VODKA / dilih / LARP / CNF / Darner / Neo / Leonida / Jaxe / Vesper 等，按显卡与手柄偏好筛选。',i:'<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>'},
- {t:'弹幕 Overlay',d:'本机叠层热键 Ctrl+Alt+C，弹幕与状态仅在本机显示，不上传服务器。',i:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'},
- {t:'开黑 = 本机留言板',d:'localStorage 本地留言与提醒，不伪造跨玩家房间；云端排行榜接入前本地兜底。',i:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'},
- {t:'画质挡位与插帧',d:'DLSS / FSR / D3D12Core 等运行时随引擎目录提供，具体以客户端与引擎内设置为准。',i:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>'},
- {t:'键位与配置备份',d:'引擎更新后可由启动器备份恢复键鼠 / 手柄映射，避免反复重设。',i:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'},
- {t:'在线更新与校验',d:'安装包 SHA256 校验、版本与 BUILD 记录可追溯；公网通道配置后开放增量更新。',i:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'},
- {t:'Mods 与多语言',d:'VODKA 等分支支持多语言与 Mods 自动加载，根目录保留官方原版 zip 便于回退。',i:'<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'},
- {t:'支持作者',d:'微信赞赏码已就位（昵称“寞(**菠)”），邮箱 / 群聊待 owner 公开后补充，不编造联系方式。',i:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>'}
-];
-
-/* ---------------- 全屏实时场景（交互 ①④） ---------------- */
-var canvas=$('#scene'),ctx=canvas.getContext('2d');
-var W=0,H=0,DPR=1,particles=[],stars=[],bldFar=[],bldNear=[],glyph=[];
-var mouse={x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2,ty:innerHeight/2,px:innerWidth/2,py:innerHeight/2,active:false};
-var sp=0,diveP=0,raf=0,lastT=0,fpsT=0,fpsN=0,lowQ=false;
-function mix(c1,c2,t){return 'rgb('+Math.round(lerp(c1[0],c2[0],t))+','+Math.round(lerp(c1[1],c2[1],t))+','+Math.round(lerp(c1[2],c2[2],t))+')';}
-function buildGlyph(){
-  var c=document.createElement('canvas');c.width=380;c.height=120;var g=c.getContext('2d');
-  g.fillStyle='#fff';g.font='900 82px "Arial Black",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('XINMO',190,64);
-  var d=g.getImageData(0,0,380,120).data,pts=[];
-  for(var y=0;y<120;y+=2){for(var x=0;x<380;x+=2){if(d[(y*380+x)*4+3]>128)pts.push([x,y]);}}
-  var scale=Math.min(W*0.62/380,760/380),ox=(W-380*scale)/2,oy=H*0.45-58*scale;
-  glyph=pts.map(function(p){return [ox+p[0]*scale,oy+p[1]*scale];});
-}
-function buildScene(){
-  stars=[];var sn=clamp(Math.round(W*H/13000),46,150);
-  for(var i=0;i<sn;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.72,r:Math.random()*1.4+.3,ph:Math.random()*6.28,lay:Math.random()*.6+.2});
-  bldFar=[];var x=-20;while(x<W+40){var w=28+Math.random()*52,h=42+Math.random()*110;bldFar.push({x:x,w:w,h:h});x+=w+6+Math.random()*14;}
-  bldNear=[];x=-30;while(x<W+40){var w2=44+Math.random()*70,h2=70+Math.random()*170;bldNear.push({x:x,w:w2,h:h2});x+=w2+10+Math.random()*22;}
-  var N=clamp(Math.round(W/3.6),100,500);
-  if(particles.length!==N){
-    particles=[];
-    for(var k=0;k<N;k++){var px=Math.random()*W,py=Math.random()*H;
-      particles.push({x:px,y:py,hx:px,hy:py,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,px:px,py:py,size:Math.random()*1.7+.7,hue:[190,200,265,330][k%4],ph:Math.random()*6.28,gi:k});}
+  // 移动抽屉
+  var btn=document.getElementById('menuBtn'), drawer=document.getElementById('mobileDrawer'), back=document.getElementById('drawerBackdrop'), close=document.getElementById('drawerClose');
+  function setOpen(open){
+    drawer.classList.toggle('is-open',open);
+    back.classList.toggle('is-open',open);
+    btn.setAttribute('aria-expanded',String(open));
   }
-  buildGlyph();
-}
-function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
-  canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';
-  ctx.setTransform(DPR,0,0,DPR,0,0);buildScene();
-  if(RM)drawStatic();
-}
-function drawSky(space,t){
-  var g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,mix([8,12,30],[3,5,13],space));g.addColorStop(.62,mix([16,28,60],[7,11,26],space));g.addColorStop(1,mix([10,16,38],[4,7,17],space));
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  if(space>.02){
-    var n1=ctx.createRadialGradient(W*.22,H*.3,0,W*.22,H*.3,W*.5);n1.addColorStop(0,'rgba(56,189,248,'+(0.10*space)+')');n1.addColorStop(1,'rgba(56,189,248,0)');ctx.fillStyle=n1;ctx.fillRect(0,0,W,H);
-    var n2=ctx.createRadialGradient(W*.82,H*.24,0,W*.82,H*.24,W*.46);n2.addColorStop(0,'rgba(255,77,141,'+(0.08*space)+')');n2.addColorStop(1,'rgba(255,77,141,0)');ctx.fillStyle=n2;ctx.fillRect(0,0,W,H);
+  btn.addEventListener('click',function(){setOpen(true)});
+  close.addEventListener('click',function(){setOpen(false)});
+  back.addEventListener('click',function(){setOpen(false)});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+
+  // 滚动显现
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
   }
-}
-function drawStars(space,t){
-  for(var i=0;i<stars.length;i++){var s=stars[i];var a=(.25+.55*Math.abs(Math.sin(t*.001+s.ph)))*(.3+.7*space);
-    var sx=s.x+(mouse.x-W/2)*.012*s.lay,sy=s.y+(mouse.y-H/2)*.012*s.lay;
-    ctx.globalAlpha=a;ctx.fillStyle='#cfeaff';ctx.beginPath();ctx.arc(sx,sy,s.r,0,6.283);ctx.fill();}
-  ctx.globalAlpha=1;
-}
-function drawCoast(coast,t){
-  if(coast<=.01)return;
-  var hy=H*.60+(mouse.y-H/2)*.012;
-  var sun=ctx.createRadialGradient(W*.70-mouse.x*.015,hy,0,W*.70-mouse.x*.015,hy,H*.34);
-  sun.addColorStop(0,'rgba(255,150,190,'+(0.30*coast)+')');sun.addColorStop(.4,'rgba(255,120,170,'+(0.12*coast)+')');sun.addColorStop(1,'rgba(255,120,170,0)');
-  ctx.fillStyle=sun;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='rgba(255,190,215,'+(0.5*coast)+')';ctx.beginPath();ctx.arc(W*.70-mouse.x*.015,hy,26,0,6.283);ctx.fill();
-  var layers=[{arr:bldFar,f:.018,col:'rgba(6,11,26,'},{arr:bldNear,f:.034,col:'rgba(3,7,18,'}];
-  for(var L=0;L<2;L++){var lay=layers[L],off=-mouse.x*lay.f;
-    for(var i=0;i<lay.arr.length;i++){var b=lay.arr[i];var bx=b.x+off;if(bx+b.w<0||bx>W)continue;
-      ctx.fillStyle=lay.col+(0.92*coast)+')';ctx.fillRect(bx,hy-b.h,b.w,b.h);
-      ctx.strokeStyle='rgba(56,189,248,'+(0.22*coast)+')';ctx.lineWidth=1;ctx.strokeRect(bx+.5,hy-b.h+.5,b.w-1,b.h-1);}
-  }
-  var sea=ctx.createLinearGradient(0,hy,0,H);sea.addColorStop(0,'rgba(8,18,42,'+(0.95*coast)+')');sea.addColorStop(1,'rgba(3,6,16,'+coast+')');
-  ctx.fillStyle=sea;ctx.fillRect(0,hy,W,H-hy);
-  ctx.strokeStyle='rgba(56,189,248,'+(0.13*coast)+')';ctx.lineWidth=1;
-  for(var j=0;j<13;j++){var p=j/13,y=hy+Math.pow(p,1.7)*(H-hy);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-  var vpX=W/2;
-  for(var k=-10;k<=10;k++){var xb=vpX+k*W*.11;ctx.beginPath();ctx.moveTo(vpX,hy);ctx.lineTo(xb,H);ctx.stroke();}
-}
-function updateParticles(t,conv){
-  var R=175,R2=R*R,drift=1-conv*.85;
-  for(var i=0;i<particles.length;i++){var p=particles[i];p.px=p.x;p.py=p.y;
-    p.vx+=Math.sin(t*.0003+p.ph)*.004*drift;p.vy+=Math.cos(t*.00025+p.ph)*.003*drift;
-    var mf=1-conv;
-    if(mouse.active){var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
-      if(d2<R2&&d2>1){var d=Math.sqrt(d2),f=(1-d/R)*mf;
-        p.vx+=(dx/d)*f*.55+(-dy/d)*f*.4;p.vy+=(dy/d)*f*.55+(dx/d)*f*.4;}}
-    if(conv>.02&&glyph.length){var gi=Math.floor((p.gi/Math.max(1,particles.length))*glyph.length)%glyph.length;var gt=glyph[gi],k=.078*conv;
-      p.vx+=(gt[0]-p.x)*k;p.vy+=(gt[1]-p.y)*k;}
-    if(conv<.05){p.vx+=(p.hx-p.x)*.0022;p.vy+=(p.hy-p.y)*.0022;}
-    var damp=conv>.02?.74:.93;
-    p.vx*=damp;p.vy*=damp;p.x+=p.vx;p.y+=p.vy;
-    if(p.x<-24)p.x=W+24;if(p.x>W+24)p.x=-24;if(p.y<-24)p.y=H+24;if(p.y>H+24)p.y=-24;
-  }
-}
-function drawParticles(conv){
-  ctx.globalCompositeOperation='lighter';
-  for(var i=0;i<particles.length;i++){var p=particles[i];var rad=p.size*(1+conv*.8);
-    ctx.strokeStyle='hsla('+p.hue+',92%,72%,.32)';ctx.lineWidth=p.size*.8;
-    ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
-    if(conv>.05){ctx.fillStyle='hsla('+p.hue+',95%,70%,.16)';ctx.beginPath();ctx.arc(p.x,p.y,rad*2.3,0,6.283);ctx.fill();}
-    ctx.fillStyle='hsla('+p.hue+',95%,78%,.9)';ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.283);ctx.fill();}
-  ctx.globalCompositeOperation='source-over';
-}
-function draw(t,coast,conv,space){
-  drawSky(space,t);drawStars(space,t);drawCoast(coast,t);updateParticles(t,conv);drawParticles(conv);
-}
-function updateDOM(sp,diveP){
-  var pb=$('#progressBar');if(pb)pb.style.transform='scaleX('+sp+')';
-  var db=$('#diveBar');if(db)db.style.transform='scaleX('+diveP+')';
-  var dp=$('#divePct');if(dp)dp.textContent='镜头进度 '+Math.round(diveP*100)+'%';
-  var di=$('#diveInner');if(di){di.style.transform='translateY('+((1-diveP)*28)+'px) scale('+(1+diveP*.045)+')';
-    var domFade=1-smooth(.20,.52,diveP);
-    var dh=di.querySelector('h2'),dp=di.querySelector('p');
-    if(dh)dh.style.opacity=String(clamp(domFade,0,1));
-    if(dp)dp.style.opacity=String(clamp(domFade,0,1));}
-}
-function frame(t){
-  raf=requestAnimationFrame(frame);
-  if(!lastT)lastT=t;var dt=Math.min(50,t-lastT);lastT=t;
-  var max=document.documentElement.scrollHeight-window.innerHeight;sp=max>0?clamp(window.scrollY/max,0,1):0;
-  var dr=$('#dive');if(dr){var r=dr.getBoundingClientRect();diveP=clamp((-r.top)/(r.height-window.innerHeight),0,1);}
-  mouse.px=mouse.x;mouse.py=mouse.y;mouse.x=lerp(mouse.x,mouse.tx,.10);mouse.y=lerp(mouse.y,mouse.ty,.10);
-  var coast=1-smooth(.06,.24,sp),space=smooth(.30,.48,sp);
-  var diveConv=smooth(0,.18,diveP)*(1-smooth(.74,1,diveP));
-  var conv=diveConv;
-  draw(t,coast,conv,space);updateDOM(sp,diveP);
-  fpsN++;fpsT+=dt;if(fpsT>600){var fps=fpsN*1000/fpsT;if(fps<40&&!lowQ&&particles.length>70){lowQ=true;particles.splice(0,18);}fpsN=0;fpsT=0;}
-}
-function drawStatic(){draw(0,1,0,0);}
-window.addEventListener('resize',resize,{passive:true});
-window.addEventListener('pointermove',function(e){mouse.tx=e.clientX;mouse.ty=e.clientY;mouse.active=true;},{passive:true});
-window.addEventListener('pointerdown',function(e){mouse.tx=e.clientX;mouse.ty=e.clientY;mouse.active=true;},{passive:true});
-document.addEventListener('pointerleave',function(){mouse.active=false;});
-document.addEventListener('visibilitychange',function(){
-  if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}
-  else if(!RM&&!raf){lastT=0;raf=requestAnimationFrame(frame);}
-});
-resize();
-if(RM){drawStatic();}else{raf=requestAnimationFrame(frame);}
 
-/* ---------------- KPI 数字 ---------------- */
-$$('[data-count]').forEach(function(el){
-  var raw=el.getAttribute('data-count'),dec=parseInt(el.getAttribute('data-decimals')||'0',10);
-  if(dec>0){el.textContent=raw;return;}
-  var target=parseFloat(raw),done=false;
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!done){done=true;io.disconnect();var st=performance.now();
-    function tick(now){var k=clamp((now-st)/1100,0,1),e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}});},{threshold:.5});
-  io.observe(el);
-});
-
-/* ---------------- 磁吸 + 流光 + 涟漪（交互 ②） ---------------- */
-if(FINE&&!RM){
-  $$('.magnetic').forEach(function(btn){
-    btn.addEventListener('pointermove',function(e){var r=btn.getBoundingClientRect();var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-      btn.style.transform='translate('+clamp(dx*.18,-12,12)+'px,'+clamp(dy*.22,-12,12)+'px)';});
-    btn.addEventListener('pointerleave',function(){btn.style.transform='';});
-  });
-}
-document.addEventListener('click',function(e){
-  var b=e.target.closest('.btn');if(!b)return;
-  var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
-  var size=Math.max(r.width,r.height);s.style.width=s.style.height=size+'px';
-  s.style.left=(e.clientX-r.left-size/2)+'px';s.style.top=(e.clientY-r.top-size/2)+'px';
-  b.appendChild(s);setTimeout(function(){s.remove();},650);
-});
-
-/* ---------------- 引擎矩阵：渲染 / 筛选 / 3D tilt / 聚光（交互 ③） ---------------- */
-var grid=$('#engineGrid');
-var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>';
-function renderEngines(filter){
-  if(!grid)return;grid.innerHTML='';
-  ENGINES.filter(function(e){return filter==='all'||e.gpu===filter;}).forEach(function(e){
-    var st=STATUS[e.status]||STATUS.custom;
-    var art=document.createElement('article');
-    art.className='ecard glass rv in tilt';art.setAttribute('role','button');art.tabIndex=0;art.dataset.id=e.id;art.setAttribute('aria-label',e.name+' 详情');
-    art.innerHTML='<div class="e-top"><span class="e-badge">'+e.badge+'</span><div><h3>'+e.name+'</h3><div class="e-ver">'+e.ver+'</div></div><span class="e-status '+st[0]+'">'+st[1]+'</span></div>'+
-      '<p class="e-desc">'+e.desc+'</p><ul class="e-meta"><li><b>显卡</b>'+e.gpuLabel+'</li><li><b>本机</b><span class="mono">'+e.path+'</span></li></ul>'+
-      '<div class="e-foot">'+CHECK+'点击查看适用场景与注意事项</div>';
-    grid.appendChild(art);
-  });
-  bindTilt(grid.querySelectorAll('.tilt'));
-}
-renderEngines('all');
-$$('.filter-pill').forEach(function(p){p.addEventListener('click',function(){
-  $$('.filter-pill').forEach(function(x){x.setAttribute('aria-pressed',x===p?'true':'false');});
-  renderEngines(p.dataset.filter);
-});});
-if(grid){
-  grid.addEventListener('pointerover',function(){grid.classList.add('spotlight');});
-  grid.addEventListener('pointerleave',function(){grid.classList.remove('spotlight');});
-  grid.addEventListener('focusin',function(){grid.classList.add('spotlight');});
-  grid.addEventListener('focusout',function(e){if(!grid.contains(e.relatedTarget))grid.classList.remove('spotlight');});
-  grid.addEventListener('click',function(e){var c=e.target.closest('.ecard');if(c)openEngine(c.dataset.id);});
-  grid.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var c=e.target.closest('.ecard');if(c){e.preventDefault();openEngine(c.dataset.id);}}});
-}
-var consoleEl=$('#console');
-if(consoleEl){
-  consoleEl.addEventListener('pointerover',function(){consoleEl.classList.add('spotlight');});
-  consoleEl.addEventListener('pointerleave',function(){consoleEl.classList.remove('spotlight');});
-  consoleEl.addEventListener('focusin',function(){consoleEl.classList.add('spotlight');});
-  consoleEl.addEventListener('focusout',function(e){if(!consoleEl.contains(e.relatedTarget))consoleEl.classList.remove('spotlight');});
-}
-function bindTilt(nodes){
-  if(!FINE||RM)return;
-  nodes.forEach(function(el){
-    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
-      el.style.transform='perspective(900px) rotateY('+((px-.5)*8)+'deg) rotateX('+((.5-py)*8)+'deg) translateY(-3px)';});
-    el.addEventListener('pointerleave',function(){el.style.transform='';});
-  });
-}
-bindTilt($('#console')?[$('#console')]:[]);
-
-/* ---------------- 弹层管理 + 焦点陷阱 / Esc（交互 ⑦） ---------------- */
-var lastFocus=null;
-function focusables(box){return $$('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])',box).filter(function(n){return n.offsetParent!==null;});}
-function openModal(modal){
-  if(!modal)return;lastFocus=document.activeElement;
-  modal.hidden=false;requestAnimationFrame(function(){modal.classList.add('open');});
-  var box=$('.modal-box',modal);setTimeout(function(){var f=focusables(box)[0]||box;f.focus();},60);
-  document.body.style.overflow='hidden';
-}
-function closeModal(modal){
-  if(!modal)return;modal.classList.remove('open');modal.hidden=true;document.body.style.overflow='';
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
-}
-document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c){var m=c.closest('.modal');if(m)closeModal(m);}});
-document.addEventListener('keydown',function(e){
-  var open=$('.modal.open');
-  if(e.key==='Escape'){if(open){closeModal(open);return;}closeDrawer();}
-  if(e.key==='Tab'&&open){var box=$('.modal-box',open),fs=focusables(box);if(!fs.length)return;var first=fs[0],last=fs[fs.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
-});
-
-/* 引擎详情 */
-var eModal=$('#engineModal');
-function openEngine(id){
-  var e=ENGINES.filter(function(x){return x.id===id;})[0];if(!e)return;
-  $('#engineModalTitle').textContent=e.name;
-  $('#engineModalVer').textContent=e.ver+' · '+e.gpuLabel;
-  $('#engineModalDesc').textContent=e.desc;
-  $('#engineModalList').innerHTML='<li><span class="k">适用</span><span>'+e.scene+'</span></li>'+
-    '<li><span class="k">注意</span><span>'+e.notes+'</span></li>'+
-    '<li><span class="k">路径</span><span class="mono">'+e.path+'</span></li>';
-  $('#engineModalNote').textContent='版本以安装包 / 客户端实际显示为准；引擎商标归各自所有者所有。';
-  openModal(eModal);
-}
-document.addEventListener('click',function(e){var row=e.target.closest('[data-engine]');if(row)openEngine(row.dataset.engine);});
-
-/* ---------------- 下载弹层（ready=true，公网直链 + 网盘备用） ---------------- */
-var DL={
-  setup:{name:'XINMO-6.0.3-setup.exe',size:'1,307,221,216 B（1246.66 MiB）',sha:'b44d9e940e398000a0ca60b0560f4b219f5abc52c8d3f9801d10de8e19d8700e',url:'https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-setup.exe',path:'downloads/XINMO-6.0.3-setup.exe',ready:true,status:'CloudBase 国内 CDN 公网直链已上线（资产大小与 SHA256 见上，上传后经 --verify 校验）；已用作者自签名证书签名（CN=Xiaomo Launcher，含 DigiCert 时间戳），全新电脑 SmartScreen 仍可能提示“更多信息 → 仍要运行”。GitHub Release 备用页：https://github.com/sixiaomo/gta6-xiaomo-site/releases/tag/v6.0.3。'},
-  portable:{name:'XINMO-6.0.3-portable.zip',size:'1,808,229,232 B（1724.46 MiB）',sha:'c2b3624da310c38cdfff2725085d872643a0a0326528d586364317eabefff5d5',url:'https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.3-portable.zip',path:'downloads/XINMO-6.0.3-portable.zip',ready:true,status:'CloudBase 国内 CDN 公网直链已上线（资产大小与 SHA256 见上，上传后经 --verify 校验）；免安装解压即用，建议放在非系统盘。GitHub Release 备用页：https://github.com/sixiaomo/XINMO-Launcher/releases/tag/v6.0.3。'}
-};
-var dModal=$('#downloadModal'),dlKey=null;
-function openDownload(key){
-  var d=DL[key];if(!d)return;dlKey=key;
-  $('#dlModalTitle').textContent=d.name;
-  $('#dlModalSub').textContent='XINMO 6.0.3 · CloudBase CDN 直链（GitHub 备用）';
-  $('#dlModalBody').innerHTML='<ul class="modal-list">'+
-    '<li><span class="k">大小</span><span>'+d.size+'</span></li>'+
-    '<li><span class="k">SHA256</span><span class="mono" style="overflow-wrap:anywhere">'+d.sha+'</span></li>'+
-    '<li><span class="k">公网直链</span><span class="mono" style="overflow-wrap:anywhere">'+d.url+'</span></li>'+
-    '<li><span class="k">校验</span><span>SHA256 见上方；CloudBase downloads 与 GitHub Release 资产同名（XINMO-6.0.3-setup.exe / XINMO-6.0.3-portable.zip），下载后用 certutil -hashfile 比对</span></li>'+
-    '<li><span class="k">状态</span><span>'+d.status+'</span></li></ul>';
-  $('#dlModalPath').textContent=d.url;
-  $('#dlModalPrimaryText').textContent='立即下载（https 直链）';
-  openModal(dModal);
-}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-dl]');if(b){e.preventDefault();openDownload(b.dataset.dl);}});
-$('#dlCopyBtn').addEventListener('click',function(){
-  var txt=$('#dlModalPath').textContent;
-  function ok(){var b=$('#dlCopyBtn');b.textContent='已复制直链';setTimeout(function(){b.textContent='复制直链';},1600);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(function(){fallback();});}else fallback();
-  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(_){}ta.remove();}
-});
-$('#dlModalPrimary').addEventListener('click',function(){
-  var d=DL[dlKey];if(!d)return;
-  if(d.ready&&d.url){window.open(d.url,'_blank','noopener,noreferrer');}
-});
-
-/* ---------------- 水波彩蛋（交互 ⑤，touch 可用） ---------------- */
-(function(){
-  var wc=$('#waterCanvas'),wctx=wc.getContext('2d'),panel=$('#waterPanel');if(!wc)return;
-  var WW=0,WH=0,ripples=[],dots=[],wr=0,last=0,ambT=0;
-  function size(){var r=panel.getBoundingClientRect();WW=r.width;WH=r.height;var dpr=Math.min(devicePixelRatio||1,2);wc.width=WW*dpr;wc.height=WH*dpr;wctx.setTransform(dpr,0,0,dpr,0,0);
-    dots=[];for(var i=0;i<34;i++)dots.push({x:Math.random()*WW,y:Math.random()*WH,r:Math.random()*2.4+.7,ph:Math.random()*6.28,sp:.2+Math.random()*.5});}
-  function addRipple(x,y,big,a0){ripples.push({x:x,y:y,r:6,max:big?160:100,a:a0||(big?.72:.6)});if(ripples.length>24)ripples.shift();}
-  function pos(e){var r=wc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-  wc.addEventListener('pointermove',function(e){var p=pos(e);if(!wc._last||Math.hypot(p.x-wc._last.x,p.y-wc._last.y)>26){addRipple(p.x,p.y,false);wc._last=p;}},{passive:true});
-  wc.addEventListener('pointerdown',function(e){var p=pos(e);addRipple(p.x,p.y,true);},{passive:true});
-  function loop(t){wr=requestAnimationFrame(loop);var dt=Math.min(40,t-last||16);last=t;
-    ambT+=dt;if(ambT>2400){ambT=0;if(ripples.length<9){addRipple(WW*(.15+Math.random()*.7),WH*(.28+Math.random()*.46),false,.30);}}
-    wctx.clearRect(0,0,WW,WH);
-    var g=wctx.createLinearGradient(0,0,0,WH);g.addColorStop(0,'rgba(10,22,48,.55)');g.addColorStop(1,'rgba(4,9,22,.85)');wctx.fillStyle=g;wctx.fillRect(0,0,WW,WH);
-    for(var i=0;i<dots.length;i++){var d=dots[i];d.y-=d.sp*.3;if(d.y<-4)d.y=WH+4;wctx.globalAlpha=.35+.3*Math.sin(t*.002+d.ph);wctx.fillStyle='#7dd3fc';wctx.beginPath();wctx.arc(d.x,d.y,d.r,0,6.283);wctx.fill();}
-    wctx.globalAlpha=1;
-    for(var j=ripples.length-1;j>=0;j--){var rp=ripples[j];rp.r+=(rp.max-rp.r)*.06;rp.a*=.972;
-      wctx.strokeStyle='rgba(125,211,252,'+rp.a+')';wctx.lineWidth=2;wctx.beginPath();wctx.arc(rp.x,rp.y,rp.r,0,6.283);wctx.stroke();
-      wctx.strokeStyle='rgba(255,77,141,'+(rp.a*.6)+')';wctx.beginPath();wctx.arc(rp.x,rp.y,rp.r*.62,0,6.283);wctx.stroke();
-      if(rp.a<.02)ripples.splice(j,1);}
-  }
-  size();window.addEventListener('resize',size,{passive:true});
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){if(!wr)wr=requestAnimationFrame(loop);}else{if(wr)cancelAnimationFrame(wr);wr=0;}});},{threshold:.05});
-  io.observe(panel);
-})();
-
-/* ---------------- 移动抽屉（交互 ⑦） ---------------- */
-var drawer=$('#mobileDrawer'),backdrop=$('#drawerBackdrop'),menuBtn=$('#menuBtn');
-function openDrawer(){drawer.hidden=false;requestAnimationFrame(function(){drawer.classList.add('open');backdrop.classList.add('open');});menuBtn.setAttribute('aria-expanded','true');
-  var f=$('a,button',drawer);if(f)f.focus();document.body.style.overflow='hidden';}
-function closeDrawer(){if(!drawer.classList.contains('open'))return;drawer.classList.remove('open');backdrop.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');drawer.hidden=true;document.body.style.overflow='';menuBtn.focus();}
-menuBtn.addEventListener('click',openDrawer);$('#drawerClose').addEventListener('click',closeDrawer);backdrop.addEventListener('click',closeDrawer);
-$$('#mobileDrawer a').forEach(function(a){a.addEventListener('click',closeDrawer);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer();});
-
-/* ---------------- 特性渲染 ---------------- */
-$('#featureChips').innerHTML=FEATURES.map(function(f){
-  return '<article class="fchip rv in"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+f.i+'</svg></div><h3>'+f.t+'</h3><p>'+f.d+'</p></article>';
-}).join('');
-
-/* ---------------- 入场 IO ---------------- */
-var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
-$$('.rv').forEach(function(el){io.observe(el);});
-
-/* ---------------- 启动按钮 toast（官网控制台预览提示） ---------------- */
-$('#launchBtn').addEventListener('click',function(){
-  var t=document.createElement('div');t.setAttribute('role','status');
-  t.textContent='官网控制台为交互预览；实际启动游戏请打开 XINMO 启动器选择引擎。';
-  t.style.cssText='position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(12px);z-index:120;padding:12px 20px;border-radius:999px;background:rgba(13,22,44,.95);border:1px solid var(--line);color:var(--sky);font-size:13px;box-shadow:var(--shadow);opacity:0;transition:.3s';
-  document.body.appendChild(t);requestAnimationFrame(function(){t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';});
-  setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},320);},2600);
-});
-window.__v3={particles:function(){return particles.length;},scrollP:function(){return sp;},diveP:function(){return diveP;},engines:function(){return ENGINES.length;}};
+  // 顶部导航：滚动过半隐藏
+  var header=document.getElementById('header'), lastY=0;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||0;
+    if(y>lastY && y>120){ header.classList.add('is-hidden'); } else { header.classList.remove('is-hidden'); }
+    lastY=y;
+  },{passive:true});
 })();
 </script>
 </body>
