@@ -1,0 +1,204 @@
+@charset "UTF-8";
+/* ============================================================================
+   r14.css —— 首页大卡「悬停整面翻转」（r14 新增，只服务 #cards 卡片段）
+   ----------------------------------------------------------------------------
+   结构（r14 起每张 .r6-card 内多一层 .r6-card__inner，两面各 180° 对折）：
+     .r6-card > .r6-card__inner
+                  ├─ .r6-card__face.r6-card__front  （原 玻璃层 / 封面图 / sheen / hint / cta，原样保留）
+                  └─ .r6-card__face.r6-card__back   （背面：序号 + 标题 + 一句说明 + 要点 + 「点击查看完整介绍」）
+   交互：只有当前主卡（.is-active）且指针为鼠标悬停（.is-hover，由 r6.js 在 pointerenter / pointermove 时打上，
+         pointerleave、滚轮、换卡时摘掉）才整面翻转：.r6-card__inner 从 rotateY(0) 一次走完到 rotateY(180deg)
+         （0.8s，中间不回弹、不切换任何卡片）；指针移出即整面翻回正面。
+         触摸设备（无 hover）与 prefers-reduced-motion 下不翻面，保持原有点击进详情。
+   ============================================================================ */
+
+.r6-card__inner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform .8s cubic-bezier(.34, .06, .2, 1);
+  will-change: transform;
+}
+.r6-card.is-hover .r6-card__inner {
+  transform: perspective(1900px) rotateY(180deg);
+}
+
+.r6-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.r6-card__front {
+  background: #0a0c12;
+  transform: rotateY(0deg);
+}
+.r6-card__back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, .62vw, 11px);
+  padding: clamp(18px, 2.1vw, 34px) clamp(18px, 2.3vw, 38px) clamp(16px, 1.9vw, 30px);
+  color: #fff;
+  background:
+    radial-gradient(120% 95% at 100% 0%, rgba(118, 160, 255, .26), rgba(118, 160, 255, 0) 58%),
+    radial-gradient(90% 80% at 0% 100%, rgba(255, 110, 170, .12), rgba(255, 110, 170, 0) 60%),
+    linear-gradient(158deg, #101a30 0%, #0b1222 46%, #070a14 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset 0 2px 0 0 rgba(255, 255, 255, .50),
+    inset 0 -22px 40px -18px rgba(0, 0, 0, .70);
+}
+/* 背面细网格 + 右上角「已翻面」指示点（纯装饰） */
+.r6-card__back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(120% 100% at 100% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(120% 100% at 100% 0%, #000 0%, transparent 72%);
+}
+
+.r6-card__back-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.r6-card__back-kicker {
+  font-family: var(--mono);
+  font-size: clamp(9.5px, .74vw, 11.5px);
+  letter-spacing: .22em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(168, 204, 255, .86);
+  white-space: nowrap;
+}
+.r6-card__back-idx {
+  font-family: var(--mono);
+  font-size: clamp(9.5px, .7vw, 11px);
+  letter-spacing: .2em;
+  line-height: 1;
+  color: rgba(255, 255, 255, .46);
+  white-space: nowrap;
+}
+.r6-card__back-title {
+  position: relative;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(21px, 2.15vw, 36px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: .01em;
+  color: #fff;
+  text-wrap: balance;
+}
+.r6-card__back-desc {
+  position: relative;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(12.5px, .92vw, 15px);
+  line-height: 1.66;
+  color: rgba(255, 255, 255, .74);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.r6-card__back-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(4px, .42vw, 7px);
+}
+.r6-card__back-list li {
+  position: relative;
+  padding-left: 15px;
+  font-family: var(--sans);
+  font-size: clamp(11.5px, .82vw, 13.5px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .80);
+}
+.r6-card__back-list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(140, 186, 255, .92);
+  box-shadow: 0 0 8px rgba(120, 170, 255, .65);
+}
+.r6-card__back-cta {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  margin-top: clamp(2px, .3vw, 6px);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 200, 255, .46);
+  background: rgba(16, 26, 44, .72);
+  font-family: var(--mono);
+  font-size: clamp(10px, .72vw, 11px);
+  letter-spacing: .14em;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+}
+.r6-card__back-cta i {
+  font-style: normal;
+  display: inline-block;
+  transition: transform .3s var(--ease);
+}
+.r6-card.is-hover .r6-card__back-cta i { transform: translateX(3px); }
+
+/* 翻面期间，卡面外层的内圈高光 / 暗角（.r6-card::before / ::after）淡出，避免盖在正在转动的背面上 */
+.r6-card::before { transition: opacity .26s ease, box-shadow .45s ease; }
+.r6-card::after { transition: opacity .26s ease; }
+.r6-card.is-hover::before,
+.r6-card.is-hover::after { opacity: 0; }
+.r6-card.is-active:hover .r6-card__img { transform: none; }
+
+/* 移动端（窄屏）：卡片只有 9vw 宽，背面只留 标题 + 3 条要点 + CTA */
+@media (max-width: 768px) {
+  .r6-card__back { gap: 5px; padding: 16px 18px 14px; }
+  .r6-card__back-title { font-size: 19px; }
+  .r6-card__back-desc { display: none; }
+  .r6-card__back-list { gap: 3px; }
+  .r6-card__back-list li { padding-left: 12px; font-size: 11px; line-height: 1.42; }
+  .r6-card__back-list li::before { width: 4px; height: 4px; }
+  .r6-card__back-list li:nth-child(n + 4) { display: none; }
+  .r6-card__back-cta { height: 24px; padding: 0 11px; font-size: 9.5px; }
+}
+
+/* 无悬停能力的设备（触屏）：即使误挂了 .is-hover 也不翻面 */
+@media (hover: none) {
+  .r6-card.is-hover .r6-card__inner { transform: rotateY(0deg); }
+}
+
+/* 减少动态：不翻面（保持原样：悬停只做高亮） */
+@media (prefers-reduced-motion: reduce) {
+  .r6-card__inner { transition: none !important; }
+  .r6-card.is-hover .r6-card__inner { transform: rotateY(0deg) !important; }
+  .r6-card.is-hover::before,
+  .r6-card.is-hover::after { opacity: 1; }
+}

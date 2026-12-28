@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../../common/xm/assets/logo-xinmo.png">
+<title>排行 · RANK · XINMO 7.0</title>
+<meta name="description" content="排行 · RANK · XINMO 7.0：启动器第 4 张大卡 RANK —— 帧率排行「谁跑得最稳」· 只放玩家实测上报的成绩 · 有效帧率 5–600 FPS">
+<link rel="stylesheet" href="../../common/xm/r5.css">
+<link rel="stylesheet" href="../../common/xm/r6.css">
+<link rel="stylesheet" href="../../common/xm/r9.css?v=r20">
+<script>/* r9 提前剧本：从转场进来时首帧即覆盖，避免白闪 */
+(function(){var h=document.documentElement;try{var n=JSON.parse(sessionStorage.getItem("r9-nav")||"null");if(n){h.classList.add("r9-cover");h.setAttribute("data-r9-mode",n.mode||"slide");if(n.dir)h.setAttribute("data-r9-dir",n.dir);}}catch(e){}
+setTimeout(function(){if(!window.__r9)h.classList.remove("r9-cover");},3000);})();</script>
+</head>
+<body class="r9-detail" data-modal="false">
+<canvas id="xm-bg-canvas"></canvas>
+<canvas id="xm-x-canvas"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" class="r9-sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M8 7.1v3.7M8 5v.1"/></symbol><symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1"/></symbol><symbol id="i-chat" viewBox="0 0 16 16"><path d="M2.8 3.4h10.4v6.6H8.2L5.2 12.4v-2.4H2.8z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="M4.2 6.2 8 10l3.8-3.8"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol></svg>
+<div id="r9-curtain" aria-hidden="true"><div class="r9-curtain__scrim"></div><div class="r9-curtain__flip"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div><div class="r9-curtain__panel r9-curtain__panel--l"></div><div class="r9-curtain__panel r9-curtain__panel--r"></div><div class="r9-curtain__mark"><b>XINMO</b>7.0</div></div>
+<header class="header xm-header" id="xm-header">
+  <a class="xm-brand" href="../../" aria-label="XINMO 7.0 首页">XINMO<b>7.0</b></a>
+  <div class="hdock" role="navigation" aria-label="站内导航">
+    <a class="hdock__btn" href="../../#about"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"></use></svg><span class="hdock__txt">关于</span></a>
+    <a class="hdock__btn" href="../../#cards"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-grid"></use></svg><span class="hdock__txt">五大模块</span></a>
+    <a class="hdock__btn hdock__sup" href="../../#contact"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chat"></use></svg><span class="hdock__txt">联系说明</span></a>
+    <span class="hdock__live" title="当前版本"><i aria-hidden="true"></i><b>V7.0.6</b></span>
+    <button class="hdock__btn xm-snd" type="button" data-sound-toggle data-muted="true" aria-label="声音开关" title="声音开关"><span class="xm-snd__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="hdock__txt">音效</span></button>
+  </div>
+</header>
+<main class="detail">
+  <a class="detail__back" href="../../#cards" data-no-swup>← 返回卡片流</a>
+  <p class="detail__kicker">04 / 05 · RANK · 排行</p>
+  <h1 class="detail__title">排行 · 谁跑得最稳</h1>
+  <p class="detail__lead">启动器第 4 张大卡 RANK —— 帧率排行「谁跑得最稳」· 只放玩家实测上报的成绩 · 有效帧率 5–600 FPS</p>
+  <figure class="detail__shot"><img src="../../cards/img/mp-rank.jpg" alt="帧率排行榜实拍" loading="lazy"><figcaption>排行榜「谁跑得最稳」实拍：榜单只收录玩家实测上报的帧率，启动器不编造排名；右栏为「YOU / 本机」硬件与当前分辨率 / 插帧 / 超分设置，可刷新榜单与上报本局帧率。来源：09-rank 真机截图。</figcaption></figure>
+  <div class="detail__body">
+    <div class="detail__item"><h3>面板：榜单 8 列 + 右栏 YOU / 本机</h3><p>「RANK」卡点开是「RANK / 排行」面板，大标题「谁跑得最稳」。表头 8 列：RANK / 玩家 / FPS / 分辨率 / CPU / GPU / 内存 / 插帧。右栏「YOU / 本机」7 行：CPU、GPU、内存、分辨率、插帧、超分、上次帧率；硬件通过系统接口真读，读不到显示「—」、绝不编型号；分辨率 / 插帧 / 超分来自引擎当前设置；「本周」是静态徽标。面板说明原文：「榜单只放玩家实测上报的成绩；右栏本机一行读系统硬件与引擎当前设置。」</p></div>
+    <div class="detail__item"><h3>数据来源、条数与刷新</h3><p>榜单来自云端排行榜接口（代码注释为 Supabase rank_list / rank_submit，经启动器网关转发）：打开面板自动拉取，「刷新榜单」强制重拉，没有定时轮询。前端固定请求 50 条，服务端把条数夹在 1–100（默认 50），拉到几条就画几条——卡片标签上的「TOP 10」是静态文案，代码并不只取 10 条。旧版 10 行虚构玩家数据（Kite / Mori …）已整段删除；没拉到就显示空态或错误原文（「连不上排行榜后台」「排行榜后台没回话」），不编造排名。</p></div>
+    <div class="detail__item"><h3>上报本局帧率：门槛与有效区间（7.0.6 有效游玩时长规则）</h3><p>底部按钮「刷新榜单」「上报本局帧率」「关闭」。上报数据取自上一局：平均 / 最低 / 最高帧、时长、引擎、分辨率、纹理、插帧、超分与 CPU / GPU / 内存等硬件信息。7.0.6 上榜规则：原生平均帧 · 仅游戏内非菜单帧 · 有效游玩时长 &gt; 30 分钟（&gt;1800 秒，严格大于，按非菜单有效采样窗口计，封顶进程总时长）；按钮 title 原文：「上榜规则：原生平均帧 · 仅游戏内非菜单帧 · 有效游玩时长超过 30 分钟（&gt;1800 秒，按非菜单有效采样窗口计）；达标后按钮自动可点」。时长不足提示「有效游玩时长需超过 30:00（当前 mm:ss），不能上榜」，服务端 rank_submit 同样过滤 duration_sec&gt;1800。服务端有效帧率范围 5–600 FPS，超出提示「平均帧不在 5–600 区间」；菜单 / 加载帧会被采集侧过滤，无有效帧时提示「上一局只读到菜单 / 加载帧（N 条已过滤），没有可上报的成绩：进游戏跑满 10 分钟再退出」。</p></div>
+    <div class="detail__item"><h3>身份、限流与画质分享（7.0.6 起）</h3><p>已登录：用云账号恢复码归一化哈希作同一玩家标识（换机仍是同一条最好成绩），昵称取账号昵称、上报时截断 16 字符。未登录 / 桥不可达：回退本机设备号，不阻断上报（旧版「未登录只能看不能提交」已不成立）。限流：同一台机器每小时最多提交 12 次，超限提示「本机本小时提交超过 12 次，被限流，稍后再试」。7.0.6 起上报记录携带本机当前画质分享码（离线 XMQ1…，由画质设置现读生成，读不到不阻断上报）；榜单右栏新增「画质分享」：选中上榜记录可「复制选中画质」「一键套用选中画质」（写 settings.ini，重开游戏生效），也可粘贴任意 XMQ1… 分享码「套用粘贴码」，另有「复制我的画质」。</p></div>
+  </div>
+  <p class="detail__note">配图为排行榜面板真机实拍；文案与数字按 7.0.6 app.asar 中 #cfRank 面板与 rank 逻辑原文整理。旧复刻站把排行榜与联机合并在同一个「联机大厅 · 排行榜」详情页里，现已拆成 RANK（本页）与 ONLINE 联机两个互斥面板。</p>
+  <nav class="detail__nav">
+    <a class="detail__prev" href="../lobby/" data-no-swup>← 上一张</a>
+    <a class="detail__next" href="../mp/" data-no-swup>下一张 →</a>
+  </nav>
+</main>
+<script src="../../common/xm/glsl-bg.js"></script>
+<script src="../../common/xm/bg.js"></script>
+<script src="../../common/xm/xm-se.js?v=r20"></script>
+<script src="../../common/xm/r5.js"></script>
+<script src="../../common/xm/r9.js?v=r20"></script>
+<script>document.body.classList.add('is-ready');</script>
+<script>
+/* 玻璃 X（hero.js）：详情页 = 启动器 cardfull 大卡，X / 穹顶墙 / WELCOME 大字画在大卡玻璃后面（陪衬态、持续自转） */
+(function () { import('../../common/xm/hero.js?v=r20').catch(function (e) { console.error('hero load failed', e); }); })();
+</script>
+</body>
+</html>

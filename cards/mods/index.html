@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../../common/xm/assets/logo-xinmo.png">
+<title>Mods 仓库 · MODS · XINMO 7.0</title>
+<meta name="description" content="Mods 仓库 · MODS · XINMO 7.0：XINMOTORE —— 工坊目录一键安装 · 前置依赖自动补齐 · 已装台账可停用 / 卸载 · 五套修改器全内置（7.0.6 安装包）">
+<link rel="stylesheet" href="../../common/xm/r5.css">
+<link rel="stylesheet" href="../../common/xm/r6.css">
+<link rel="stylesheet" href="../../common/xm/r9.css?v=r20">
+<script>/* r9 提前剧本：从转场进来时首帧即覆盖，避免白闪 */
+(function(){var h=document.documentElement;try{var n=JSON.parse(sessionStorage.getItem("r9-nav")||"null");if(n){h.classList.add("r9-cover");h.setAttribute("data-r9-mode",n.mode||"slide");if(n.dir)h.setAttribute("data-r9-dir",n.dir);}}catch(e){}
+setTimeout(function(){if(!window.__r9)h.classList.remove("r9-cover");},3000);})();</script>
+</head>
+<body class="r9-detail" data-modal="false">
+<canvas id="xm-bg-canvas"></canvas>
+<canvas id="xm-x-canvas"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" class="r9-sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M8 7.1v3.7M8 5v.1"/></symbol><symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1"/></symbol><symbol id="i-chat" viewBox="0 0 16 16"><path d="M2.8 3.4h10.4v6.6H8.2L5.2 12.4v-2.4H2.8z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="M4.2 6.2 8 10l3.8-3.8"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol></svg>
+<div id="r9-curtain" aria-hidden="true"><div class="r9-curtain__scrim"></div><div class="r9-curtain__flip"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div><div class="r9-curtain__panel r9-curtain__panel--l"></div><div class="r9-curtain__panel r9-curtain__panel--r"></div><div class="r9-curtain__mark"><b>XINMO</b>7.0</div></div>
+<header class="header xm-header" id="xm-header">
+  <a class="xm-brand" href="../../" aria-label="XINMO 7.0 首页">XINMO<b>7.0</b></a>
+  <div class="hdock" role="navigation" aria-label="站内导航">
+    <a class="hdock__btn" href="../../#about"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"></use></svg><span class="hdock__txt">关于</span></a>
+    <a class="hdock__btn" href="../../#cards"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-grid"></use></svg><span class="hdock__txt">五大模块</span></a>
+    <a class="hdock__btn hdock__sup" href="../../#contact"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chat"></use></svg><span class="hdock__txt">联系说明</span></a>
+    <span class="hdock__live" title="当前版本"><i aria-hidden="true"></i><b>V7.0.6</b></span>
+    <button class="hdock__btn xm-snd" type="button" data-sound-toggle data-muted="true" aria-label="声音开关" title="声音开关"><span class="xm-snd__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="hdock__txt">音效</span></button>
+  </div>
+</header>
+<main class="detail">
+  <a class="detail__back" href="../../#cards" data-no-swup>← 返回卡片流</a>
+  <p class="detail__kicker">02 / 05 · MODS · Mods 仓库</p>
+  <h1 class="detail__title">Mods 仓库</h1>
+  <p class="detail__lead">XINMOTORE —— 工坊目录一键安装 · 前置依赖自动补齐 · 已装台账可停用 / 卸载 · 五套修改器全内置（7.0.6 安装包）</p>
+  <figure class="detail__shot"><img src="../../cards/img/mods.jpg" alt="Mods 仓库界面实拍" loading="lazy"><figcaption>Mods 仓库实拍（旧版截图，当时工坊目录 33 条）：顶部工具条、左栏已安装 Mod 台账、右栏工坊目录与搜索 / 分类 / 作者筛选、底部「使用方法」。2026-12-27 实测云端清单 36 条，界面以 7.0.6 为准。来源：xm-mods-verify / mods-C.png。</figcaption></figure>
+  <figure class="detail__shot"><img src="../../cards/img/mods-trainer.jpg" alt="修改器选择页实拍" loading="lazy"><figcaption>修改器页实拍（三卡时期旧截图）：7.0.6 为 GTAVI Master / WorldSmith / ViceX / Kerosene / VISE 五套并列、全部内置在 7.0.6 安装包里（离线可用），默认 WorldSmith，可随时切换。来源：r12f-trainer 真机截图。</figcaption></figure>
+  <div class="detail__body">
+    <div class="detail__item"><h3>面板结构：左台账、右工坊</h3><p>「MODS」卡点开是 XINMOTORE / Mods 仓库：顶部工具条有「Mods 目录」绝对路径、「打开目录」「刷新」按钮与已装数量徽标；左栏「已安装 Mod」（可停用 / 卸载），右栏「工坊目录」带计数、搜索框（「搜索名称 / 作者 / 说明…」）、分类下拉（默认「全部分类」）与作者下拉（默认「全部作者」）。面板底部固定「使用方法」三条说明。</p></div>
+    <div class="detail__item"><h3>工坊目录：一键安装 + 前置依赖自动补齐</h3><p>点工坊卡片「安装」：自动下载 → SHA-256 校验 → 解压到 Mods 目录 → 安装，缺的前置依赖一并装好（提交前先显示「正在自动安装前置运行库…」），不用手动搬文件；进度依次显示「准备下载… / 下载中… / 校验中… / 解压中… / 安装中…」。清单来自云端 mods/index.json（桥优先、直连兜底）：2026-12-27 实测共 36 条，清单更新于 2026-12-27 11:18:58，云端清单会随发布变化。分类含修改器 / 菜单、娱乐功能、ASI 模组、加载器 / 运行时、运行时、界面。</p></div>
+    <div class="detail__item"><h3>来源徽标与安全校验</h3><p>清单来源徽标三种：「云端已同步 · 已是最新 / N 项有更新」「离线 · 使用内置清单」「离线 · 使用上次同步清单」，并带「清单更新于 …」。安装失败会给中文原因：清单缺少文件校验信息、下载的文件校验不通过（可能被网络篡改或仓库已更新）、下载地址不是 HTTPS 已拒绝、安装包超过大小上限、安装包内路径异常已拒绝解压、写入文件失败（可能被占用，关掉占用它的程序后重试）、该 Mod 需要到作者页手动下载、网络下载失败等。</p></div>
+    <div class="detail__item"><h3>已装台账：可停用 / 卸载</h3><p>左栏台账空态原文「台账为空：尚未通过工坊安装 Mod」；台账会给前置依赖标注「前置依赖」并提示共用关系；卸载为台账安全卸载（前端不做二次确认弹层），卸载前置依赖时会提示仍依赖它的 Mod 并默认保留共用依赖。装完进游戏自动加载；若游戏正在运行，重启一次游戏即可生效。</p></div>
+    <div class="detail__item"><h3>五套修改器全内置（7.0.6 安装包）</h3><p>GTAVI Master（v2026-12-25.5 · 注入式 · 独立菜单窗口 · Insert / Home 开关、Esc 关闭 · 进入单机剧情后自动注入）、WorldSmith（v2026.12.21 · Mods 目录 dll · F8 / 手柄 RB + ← · 默认）、ViceX（v2.1.0 · 原生 Mod · F4 · 400+ 项功能）、Kerosene（v0.15.0-alpha · ViceHook 运行时 · F4）、VISE（v1.0.1 · 平台 + VISE Menu · Insert）。五套全部内置在 7.0.6 安装包、全程离线：首次识别游戏目录后自动装好默认的 WorldSmith，切到任意一套都从本地内置包装好并启用，逐文件 SHA-256 校验；同一时间只启用一套，切换时自动停用其它四套。</p></div>
+    <div class="detail__item"><h3>切换规则与注意事项</h3><p>切换只在游戏未运行时执行：先停用旧的、再装好并启用新选的一套；游戏运行中切换会被拦下并提示「检测到游戏正在运行：现在切换会被拦下。请先退出游戏，再回来点【设为当前修改器】。」（不会热注入 / 热改文件），选好后重新进入游戏即生效。五套都预置简体中文；切换、安装与停用都不会删除存档、配置和账号数据。7.0.6 官方公告没有修改器专项变更，五套清单与版本和 7.0.4 一致。</p></div>
+  </div>
+  <p class="detail__note">配图为 Mods 仓库（旧版 33 条时期）与修改器页（三卡时期旧截图）真机实拍；当前界面以 7.0.6 为准：工坊云端清单 2026-12-27 实测 36 条，随安装包内置的是五套修改器本地包（不是「工坊 36 条里 4 条内置」）。内容按 7.0.6 app.asar 中 #cfModsPane、mods.js 与 05 修改器页原文整理。</p>
+  <nav class="detail__nav">
+    <a class="detail__prev" href="../launcher/" data-no-swup>← 上一张</a>
+    <a class="detail__next" href="../lobby/" data-no-swup>下一张 →</a>
+  </nav>
+</main>
+<script src="../../common/xm/glsl-bg.js"></script>
+<script src="../../common/xm/bg.js"></script>
+<script src="../../common/xm/xm-se.js?v=r20"></script>
+<script src="../../common/xm/r5.js"></script>
+<script src="../../common/xm/r9.js?v=r20"></script>
+<script>document.body.classList.add('is-ready');</script>
+<script>
+/* 玻璃 X（hero.js）：详情页 = 启动器 cardfull 大卡，X / 穹顶墙 / WELCOME 大字画在大卡玻璃后面（陪衬态、持续自转） */
+(function () { import('../../common/xm/hero.js?v=r20').catch(function (e) { console.error('hero load failed', e); }); })();
+</script>
+</body>
+</html>

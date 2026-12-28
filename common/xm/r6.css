@@ -1,0 +1,202 @@
+@charset "UTF-8";
+/* ------------------------------------------------------------------
+   r7：XINMO 7.0 介绍站 3D 透视大卡片段 + 中文介绍块 / 页脚样式。
+   - 首屏为玻璃 X hero（fixed 画布），下滑经过 XINMO 介绍块后进入 sticky 卡片段
+   - 卡片 3D 透视 / 位移 / 旋转由 r6.js 按 #cards 自身 rect 滚动进度映射
+   - 音效走 window.XmSE（懒加载 .dat，零预加载，无 BGM，无 mp3 请求）
+------------------------------------------------------------------ */
+
+/* 隐藏旧站顶部 Contact 按钮 / 侧菜单 / 汉堡（XINMO 口径：无顶部导航，菜单仅保留 DOM 钩子） */
+.Header__contact,
+.SideMenu__overlay,
+.HamburgerIcon__hamburger{display:none !important}
+
+/* 旧参考站 Outro（三角 logo + Lottie）已下线：保留 DOM 与生命周期钩子，视觉彻底隐藏 */
+.TopPageOutro__wrapper{display:none !important}
+
+/* ---------- 首屏滚动提示（玻璃 X 由 fixed 画布绘制） ---------- */
+.xm-hero{
+  position:relative;z-index:3;min-height:100vh;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0 24px 5.5vh;pointer-events:none;
+}
+.xm-hero__hint{
+  display:inline-flex;flex-direction:column;align-items:center;gap:12px;
+  font-size:13px;letter-spacing:.32rem;color:rgba(214,228,255,.72);
+  text-shadow:0 2px 18px rgba(0,0,0,.8);
+}
+.xm-hero__mouse{
+  width:22px;height:36px;border:1.5px solid rgba(214,228,255,.55);border-radius:12px;
+  position:relative;display:block;
+}
+.xm-hero__mouse i{
+  position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;
+  background:#cfe0ff;animation:xmWheel 1.6s ease-in-out infinite;
+}
+@keyframes xmWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+/* ---------- XINMO 中文介绍块 ---------- */
+.xm-about{
+  position:relative;z-index:3;max-width:1080px;margin:0 auto;
+  padding:96px 24px 72px;text-align:center;scroll-margin-top:84px;
+}
+.xm-about__kicker{
+  font-size:13px;letter-spacing:.42rem;color:#9db8e8;margin-bottom:20px;
+}
+.xm-about__title{
+  font-size:clamp(26px,3.2vw,42px);font-weight:800;line-height:1.3;letter-spacing:.04rem;
+  color:#fff;margin-bottom:22px;
+}
+.xm-about__lead{
+  max-width:760px;margin:0 auto;font-size:clamp(14px,1.15vw,16px);line-height:2;
+  color:#b9c4d8;
+}
+.xm-about__chips{
+  list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  margin:34px 0 22px;padding:0;
+}
+.xm-about__chips li{
+  font-size:13.5px;letter-spacing:.12rem;color:#d6e4ff;
+  border:1px solid rgba(198,218,255,.28);border-radius:999px;padding:9px 20px;
+  background:rgba(120,150,210,.08);backdrop-filter:blur(6px);
+}
+.xm-about__note{font-size:12.5px;line-height:1.8;color:#7d8aa3}
+
+/* ---------- 联系 / 说明块 ---------- */
+.xm-contact{
+  position:relative;z-index:3;max-width:900px;margin:0 auto;
+  padding:110px 24px 90px;text-align:center;scroll-margin-top:84px;
+}
+.xm-contact h2{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:.08rem;margin-bottom:22px}
+.xm-contact p{font-size:14.5px;line-height:2.1;color:#b9c4d8}
+.xm-contact__meta{margin-top:20px;font-size:12.5px;letter-spacing:.18rem;color:#7d8aa3}
+
+/* ---------- 页脚（XINMO 自有内容） ---------- */
+/* 旧站 CSS 默认 .Footer__footer{opacity:0}，靠 bundle 写 [data-phase=ready] 显现；
+   r7 停用 bundle 后由 body 属性 + 本条双保险保证可见 */
+.Footer__footer.xm-footer{opacity:1 !important}
+.xm-footer{
+  position:relative;z-index:3;border-top:1px solid rgba(198,218,255,.12);
+  background:linear-gradient(180deg,rgba(8,10,18,.72),rgba(5,6,12,.96));
+  padding:64px 0 30px;
+}
+.xm-footer .Footer__inner{max-width:1200px;margin:0 auto;padding:0 40px}
+.xm-footer__grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.4fr;gap:40px;
+  padding-bottom:44px;
+}
+.xm-footer__logo{
+  font-size:24px;font-weight:800;letter-spacing:.22rem;color:#fff;display:inline-block;margin-bottom:16px;
+}
+.xm-footer__brand p{font-size:13px;line-height:1.9;color:#8fa0c0}
+.xm-footer__col h3{
+  font-size:13px;letter-spacing:.3rem;color:#9db8e8;font-weight:700;margin-bottom:18px;
+}
+.xm-footer__col a{
+  display:block;font-size:13.5px;color:#b9c4d8;padding:6px 0;transition:color .2s ease;
+}
+.xm-footer__col a:hover{color:#fff}
+.xm-footer__col p{font-size:13px;line-height:1.9;color:#8fa0c0}
+.xm-footer__muted{margin-top:12px;color:#66758f !important;font-size:12px !important}
+.xm-footer__copy{
+  border-top:1px solid rgba(198,218,255,.1);padding-top:24px;
+  font-size:12.5px;letter-spacing:.12rem;color:#7d8aa3;text-align:center;
+}
+
+/* ---------- 卡片段容器 ---------- */
+#cards{position:relative;z-index:3;scroll-margin-top:0}
+.r6-wrap{position:relative;height:560vh}
+.r6-stage{
+  position:sticky;top:0;height:100dvh;overflow:hidden;
+  perspective:1700px;
+  background:
+    linear-gradient(rgba(120,150,200,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,150,200,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.r6-deck{position:absolute;inset:0;transform-style:preserve-3d}
+
+/* ---------- 大卡片 ---------- */
+.r6-card{
+  position:absolute;left:50%;top:50%;
+  width:min(60vw,820px);aspect-ratio:16/9;
+  transform-style:preserve-3d;
+  will-change:transform,opacity;
+  cursor:pointer;
+}
+.r6-card__frame{
+  position:absolute;inset:0;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 40px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.05);
+  background:#0a0c12;
+}
+.r6-card__frame img{width:100%;height:100%;object-fit:cover;display:block}
+.r6-card__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.38) 42%,rgba(0,0,0,.9) 100%);
+}
+.r6-card__info{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:26px 28px;display:flex;justify-content:space-between;gap:20px;align-items:flex-end;
+}
+.r6-card__copy h3{font-size:clamp(18px,1.7vw,22px);font-weight:700;letter-spacing:.05rem;margin-bottom:8px;color:#fff}
+.r6-card__copy p{font-size:clamp(12.5px,1.05vw,14px);line-height:1.7;color:#c6d2e6;max-width:520px}
+.r6-card__tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.r6-card__tags i{
+  font-style:normal;font-size:12px;letter-spacing:.08rem;
+  border:1px solid rgba(198,218,255,.25);border-radius:999px;
+  padding:4px 12px;color:#c6daff;
+}
+.r6-card__cta{
+  flex:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-size:14px;letter-spacing:.1rem;color:#fff;
+  border:1px solid rgba(198,218,255,.35);border-radius:12px;padding:12px 18px;
+  transition:background .25s ease,border-color .25s ease;
+}
+.r6-card__cta:hover{background:rgba(198,218,255,.12);border-color:rgba(198,218,255,.6)}
+
+/* ---------- 装饰 ---------- */
+.r6-side{
+  position:absolute;left:34px;top:50%;transform:translateY(-50%) rotate(-90deg);
+  font-size:12px;letter-spacing:.4rem;color:rgba(198,218,255,.4);white-space:nowrap;
+}
+.r6-count{position:absolute;right:34px;bottom:26px;font-size:13px;letter-spacing:.25rem;color:#9db8e8}
+
+/* ---------- 详情页：启动器真实截图 ---------- */
+.detail__shot{
+  margin:26px 0 10px;border:1px solid rgba(198,218,255,.16);border-radius:18px;
+  overflow:hidden;background:rgba(255,255,255,.03);
+}
+.detail__shot img{width:100%;display:block}
+.detail__shot figcaption{padding:12px 16px;font-size:12.5px;color:#9db8e8;letter-spacing:.04rem;line-height:1.7}
+.detail__note{
+  margin-top:14px;font-size:12.5px;line-height:1.7;color:#7d8aa3;
+  border-left:2px solid rgba(198,218,255,.25);padding-left:12px;
+}
+
+/* ---------- 响应式（注意：旧写法 @media not screen and (min-width:769px) 实际匹配移动窄屏，保留口径） ---------- */
+@media not screen and (min-width: 769px){
+  /* 窄屏：卡片改为「上图下文」流式结构，避免绝对叠加文字在 16:9 卡面上拥挤裁切 */
+  .r6-card{width:88vw;aspect-ratio:auto;border-radius:20px;overflow:hidden;background:#0a0c12}
+  .r6-card__frame{position:relative;inset:auto;aspect-ratio:16/9;border-radius:20px 20px 0 0;border-bottom:none}
+  .r6-card__info{
+    position:relative;inset:auto;flex-direction:column;align-items:flex-start;
+    gap:10px;padding:16px 18px 18px;
+    background:linear-gradient(180deg,rgba(10,12,18,.97),#0a0c12);
+  }
+  .r6-card__copy h3{font-size:17px;margin-bottom:6px}
+  .r6-card__copy p{font-size:12.5px;line-height:1.65}
+  .r6-card__tags{margin-top:8px}
+  .r6-card__cta{padding:10px 16px;font-size:13px}
+  .r6-side{display:none}
+  .r6-count{right:18px;bottom:18px}
+  /* 页脚区域隐藏固定顶栏，防止与页脚 XINMO 品牌重叠 */
+  body.xm-at-footer .Header__container{opacity:0 !important;visibility:hidden;pointer-events:none}
+  .xm-about{padding:72px 18px 56px}
+  .xm-about__chips{gap:8px}
+  .xm-about__chips li{font-size:12.5px;padding:7px 14px}
+  .xm-contact{padding:80px 18px 64px}
+  .xm-footer .Footer__inner{padding:0 20px}
+  .xm-footer__grid{grid-template-columns:1fr;gap:28px;padding-bottom:32px}
+  .xm-hero__hint{font-size:12px;letter-spacing:.22rem}
+}

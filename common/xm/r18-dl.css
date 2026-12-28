@@ -1,0 +1,222 @@
+/* ============================================================================
+   r18-dl.css —— 下载方式选择弹层 · apple-design 质感打磨版
+   ----------------------------------------------------------------------------
+   依据开源技能 emilkowalski/skills → skills/apple-design（把 Apple WWDC
+   「Designing Fluid Interfaces」「The Details of UI Typography」等原则翻译成 Web 写法），
+   在 r17-dl.css（四卡片：GitHub 安装包 ｜ GitHub 便携 ZIP ｜ 夸克网盘 ｜ 迅雷网盘）之上做的定点打磨：
+     §1  响应：按下即反馈（:active 100ms 内压下去；松开走回弹曲线）
+     §4  行为优先于动画：关键阻尼 ≈ damping 1.0 / response 0.3–0.4s 的“快起缓落、无过冲”曲线；只有带方向的 hover 才给位移
+     §7  空间一致性：弹层从触发它的「下载大卡」位置长出来（transform-origin 由 r18-dl.js 对准大卡中心）；手机端自下滑上、原路滑回
+     §11 只动 transform / opacity / backdrop-filter
+     §12 材质与层次：面板是真·半透明玻璃（backdrop-filter）+ 顶部高光边；进入时“材质化”—— blur 半径与 scale 一起变，不是单纯淡入；
+         透明面上的文字提亮 + 略加字重/字距（vibrancy），不靠一片死灰
+     §14 减弱动效 / 减弱透明 / 增强对比 三套系统偏好都有专门分支（减弱动效 = 短交叉淡入淡出，不是“零反馈”）
+     §15 字体：大标题负字距更紧、行高更小；小字正字距；font-optical-sizing: auto
+     §10 手势细节：所有可点目标 ≥ 44px；去掉移动端点击高亮块（touch-action / tap-highlight）
+   ============================================================================ */
+
+html.r17-dl-open, html.r17-dl-open body { overflow: hidden !important; }
+
+.r17-dl {
+  --r17-ease-in: cubic-bezier(.32, .72, 0, 1);   /* 进场：快起、缓落、无过冲（关键阻尼弹簧的近似） */
+  --r17-ease-out: cubic-bezier(.4, 0, .7, 1);    /* 退场：沿原路加速回去，比进场快 */
+  position: fixed; inset: 0; z-index: 980;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(12px, 2.4vw, 36px);
+  font-family: var(--sans, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif);
+  color: #fff; -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.r17-dl[hidden] { display: none !important; }
+
+.r17-dl__backdrop {
+  position: absolute; inset: 0;
+  background: radial-gradient(90% 70% at 50% 30%, rgba(30, 48, 96, .55), rgba(3, 5, 10, .86) 72%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05); backdrop-filter: blur(16px) saturate(1.05);
+  opacity: 0; transition: opacity .2s var(--r17-ease-out);
+}
+.r17-dl.is-open .r17-dl__backdrop { opacity: 1; transition: opacity .32s ease; }
+
+/* 面板：半透明玻璃材质（blur + saturate），进入时 blur 半径与 scale 一起“材质化” */
+.r17-dl__panel {
+  position: relative; width: min(1320px, 100%); max-height: calc(100dvh - 24px); overflow: auto;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  border-radius: clamp(18px, 2vw, 28px); border: 1px solid rgba(255, 255, 255, .15);
+  background-color: rgba(14, 15, 20, .64);
+  background-image: linear-gradient(180deg, rgba(26, 27, 35, .76), rgba(10, 10, 15, .88));
+  -webkit-backdrop-filter: blur(0px) saturate(100%); backdrop-filter: blur(0px) saturate(100%);
+  box-shadow: 0 40px 110px rgba(0, 0, 0, .62), 0 0 0 1px rgba(150, 205, 255, .10), 0 0 90px rgba(70, 130, 255, .10),
+              inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  padding: clamp(20px, 2.4vw, 40px);
+  opacity: 0; transform: translateY(14px) scale(.97); outline: none;
+  transform-origin: 50% 100%; /* 打开时 r18-dl.js 会改写为“触发大卡中心”相对面板的坐标（§7 从来源处长出） */
+  transition: opacity .2s ease, transform .24s var(--r17-ease-out),
+              -webkit-backdrop-filter .2s ease, backdrop-filter .2s ease;
+}
+.r17-dl.is-open .r17-dl__panel {
+  opacity: 1; transform: none;
+  -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%);
+  transition: opacity .3s ease, transform .46s var(--r17-ease-in),
+              -webkit-backdrop-filter .38s ease, backdrop-filter .38s ease;
+}
+
+.r17-dl__x {
+  position: absolute; top: clamp(10px, 1.2vw, 18px); right: clamp(10px, 1.2vw, 18px); z-index: 2;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .07);
+  color: #fff; cursor: pointer; -webkit-appearance: none; appearance: none; padding: 0;
+  transition: background .22s ease, border-color .22s ease, transform .3s var(--r17-ease-in);
+}
+.r17-dl__x:hover, .r17-dl__x:focus-visible { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .5); transform: rotate(90deg); outline: none; }
+.r17-dl__x:active { transform: rotate(90deg) scale(.9); transition-duration: .1s; } /* §1 按下即缩，不等松手 */
+.r17-dl__x:focus-visible { box-shadow: 0 0 0 2px rgba(150, 205, 255, .9), 0 0 0 7px rgba(110, 170, 255, .25); }
+.r17-dl__x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+.r17-dl__kicker {
+  margin: 0 0 10px; padding-right: 56px;
+  font-family: var(--mono, "Consolas", ui-monospace, monospace); font-size: clamp(10px, .74vw, 11.5px);
+  letter-spacing: .16em; line-height: 1.4; color: rgba(160, 212, 255, .86);
+}
+/* §15 大标题：更紧的负字距 + 更小的行高；小字（kicker/meta）保持正字距 */
+.r17-dl__title {
+  margin: 0; font-size: clamp(22px, 2.2vw, 34px); font-weight: 600; letter-spacing: -.022em; line-height: 1.08;
+  color: #fff; padding-right: 56px; font-optical-sizing: auto; text-wrap: balance;
+}
+.r17-dl__meta { margin: 10px 0 0; font-size: clamp(12px, .92vw, 15px); line-height: 1.5; letter-spacing: .005em; color: rgba(255, 255, 255, .6); }
+
+.r17-dl__grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 20px); margin-top: clamp(18px, 2vw, 28px); align-items: stretch;
+}
+
+.r17-dl-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 100%;
+  padding: clamp(16px, 1.5vw, 24px); border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  background: linear-gradient(180deg, rgba(34, 38, 54, .58), rgba(12, 14, 24, .8));
+  color: #fff; text-align: left; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform .3s var(--r17-ease-in), border-color .22s ease, box-shadow .3s ease, background .3s ease;
+}
+a.r17-dl-card { cursor: pointer; }
+a.r17-dl-card:hover {
+  transform: translateY(-3px); border-color: rgba(150, 205, 255, .52);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .5), 0 0 0 1px rgba(150, 205, 255, .22), 0 0 46px rgba(90, 150, 255, .22);
+}
+a.r17-dl-card:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(150, 205, 255, .9), 0 0 0 8px rgba(110, 170, 255, .22); }
+/* §1 按下 100ms 内压下去；松手按基础规则 300ms 缓起（“按下即时、松手回弹”） */
+a.r17-dl-card:active { transform: translateY(-1px) scale(.985); transition-duration: .1s; }
+
+.r17-dl-card--github { border-color: rgba(150, 205, 255, .38); background: linear-gradient(180deg, rgba(40, 52, 82, .62), rgba(12, 16, 30, .84)); }
+.r17-dl-card--github-zip { border-color: rgba(150, 205, 255, .30); background: linear-gradient(180deg, rgba(36, 46, 72, .58), rgba(12, 15, 28, .82)); }
+
+.r17-dl-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.r17-dl-card__ico {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: clamp(44px, 3.4vw, 54px); height: clamp(44px, 3.4vw, 54px); border-radius: 50%;
+  border: 1px solid rgba(150, 205, 255, .45);
+  background: radial-gradient(120% 120% at 30% 20%, rgba(180, 225, 255, .22), rgba(110, 175, 255, .05));
+  box-shadow: 0 0 22px rgba(110, 180, 255, .16), inset 0 0 16px rgba(110, 180, 255, .1);
+}
+.r17-dl-card__ico svg { width: 24px; height: 24px; fill: none; stroke: #bfe3ff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.r17-dl-card__tag {
+  flex: 0 0 auto; font-family: var(--mono, "Consolas", ui-monospace, monospace); font-size: 10.5px; letter-spacing: .06em;
+  padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid rgba(150, 205, 255, .34); color: rgba(200, 230, 255, .95); background: rgba(110, 170, 255, .12);
+}
+.r17-dl-card__name { margin-top: 6px; font-size: clamp(19px, 1.5vw, 25px); font-weight: 600; letter-spacing: -.012em; line-height: 1.2; color: #fff; font-optical-sizing: auto; }
+/* §12 vibrancy：透明面上的小字不用死灰 —— 提亮 + 略加粗 + 一点点正字距 */
+.r17-dl-card__sub { font-size: clamp(12px, .85vw, 13.5px); font-weight: 500; letter-spacing: .012em; line-height: 1.45; color: rgba(255, 255, 255, .58); }
+.r17-dl-card__desc { flex: 1 1 auto; font-size: clamp(13px, .95vw, 15px); line-height: 1.62; color: rgba(255, 255, 255, .76); }
+.r17-dl-card__cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 4px;
+  font-size: clamp(13.5px, 1vw, 16px); font-weight: 600; line-height: 1.3; color: rgba(166, 216, 255, .98);
+}
+.r17-dl-card__cta svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--r17-ease-in); }
+a.r17-dl-card:hover .r17-dl-card__cta svg { transform: translateX(4px); }
+
+/* 占位（链接待补充）：虚线框 + 灰化，不可点（不可点就不给 hover 动效，符合“看起来一样＝行为一样”） */
+.r17-dl-card.is-todo { border-style: dashed; border-color: rgba(255, 255, 255, .22); background: linear-gradient(180deg, rgba(24, 26, 36, .5), rgba(10, 11, 18, .72)); cursor: default; }
+.r17-dl-card.is-todo .r17-dl-card__ico { border-color: rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .04); box-shadow: none; }
+.r17-dl-card.is-todo .r17-dl-card__ico svg { stroke: rgba(255, 255, 255, .46); }
+.r17-dl-card.is-todo .r17-dl-card__name { color: rgba(255, 255, 255, .82); }
+.r17-dl-card.is-todo .r17-dl-card__sub { color: rgba(255, 255, 255, .46); }
+.r17-dl-card.is-todo .r17-dl-card__desc { color: rgba(255, 255, 255, .52); }
+.r17-dl-card.is-todo .r17-dl-card__tag { border-color: rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .58); background: rgba(255, 255, 255, .05); }
+.r17-dl-card.is-todo .r17-dl-card__cta { color: rgba(255, 255, 255, .56); font-weight: 500; }
+.r17-dl__state i { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: rgba(255, 186, 104, .92); box-shadow: 0 0 10px rgba(255, 176, 84, .65); }
+
+.r17-dl__note { margin: clamp(14px, 1.4vw, 20px) 0 0; font-size: clamp(12px, .85vw, 13.5px); line-height: 1.65; color: rgba(255, 255, 255, .5); }
+
+/* ---------- 中屏：2×2（GitHub 安装包 / GitHub 便携 ZIP / 夸克网盘 / 迅雷网盘） ---------- */
+@media (max-width: 1180px) {
+  .r17-dl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 手机 / 窄屏：同一顺序纵向排（GitHub 安装包 → GitHub 便携 ZIP → 夸克 → 迅雷），底部抽屉自下滑上、原路滑回 ---------- */
+@media (max-width: 860px) {
+  .r17-dl { align-items: flex-end; padding: 8px 8px 10px; }
+  .r17-dl__panel { width: 100%; max-height: calc(100dvh - 16px); border-radius: 22px; padding: 18px 14px 16px; transform: translateY(26px) scale(.985); }
+  .r17-dl__kicker { margin-bottom: 6px; }
+  .r17-dl__title { font-size: 21px; }
+  .r17-dl__meta { margin-top: 6px; font-size: 12px; }
+  .r17-dl__grid { grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
+  .r17-dl-card { padding: 13px 14px; border-radius: 16px; gap: 4px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .r17-dl-card__top { display: contents; }
+  .r17-dl-card__ico { grid-column: 1; grid-row: 1 / span 2; width: 42px; height: 42px; align-self: center; }
+  .r17-dl-card__ico svg { width: 21px; height: 21px; }
+  .r17-dl-card__name { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 17.5px; padding-right: 86px; }
+  .r17-dl-card__sub { grid-column: 2; grid-row: 2; font-size: 11.5px; }
+  .r17-dl-card__tag { position: absolute; top: 10px; right: 10px; font-size: 9.5px; padding: 3px 7px; }
+  .r17-dl-card__desc { grid-column: 1 / -1; grid-row: 3; font-size: 12.5px; line-height: 1.55; margin-top: 4px; }
+  .r17-dl-card__cta { grid-column: 1 / -1; grid-row: 4; font-size: 13.5px; margin-top: 3px; }
+  .r17-dl__note { font-size: 11.5px; line-height: 1.55; margin-top: 10px; }
+  /* §10 可点目标不小于 44px（原来是 40px） */
+  .r17-dl__x { width: 44px; height: 44px; top: 8px; right: 8px; }
+}
+
+/* ---------- §14 减弱动效：换成短的透明度交叉淡入淡出（不位移、不缩放、不做 blur 过渡），而不是“零反馈” ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .r17-dl__backdrop { transition: opacity .18s linear !important; }
+  .r17-dl__panel { transform: none !important; transition: opacity .18s linear !important; }
+  .r17-dl-card, .r17-dl__x, .r17-dl-card__cta svg { transition: none !important; }
+  a.r17-dl-card:hover { transform: none; }
+  .r17-dl__x:hover, .r17-dl__x:focus-visible, .r17-dl__x:active { transform: none; }
+  a.r17-dl-card:hover .r17-dl-card__cta svg { transform: none; }
+}
+
+/* ---------- §14 减弱透明：把玻璃换成“更实的材质”（提高底色不透明度、去掉 blur） ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .r17-dl__backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: radial-gradient(90% 70% at 50% 30%, rgba(22, 34, 66, .92), rgba(3, 5, 10, .96) 72%); }
+  .r17-dl__panel, .r17-dl.is-open .r17-dl__panel { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #0d0e14; background-image: linear-gradient(180deg, #171922, #0b0c11); }
+  .r17-dl-card { background: #141826; }
+  .r17-dl-card--github { background: #18203a; }
+  .r17-dl-card.is-todo { background: #10121a; }
+}
+
+/* ---------- §14 增强对比：近实底 + 清晰描边 + 全白正文 ---------- */
+@media (prefers-contrast: more) {
+  .r17-dl__backdrop { background: rgba(0, 0, 0, .93); }
+  .r17-dl__panel, .r17-dl.is-open .r17-dl__panel { border-color: rgba(255, 255, 255, .62); background-color: #0a0b10; background-image: none; }
+  .r17-dl__title { color: #fff; }
+  .r17-dl__meta, .r17-dl__note { color: rgba(255, 255, 255, .88); }
+  .r17-dl__kicker { color: #bfe0ff; }
+  .r17-dl-card { border-color: rgba(255, 255, 255, .56); background: #10131d; }
+  .r17-dl-card--github { border-color: #a9d6ff; background: #131b31; }
+  .r17-dl-card.is-todo { border-color: rgba(255, 255, 255, .52); background: #0d0f16; }
+  .r17-dl-card__sub { color: rgba(255, 255, 255, .86); }
+  .r17-dl-card__desc { color: #fff; }
+  .r17-dl-card__cta { color: #cfe9ff; }
+  .r17-dl-card__tag { color: #eaf5ff; border-color: rgba(170, 215, 255, .85); background: rgba(40, 70, 120, .65); }
+  .r17-dl-card.is-todo .r17-dl-card__name { color: #fff; }
+  .r17-dl-card.is-todo .r17-dl-card__sub, .r17-dl-card.is-todo .r17-dl-card__desc { color: rgba(255, 255, 255, .84); }
+  .r17-dl-card.is-todo .r17-dl-card__cta { color: rgba(255, 255, 255, .9); }
+  .r17-dl-card.is-todo .r17-dl-card__tag { color: #fff; border-color: rgba(255, 255, 255, .7); background: transparent; }
+  .r17-dl__x { border-color: rgba(255, 255, 255, .82); background: rgba(255, 255, 255, .14); }
+}
+
+/* ---------- 首屏「下载 XINMO 启动器」大卡（.support.xm-dl，样式在 r9.css）：只补 §1 按下即反馈，不动原布局 ---------- */
+.xm-kvdock .support.xm-dl { -webkit-tap-highlight-color: transparent; }
+.xm-kvdock .support.xm-dl:active { transition-duration: .1s; } /* 按下 100ms 内压到 .985；松开按 r9.css 的 .3s 缓起 */
+.xm-kvdock .support.xm-dl:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(150, 205, 255, .9), 0 0 0 9px rgba(110, 170, 255, .24), 0 26px 70px rgba(0, 0, 0, .55); }

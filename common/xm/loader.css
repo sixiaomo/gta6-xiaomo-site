@@ -1,0 +1,724 @@
+/* ============================================================
+   loader.css — 开场 loader（V6：字标描线版）
+   基调：纯黑底 / 白细线 / XINMO 字标 / 等宽小字 / 克制白高光
+   空白就是空白，不用任何辅助线、网格、参考圆去填。
+
+   0.20s      X 开始描（一条连续路径，stroke 生长）
+   0.90s      I 描（短、快）
+   1.30s      N 描
+   1.90s      M 描（最长，慢一点）
+   2.60s      O 描
+   3.15s      全字定稿：细线 → 稍粗，整体落定
+   3.55s      一道掠光从左到右扫过整排字母（贴着笔画走）
+   4.15s      XINMO 6.0 逐字压入，4.45s 起「欢迎回来」逐字打出，再落一行小字
+   4.90s      一次 0.15s 故障条，紧接着第二次掠光
+   5.88s      字形压暗 → 整层向左右撕开，中缝留残光 → 交回首页
+
+   契约（不许改）：#loaderPct / #loaderBar / #loaderHint
+                   .is-done → display:none → body.is-ready
+   时长/节奏由 app/js/app.js 顶部 LOADER_MS 等常量控制，
+   这里所有 delay 都接 --ld-* 变量。
+   ============================================================ */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: block;
+  /* 底色交给黑面板：撕开时面板各自滑走，露出下面的首屏 */
+  background: transparent;
+  clip-path: none;
+  opacity: 1;
+  overflow: hidden;
+  contain: layout paint style;
+  --ldx: clamp(560px, 96vh, 1100px); /* 线稿 X 的方框边长 */
+}
+
+.loader.is-done {
+  clip-path: none;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* ---------- 黑底：两块面板 ---------- */
+.ld__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  background: #000;
+  z-index: 1;
+  transition: transform 560ms cubic-bezier(0.76, 0, 0.24, 1) 60ms;
+}
+.ld__panel--l { left: 0; }
+.ld__panel--r { right: 0; }
+/* 撕口内侧那道光：撕开时亮起，随后跟着边缘一起走 */
+.ld__panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(238, 245, 255, 0.85) 16%,
+    #fff 50%,
+    rgba(238, 245, 255, 0.85) 84%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 120ms ease 40ms;
+}
+.ld__panel--l::after { right: 0; }
+.ld__panel--r::after { left: 0; }
+
+.loader.is-done .ld__panel--l { transform: translate3d(-101.5%, 0, 0); }
+.loader.is-done .ld__panel--r { transform: translate3d(101.5%, 0, 0); }
+.loader.is-done .ld__panel::after { opacity: 0.9; }
+
+/* 中缝：撕开后残光留在原处，慢慢褪 */
+.ld__seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 44px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.loader.is-done .ld__seam { animation: ldSeam 780ms ease-out both; }
+@keyframes ldSeam {
+  0% { opacity: 0; transform: scaleY(0.15); }
+  16% { opacity: 1; transform: scaleY(1); }
+  55% { opacity: 0.55; }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+
+/* ---------- 掠光时跟着走的一道扫描线 ---------- */
+.ld__scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.14) 20%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.14) 80%,
+    transparent
+  );
+  opacity: 0;
+  animation: ldScanPass var(--ld-sweep-dur, 1500ms) cubic-bezier(0.45, 0, 0.55, 1)
+    var(--ld-sweep-at, 3550ms) infinite;
+}
+@keyframes ldScanPass {
+  0% { transform: translateX(-50vw); opacity: 0; }
+  9% { opacity: 0.32; }
+  30% { transform: translateX(0); }
+  62% { transform: translateX(50vw); opacity: 0.2; }
+  68% { transform: translateX(50vw); opacity: 0; }
+  100% { transform: translateX(-50vw); opacity: 0; }
+}
+
+/* ---------- 舞台 ---------- */
+.ld__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  transition: opacity 170ms ease 60ms;
+}
+/* 收尾：内容先退，黑面板再撕开 */
+.loader.is-done .ld__stage { opacity: 0; }
+.loader.is-done .loader__bottom,
+.loader.is-done .ld__ruler,
+.loader.is-done .loader__bar {
+  animation: ldFadeOut 170ms ease both;
+}
+@keyframes ldFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* 四角刻线框 */
+.ld__frame {
+  position: absolute;
+  top: clamp(20px, 2.2vw, 34px);
+  left: clamp(20px, 2.2vw, 34px);
+  right: clamp(20px, 2.2vw, 34px);
+  bottom: 64px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#fff, #fff), linear-gradient(#fff, #fff),
+    linear-gradient(#fff, #fff), linear-gradient(#fff, #fff),
+    linear-gradient(#fff, #fff), linear-gradient(#fff, #fff),
+    linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
+  background-repeat: no-repeat;
+  background-size:
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px,
+    16px 1px, 1px 16px;
+  background-position:
+    0 0, 0 0,
+    100% 0, 100% 0,
+    0 100%, 0 100%,
+    100% 100%, 100% 100%;
+  opacity: 0;
+  animation: ldFrameIn 760ms ease 120ms both;
+}
+@keyframes ldFrameIn {
+  from { opacity: 0; }
+  to { opacity: 0.3; }
+}
+
+/* 角上的等宽小标签 */
+.ld__meta {
+  position: absolute;
+  top: clamp(24px, 2.5vw, 40px);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  white-space: nowrap;
+  opacity: 0;
+  animation: ldMetaIn 720ms ease 420ms both;
+}
+.ld__meta--tl { left: clamp(52px, 4.6vw, 76px); }
+.ld__meta--tr { right: clamp(52px, 4.6vw, 76px); }
+@keyframes ldMetaIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   XINMO 字标 —— 一笔一笔把字写出来
+   逐字描线（X→I→N→M→O）→ 定稿变粗 → 掠光
+   （不打格、不画基线/参考线/参考圆，空白处就是纯黑）
+   ============================================================ */
+.ld__mark {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: min(84vw, 1320px);
+  aspect-ratio: 960 / 300;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.ld__marksvg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* 收尾：字形往下压暗，再被撕开带走 */
+.loader.is-done .ld__mark { animation: ldMarkOut 320ms ease-in both; }
+@keyframes ldMarkOut {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -46%) scale(1.015); }
+}
+
+/* 掠光扫过时被带动的那一点背景光（在字标后面，模糊的一团） */
+.ld__spill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 132%;
+  margin: -66% 0 0 -60px;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 46%,
+    rgba(255, 255, 255, 0.14) 52%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(16px);
+  opacity: 0;
+  animation: ldSpillPass var(--ld-sweep-dur, 1500ms) cubic-bezier(0.45, 0, 0.55, 1)
+    var(--ld-sweep-at, 2500ms) infinite;
+}
+@keyframes ldSpillPass {
+  0% { transform: translateX(-42vw); opacity: 0; }
+  12% { opacity: 0.4; }
+  30% { transform: translateX(0); }
+  62% { transform: translateX(42vw); opacity: 0.3; }
+  68% { opacity: 0; }
+  100% { transform: translateX(-42vw); opacity: 0; }
+}
+
+
+/* ---------- 字标本体：一条连续路径描出来 ---------- */
+.ldm-l {
+  stroke-width: 2px;
+  stroke-opacity: 0.74;
+  transition: stroke-opacity 700ms ease;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: ldLetterDraw var(--dur, 520ms) cubic-bezier(0.36, 0.9, 0.24, 1)
+    var(--d, 0ms) both;
+}
+@keyframes ldLetterDraw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+/* 定稿：细线 → 稍粗，然后整体对齐落定 */
+.ldm-letters.is-final .ldm-l {
+  stroke-dashoffset: 0;
+  stroke-width: 3.6px;
+  animation: ldThicken 340ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+@keyframes ldThicken {
+  from { stroke-width: 2px; }
+  to { stroke-width: 3.6px; }
+}
+
+/* 描线时笔尖带一点光：同一套路径稍微落后、粗一点，读作发光的尾巴 */
+.ldm-glow {
+  opacity: 0;
+  animation: ldGlowIn 220ms ease 220ms both;
+}
+@keyframes ldGlowIn {
+  to { opacity: 0.22; }
+}
+.ldm-gpt {
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: ldLetterGlow calc(var(--dur, 520ms) + 90ms) cubic-bezier(0.36, 0.9, 0.24, 1)
+    calc(var(--d, 0ms) + 20ms) both;
+}
+@keyframes ldLetterGlow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* 掠光：一整条竖带，被字标裁掉，所以光只贴着笔画走。
+   外层 .ldm-sweepmask 带 mask、不做 transform；里层 .ldm-sweepwrap 只负责横向位移。 */
+.ldm-sweepmask {
+  opacity: 0;
+  animation: ldSweepFade var(--ld-sweep-dur, 1500ms) ease-out
+    var(--ld-sweep-at, 2500ms) 1 both;
+}
+.ldm-sweepwrap {
+  animation: ldMarkSweep var(--ld-sweep-dur, 1500ms) cubic-bezier(0.45, 0, 0.55, 1)
+    var(--ld-sweep-at, 2500ms) 1 both;
+}
+@keyframes ldSweepFade {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  84%  { opacity: 1; }
+  94%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes ldMarkSweep {
+  0%   { transform: translateX(-560px); }
+  84%  { transform: translateX(1200px); }
+  100% { transform: translateX(1200px); }
+}
+
+/* 扫过之后的余晖：字标亮一档，边缘带一点光 */
+.ldm-letters.is-lit .ldm-l { stroke-opacity: 1; }
+
+
+/* ---------- 字标 + 标语 ---------- */
+.ld__lockup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* XINMO 6.0：等宽大字，逐字压入 */
+.ld__word {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 0 0 0.04em;
+  font-family: var(--mono);
+  font-size: clamp(24px, 3.1vw, 42px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: #fff;
+  white-space: pre;
+  animation: ldTrack 1000ms cubic-bezier(0.16, 1, 0.3, 1) var(--ld-word-at, 2300ms) both;
+}
+.ld__word span {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  animation: ldRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ld__word span:nth-child(1) { animation-delay: var(--ld-word-at, 2300ms); }
+.ld__word span:nth-child(2) { animation-delay: calc(var(--ld-word-at, 2300ms) + 60ms); }
+.ld__word span:nth-child(3) { animation-delay: calc(var(--ld-word-at, 2300ms) + 120ms); }
+.ld__word span:nth-child(4) { animation-delay: calc(var(--ld-word-at, 2300ms) + 180ms); }
+.ld__word span:nth-child(5) { animation-delay: calc(var(--ld-word-at, 2300ms) + 240ms); }
+.ld__word span:nth-child(6) { animation-delay: calc(var(--ld-word-at, 2300ms) + 300ms); }
+.ld__word span:nth-child(7) { animation-delay: calc(var(--ld-word-at, 2300ms) + 360ms); }
+.ld__word span:nth-child(8) { animation-delay: calc(var(--ld-word-at, 2300ms) + 420ms); }
+.ld__word span:nth-child(9) { animation-delay: calc(var(--ld-word-at, 2300ms) + 480ms); }
+.ld__word span:nth-child(10) { animation-delay: calc(var(--ld-word-at, 2300ms) + 540ms); }
+/* 落位瞬间 1–2px 的分离回正，像老显示器的字形抖动 */
+@keyframes ldRise {
+  0% { transform: translateY(112%); opacity: 0; }
+  60% { transform: translateY(-1.5px) translateX(1.5px); opacity: 1; }
+  70% { transform: translateY(0.6px) translateX(-1.2px); }
+  78% { transform: translateY(-0.4px) translateX(0.8px); }
+  100% { transform: translateY(0) translateX(0); opacity: 1; }
+}
+@keyframes ldTrack {
+  from { letter-spacing: 0.26em; }
+  to { letter-spacing: 0.16em; }
+}
+
+/* 字标下的细线：向两侧拉开 */
+.ld__rule {
+  width: 0;
+  height: 1px;
+  margin-top: clamp(14px, 1.8vh, 20px);
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.5) 18%,
+    rgba(255, 255, 255, 0.5) 82%,
+    transparent
+  );
+  animation: ldRule 720ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(var(--ld-word-at, 2300ms) + 480ms) both;
+}
+@keyframes ldRule {
+  from { width: 0; opacity: 0; }
+  to { width: min(360px, 32vw); opacity: 1; }
+}
+
+/* 标语：欢迎回来 —— 等宽细字，由 app.js 逐字打进 textContent */
+.ld__sub {
+  margin-top: clamp(12px, 1.7vh, 18px);
+  min-height: 1.2em;
+  font-family: var(--mono);
+  font-size: clamp(15px, 1.7vw, 22px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  opacity: 0;
+  animation: ldSubIn 500ms ease calc(var(--ld-type-at, 2900ms) - 120ms) both;
+}
+@keyframes ldSubIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+/* 打字时的光标 */
+.ld__sub.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 0.82em;
+  margin-left: 2px;
+  vertical-align: -0.08em;
+  background: #fff;
+  animation: ldCaret 620ms steps(1) infinite;
+}
+@keyframes ldCaret {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* 最下面一行更小的辅助信息 */
+.ld__aux {
+  margin-top: clamp(9px, 1.2vh, 13px);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  opacity: 0;
+  animation: ldMetaIn 620ms ease calc(var(--ld-type-at, 2900ms) + 520ms) both;
+}
+
+/* ---------- 底部：百分比 + HUD 刻度 + 提示语 + 时区 ---------- */
+.loader__bottom {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 30px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.42);
+  opacity: 0;
+  animation: ldMetaIn 720ms ease 420ms both;
+}
+
+.loader__pct {
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 百分比旁边一串小刻度：走过几格亮几格（HUD 感） */
+.ld__ticks {
+  position: relative;
+  width: 46px;
+  height: 14px;
+  margin-bottom: 5px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 5px
+  );
+  color: rgba(255, 255, 255, 0.16);
+}
+.ld__ticks::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 5px
+  );
+  color: rgba(255, 255, 255, 0.85);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0 calc(var(--ld-p, 0) * 1%),
+    transparent calc(var(--ld-p, 0) * 1%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0 calc(var(--ld-p, 0) * 1%),
+    transparent calc(var(--ld-p, 0) * 1%)
+  );
+}
+
+.ld__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  padding-bottom: 5px;
+}
+.ld__clock {
+  margin-left: auto;
+  padding-bottom: 5px;
+  color: rgba(255, 255, 255, 0.34);
+  white-space: nowrap;
+}
+
+/* ---------- 底部刻度尺 + 进度细线 ---------- */
+.ld__ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 11px;
+  z-index: 5;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 40px
+  );
+  color: rgba(255, 255, 255, 0.11);
+  animation: ldRulerIn 800ms ease 200ms both;
+}
+/* 已经走过的刻度更亮（--ld-p 由 app.js 每帧写） */
+.ld__ruler::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 40px
+  );
+  color: rgba(255, 255, 255, 0.8);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0 calc(var(--ld-p, 0) * 1%),
+    transparent calc(var(--ld-p, 0) * 1%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0 calc(var(--ld-p, 0) * 1%),
+    transparent calc(var(--ld-p, 0) * 1%)
+  );
+}
+@keyframes ldRulerIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.loader__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.1);
+}
+.loader__bar i {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+  transition: width 0.16s linear;
+}
+/* 线头：一小段亮块，读作“正在写” */
+.loader__bar i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 7px;
+  height: 9px;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- 中段故障条 ---------- */
+.ld__glitch {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+}
+.ld__glitch b {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.ld__glitch b:nth-child(1) { top: 26%; height: 3px; }
+.ld__glitch b:nth-child(2) { top: 40%; background: rgba(255, 255, 255, 0.26); }
+.ld__glitch b:nth-child(3) { top: 56%; height: 5px; background: rgba(255, 255, 255, 0.14); }
+
+.loader.is-glitching .ld__glitch { animation: ldGlitchBar 150ms steps(1) both; }
+.loader.is-glitching .ld__glitch b:nth-child(1) { animation: ldGlitchSlice 150ms steps(1) both; }
+.loader.is-glitching .ld__glitch b:nth-child(2) { animation: ldGlitchSlice 150ms steps(1) reverse both; }
+.loader.is-glitching .ld__glitch b:nth-child(3) { animation: ldGlitchSlice 150ms steps(1) both; }
+.loader.is-glitching .ld__stage { animation: ldGlitchShift 150ms steps(1) both; }
+
+@keyframes ldGlitchBar {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  67% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+@keyframes ldGlitchSlice {
+  0% { transform: translateX(-9px) scaleY(1); opacity: 0.9; }
+  33% { transform: translateX(11px) scaleY(1.6); opacity: 0.5; }
+  66% { transform: translateX(-5px) scaleY(0.6); opacity: 0.8; }
+  100% { transform: translateX(4px) scaleY(1); opacity: 0; }
+}
+@keyframes ldGlitchShift {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  46% { transform: translateX(2px); }
+  72% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+/* ---------- 胶片颗粒 + 暗角（纯黑容易发死） ---------- */
+.ld__grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  animation: ldGrainShift 0.9s steps(3) infinite;
+}
+@keyframes ldGrainShift {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(-2.5%, 1.5%, 0); }
+  66% { transform: translate3d(2%, -2%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.ld__vig {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: radial-gradient(
+    118% 96% at 50% 40%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.55) 78%,
+    rgba(0, 0, 0, 0.84) 100%
+  );
+}
+
+/* 收尾时这些铺满屏幕的层要快速退掉，否则撕开后会在首页上盖一层 */
+.loader.is-done .ld__grain,
+.loader.is-done .ld__vig,
+.loader.is-done .ld__scan {
+  animation: ldFadeOut 160ms ease both;
+}
+
+/* ---------- 开场期间藏掉自绘光标 ---------- */
+.loader:not(.is-done) ~ .cur-dot,
+.loader:not(.is-done) ~ .cur-ring {
+  opacity: 0 !important;
+}
+
+/* ---------- 降级：系统要求减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .loader *,
+  .loader *::before,
+  .loader *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+
+
+
+/* ---- replica 移植补丁：缺省 CSS 变量 + 层级/尺寸兜底 ---- */
+.loader {
+  --mono: "Consolas", "SF Mono", ui-monospace, "Roboto Mono", monospace;
+  --pad: clamp(22px, 2.4vw, 38px);
+  --ldx: clamp(560px, 96vh, 1100px);
+  z-index: 500;
+}

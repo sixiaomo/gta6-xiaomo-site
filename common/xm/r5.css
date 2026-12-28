@@ -1,0 +1,172 @@
+@charset "UTF-8";
+/* XINMO 7.0 r5 落地站共享样式：卡片流首页 + 内容介绍页
+   配色沿用复刻站 XINMO 深蓝紫体系；卡片玻璃质感参照启动器 deck__card。 */
+
+*{box-sizing:border-box;padding:0;margin:0}
+html,body{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",sans-serif;
+  text-size-adjust:100%;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  color:#f2f6ff;background-color:#07060f;
+}
+body{position:relative;min-height:100dvh;overflow:hidden}
+/* 详情页内容可纵向滚动（避免导航按钮被视口裁掉） */
+body:has(.detail){overflow:auto}
+img{max-width:100%;vertical-align:top}
+a{text-decoration:none;color:inherit}
+button{appearance:none;cursor:pointer;user-select:none;outline:none;background:none;border:none;color:inherit}
+
+/* ---------- 背景画布 ---------- */
+#xm-bg-canvas,#xm-x-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#xm-bg-canvas{z-index:0}
+#xm-x-canvas{z-index:4}
+.r5-layer{position:relative;z-index:3}
+
+/* ---------- 顶栏 ---------- */
+.r5-header{
+  position:fixed;top:0;left:0;right:0;z-index:99;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 50px;
+}
+.r5-logo{
+  font-family:"ibm-plex-sans-jp",sans-serif;font-size:24px;font-weight:700;letter-spacing:.2rem;
+  display:inline-flex;align-items:center;line-height:1;white-space:nowrap;color:#fff;
+}
+.r5-header__right{display:flex;align-items:center;gap:16px}
+
+/* 声音开关（沿用旧站三柱波浪外观） */
+.r5-toggle{
+  width:42px;height:28px;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  border-radius:8px;opacity:.9;
+}
+.r5-toggle .bar{width:3px;background:#fff;border-radius:2px;height:12px;transition:height .2s ease}
+.r5-toggle[data-muted="true"] .bar{height:4px;opacity:.45}
+.r5-toggle[data-muted="false"] .bar{height:14px}
+
+/* ---------- 卡片流 ---------- */
+.flow{
+  position:relative;z-index:3;height:100dvh;overflow-y:auto;overflow-x:hidden;
+  scroll-snap-type:y mandatory;scroll-behavior:smooth;
+}
+.slide{
+  min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;
+  padding:96px 6vw 64px;
+}
+.slide--rev{grid-template-columns:1fr 1fr}
+.slide--rev .slide__copy{order:2}
+.slide--rev .card{order:1}
+
+.slide__copy{max-width:460px}
+.slide__idx{
+  display:inline-block;font-size:13px;letter-spacing:.3rem;color:#9db8e8;margin-bottom:18px;
+  border:1px solid rgba(198,218,255,.25);border-radius:999px;padding:6px 14px;
+}
+.slide__title{font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:.06rem;line-height:1.15;margin-bottom:14px}
+.slide__sub{font-size:clamp(15px,1.4vw,18px);color:#c6daff;margin-bottom:18px;letter-spacing:.08rem}
+.slide__desc{font-size:clamp(13px,1.1vw,15px);line-height:1.8;color:#b9c4d8;margin-bottom:26px}
+.slide__cta{
+  display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.12rem;
+  color:#fff;border:1px solid rgba(198,218,255,.35);border-radius:12px;padding:12px 22px;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.slide__cta:hover{background:rgba(198,218,255,.12);border-color:rgba(198,218,255,.6)}
+
+/* ---------- 大卡片（参照启动器 deck__card） ---------- */
+.card{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  aspect-ratio:16/10;border-radius:clamp(26px,3.7vw,52px);overflow:hidden;
+  background-color:rgba(9,11,16,.72);
+  background:
+    radial-gradient(132% 72% at 50% -14%,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 62%),
+    radial-gradient(124% 92% at 50% 118%,rgba(255,255,255,.09) 0%,rgba(255,255,255,.022) 44%,rgba(255,255,255,0) 68%),
+    linear-gradient(152deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.032) 26%,rgba(255,255,255,.014) 55%,rgba(255,255,255,.07) 100%),
+    linear-gradient(160deg,rgba(24,28,38,.34) 0%,rgba(12,14,20,.3) 55%,rgba(18,22,30,.36) 100%);
+  box-shadow:
+    0 42px 92px rgba(0,0,0,.72),
+    0 12px 26px rgba(0,0,0,.46),
+    0 0 0 1px rgba(255,255,255,.07),
+    0 0 24px 2px rgba(198,218,255,.08);
+  transition:transform .56s cubic-bezier(.2,.9,.2,1),opacity .42s ease,filter .42s ease;
+  transform:perspective(1500px) rotateX(4deg) rotateY(-7deg) rotateZ(-1.6deg);
+  padding:34px;
+}
+.card:hover{transform:perspective(1500px) translateY(-8px) rotateX(2deg) rotateY(-3deg) rotateZ(-1deg)}
+.card__glass{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;overflow:hidden;
+  background:radial-gradient(125% 105% at 50% 50%,rgba(255,255,255,0) 56%,rgba(255,255,255,.045) 80%,rgba(255,255,255,.1) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.1),
+    inset 0 1px 0 0 rgba(255,255,255,.55),
+    inset 1px 0 0 0 rgba(255,255,255,.22),
+    inset -1px 0 0 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 0 rgba(0,0,0,.28),
+    inset 0 0 46px rgba(255,255,255,.05);
+}
+.card__num{
+  position:absolute;top:26px;left:30px;font-size:15px;letter-spacing:.25rem;color:#9db8e8;z-index:2;
+}
+.card__glyph{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;
+  font-size:clamp(64px,8vw,120px);font-weight:700;letter-spacing:.1em;color:rgba(198,218,255,.14);
+}
+.card__title{position:relative;z-index:2;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:.08rem;margin-bottom:8px}
+.card__tag{position:relative;z-index:2;font-size:13px;letter-spacing:.14rem;color:#c6daff}
+
+/* ---------- 指示器 ---------- */
+.pager{
+  position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:99;
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+.pager__dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s ease}
+.pager__dot.is-active{background:#c6daff;height:22px;border-radius:6px}
+.pager__count{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99;font-size:13px;letter-spacing:.25rem;color:#9db8e8}
+
+/* ---------- 内容介绍页 ---------- */
+.detail{
+  position:relative;z-index:3;min-height:100dvh;max-width:920px;margin:0 auto;
+  padding:120px 24px 80px;
+}
+.detail__back{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.12rem;color:#c6daff;
+  border:1px solid rgba(198,218,255,.3);border-radius:12px;padding:10px 18px;margin-bottom:36px;
+}
+.detail__kicker{font-size:13px;letter-spacing:.3rem;color:#9db8e8;margin-bottom:16px}
+.detail__title{font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:.06rem;margin-bottom:14px}
+.detail__lead{font-size:clamp(16px,1.5vw,20px);color:#c6daff;margin-bottom:30px;letter-spacing:.06rem}
+.detail__body{display:flex;flex-direction:column;gap:16px}
+.detail__item{
+  border:1px solid rgba(198,218,255,.14);border-radius:18px;padding:20px 22px;
+  background:rgba(255,255,255,.03);
+}
+.detail__item h3{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:.04rem}
+.detail__item p{font-size:14px;line-height:1.8;color:#b9c4d8}
+.detail__nav{display:flex;justify-content:space-between;gap:16px;margin-top:44px}
+.detail__nav a{
+  flex:1;border:1px solid rgba(198,218,255,.25);border-radius:14px;padding:16px 20px;
+  font-size:14px;letter-spacing:.08rem;color:#fff;transition:background .25s ease;
+}
+.detail__nav a:hover{background:rgba(198,218,255,.1)}
+.detail__nav a.is-disabled{opacity:.3;pointer-events:none}
+
+/* ---------- 紧凑 loader 兜底（复用 loader.js 时序契约） ---------- */
+.loader{background:#07060f}
+.ld__core{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:1}
+.ld__brand{font-size:28px;font-weight:700;letter-spacing:.3em}
+.ld__bar{width:min(320px,60vw);height:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.ld__bar i{display:block;height:100%;width:0;background:#c6daff}
+.ld__pct{font-size:13px;letter-spacing:.2em;color:#9db8e8}
+.ld__hint{font-size:11px;letter-spacing:.25em;color:#7d8aa3}
+.ld__slogan{font-size:14px;letter-spacing:.1em;color:#fff;min-height:1.2em}
+
+/* ---------- 响应式 ---------- */
+@media not screen and (min-width: 769px){
+  .r5-header{padding:18px 16px}
+  .r5-logo{font-size:18px}
+  .slide{grid-template-columns:1fr;gap:24px;padding:84px 22px 64px}
+  .slide--rev .slide__copy{order:0}
+  .slide--rev .card{order:1}
+  .card{aspect-ratio:16/10;transform:none}
+  .pager{right:14px}
+  .detail{padding:100px 18px 60px}
+  .detail__nav{flex-direction:column}
+}
