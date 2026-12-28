@@ -220,3 +220,6 @@ a.r17-dl-card:hover .r17-dl-card__cta svg { transform: translateX(4px); }
 .xm-kvdock .support.xm-dl { -webkit-tap-highlight-color: transparent; }
 .xm-kvdock .support.xm-dl:active { transition-duration: .1s; } /* 按下 100ms 内压到 .985；松开按 r9.css 的 .3s 缓起 */
 .xm-kvdock .support.xm-dl:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(150, 205, 255, .9), 0 0 0 9px rgba(110, 170, 255, .24), 0 26px 70px rgba(0, 0, 0, .55); }
+
+/* r21: #download anchor offset below sticky header */
+.xm-kvdock .support.xm-dl#download { scroll-margin-top: 104px; }
