@@ -3,7 +3,7 @@
    ----------------------------------------------------------------------------
    依据开源技能 emilkowalski/skills → skills/apple-design（把 Apple WWDC
    「Designing Fluid Interfaces」「The Details of UI Typography」等原则翻译成 Web 写法），
-   在 r17-dl.css（四卡片：GitHub 安装包 ｜ GitHub 便携 ZIP ｜ 夸克网盘 ｜ 迅雷网盘）之上做的定点打磨：
+   在 r17-dl.css（四卡片：GitHub 安装包 ｜ GitHub 便携 ZIP ｜ 夸克网盘 ｜ 迅雷网盘；r23 增第五卡「国内加速镜像」）之上做的定点打磨：
      §1  响应：按下即反馈（:active 100ms 内压下去；松开走回弹曲线）
      §4  行为优先于动画：关键阻尼 ≈ damping 1.0 / response 0.3–0.4s 的“快起缓落、无过冲”曲线；只有带方向的 hover 才给位移
      §7  空间一致性：弹层从触发它的「下载大卡」位置长出来（transform-origin 由 r18-dl.js 对准大卡中心）；手机端自下滑上、原路滑回
@@ -85,7 +85,7 @@ html.r17-dl-open, html.r17-dl-open body { overflow: hidden !important; }
 .r17-dl__meta { margin: 10px 0 0; font-size: clamp(12px, .92vw, 15px); line-height: 1.5; letter-spacing: .005em; color: rgba(255, 255, 255, .6); }
 
 .r17-dl__grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(12px, 1.3vw, 20px); margin-top: clamp(18px, 2vw, 28px); align-items: stretch;
 }
 
@@ -109,6 +109,25 @@ a.r17-dl-card:active { transform: translateY(-1px) scale(.985); transition-durat
 
 .r17-dl-card--github { border-color: rgba(150, 205, 255, .38); background: linear-gradient(180deg, rgba(40, 52, 82, .62), rgba(12, 16, 30, .84)); }
 .r17-dl-card--github-zip { border-color: rgba(150, 205, 255, .30); background: linear-gradient(180deg, rgba(36, 46, 72, .58), rgba(12, 15, 28, .82)); }
+
+/* r23：国内加速镜像卡（第三方 ghproxy.net，双按钮；整卡不是 <a>，由内部 .r17-dl-card__link 触发） */
+.r17-dl-card--mirror { border-color: rgba(126, 232, 190, .34); background: linear-gradient(180deg, rgba(24, 54, 50, .56), rgba(10, 20, 22, .84)); }
+.r17-dl-card--mirror .r17-dl-card__ico { border-color: rgba(126, 232, 190, .48); background: radial-gradient(120% 120% at 30% 20%, rgba(170, 255, 225, .22), rgba(70, 190, 150, .05)); box-shadow: 0 0 22px rgba(80, 220, 170, .15), inset 0 0 16px rgba(80, 220, 170, .1); }
+.r17-dl-card--mirror .r17-dl-card__ico svg { stroke: #c2f5df; }
+.r17-dl-card--mirror .r17-dl-card__tag { border-color: rgba(126, 232, 190, .36); color: rgba(206, 250, 232, .96); background: rgba(70, 190, 150, .12); }
+.r17-dl-card__links { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.r17-dl-card__link {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(126, 232, 190, .34);
+  background: rgba(70, 190, 150, .12); color: rgba(206, 250, 232, .98);
+  font-size: clamp(13px, .95vw, 15px); font-weight: 600; line-height: 1.3; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background .2s ease, border-color .2s ease, transform .2s var(--r17-ease-in);
+}
+.r17-dl-card__link svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--r17-ease-in); }
+.r17-dl-card__link:hover, .r17-dl-card__link:focus-visible { background: rgba(70, 190, 150, .26); border-color: rgba(126, 232, 190, .68); outline: none; }
+.r17-dl-card__link:hover svg { transform: translateX(3px); }
+.r17-dl-card__link:active { transform: scale(.985); transition-duration: .1s; }
 
 .r17-dl-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .r17-dl-card__ico {
@@ -171,6 +190,8 @@ a.r17-dl-card:hover .r17-dl-card__cta svg { transform: translateX(4px); }
   .r17-dl-card__tag { position: absolute; top: 10px; right: 10px; font-size: 9.5px; padding: 3px 7px; }
   .r17-dl-card__desc { grid-column: 1 / -1; grid-row: 3; font-size: 12.5px; line-height: 1.55; margin-top: 4px; }
   .r17-dl-card__cta { grid-column: 1 / -1; grid-row: 4; font-size: 13.5px; margin-top: 3px; }
+  .r17-dl-card__links { grid-column: 1 / -1; grid-row: 4; flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 3px; }
+  .r17-dl-card__link { flex: 1 1 130px; padding: 8px 10px; font-size: 13px; }
   .r17-dl__note { font-size: 11.5px; line-height: 1.55; margin-top: 10px; }
   /* §10 可点目标不小于 44px（原来是 40px） */
   .r17-dl__x { width: 44px; height: 44px; top: 8px; right: 8px; }
@@ -180,7 +201,8 @@ a.r17-dl-card:hover .r17-dl-card__cta svg { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) {
   .r17-dl__backdrop { transition: opacity .18s linear !important; }
   .r17-dl__panel { transform: none !important; transition: opacity .18s linear !important; }
-  .r17-dl-card, .r17-dl__x, .r17-dl-card__cta svg { transition: none !important; }
+  .r17-dl-card, .r17-dl__x, .r17-dl-card__cta svg, .r17-dl-card__link, .r17-dl-card__link svg { transition: none !important; }
+  a.r17-dl-card:hover .r17-dl-card__cta svg, .r17-dl-card__link:hover svg { transform: none; }
   a.r17-dl-card:hover { transform: none; }
   .r17-dl__x:hover, .r17-dl__x:focus-visible, .r17-dl__x:active { transform: none; }
   a.r17-dl-card:hover .r17-dl-card__cta svg { transform: none; }
@@ -192,6 +214,8 @@ a.r17-dl-card:hover .r17-dl-card__cta svg { transform: translateX(4px); }
   .r17-dl__panel, .r17-dl.is-open .r17-dl__panel { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #0d0e14; background-image: linear-gradient(180deg, #171922, #0b0c11); }
   .r17-dl-card { background: #141826; }
   .r17-dl-card--github { background: #18203a; }
+  .r17-dl-card--mirror { background: #12211f; }
+  .r17-dl-card__link { background: #142c28; }
   .r17-dl-card.is-todo { background: #10121a; }
 }
 
@@ -204,6 +228,8 @@ a.r17-dl-card:hover .r17-dl-card__cta svg { transform: translateX(4px); }
   .r17-dl__kicker { color: #bfe0ff; }
   .r17-dl-card { border-color: rgba(255, 255, 255, .56); background: #10131d; }
   .r17-dl-card--github { border-color: #a9d6ff; background: #131b31; }
+  .r17-dl-card--mirror { border-color: #9bf0cf; background: #102420; }
+  .r17-dl-card__link { border-color: #9bf0cf; background: #123029; color: #eafff6; }
   .r17-dl-card.is-todo { border-color: rgba(255, 255, 255, .52); background: #0d0f16; }
   .r17-dl-card__sub { color: rgba(255, 255, 255, .86); }
   .r17-dl-card__desc { color: #fff; }

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./common/xm/r6.css?v=r8">
 <link rel="stylesheet" href="./common/xm/r9.css?v=r16">
 <link rel="stylesheet" href="./common/xm/r14.css?v=r16">
-<link rel="stylesheet" href="./common/xm/r18-dl.css?v=r21">
+<link rel="stylesheet" href="./common/xm/r18-dl.css?v=r23">
 <script>/* r9 提前剧本：从转场进来时首帧即覆盖，避免白闪 */
 (function(){var h=document.documentElement;try{var n=JSON.parse(sessionStorage.getItem("r9-nav")||"null");if(n){h.classList.add("r9-cover");h.setAttribute("data-r9-mode",n.mode||"slide");if(n.dir)h.setAttribute("data-r9-dir",n.dir);}}catch(e){}
 setTimeout(function(){if(!window.__r9)h.classList.remove("r9-cover");},3000);})();</script><!-- r7：旧参考站 bundle（Swup/GSAP/Lenis/GL/旧 loader）已停止加载，文件移至 backups；
@@ -129,7 +129,7 @@ setTimeout(function(){if(!window.__r9)h.classList.remove("r9-cover");},3000);})(
   <!-- ============ 首屏占位：固定玻璃 X hero 由 hero.js / xm-x 画布绘制，本层只放滚动提示 ============ -->
     <section class="xm-hero" aria-label="XINMO 首屏">
     <div class="xm-kvdock">
-      <a class="support xm-dl" id="download" href="https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe" download target="_blank" rel="noopener" data-r9-dl data-r17-dl-open aria-haspopup="dialog" aria-controls="r17-dl" aria-label="下载 XINMO 7.0 启动器安装包（Windows 64 位，V7.0.6，约 896 MB）—— 打开下载方式选择：GitHub 安装包 / GitHub 便携 ZIP / 夸克网盘 / 迅雷网盘">
+      <a class="support xm-dl" id="download" href="https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe" download target="_blank" rel="noopener" data-r9-dl data-r17-dl-open aria-haspopup="dialog" aria-controls="r17-dl" aria-label="下载 XINMO 7.0 启动器安装包（Windows 64 位，V7.0.6，约 896 MB）—— 打开下载方式选择：GitHub 安装包 / GitHub 便携 ZIP / 国内加速镜像 / 夸克网盘 / 迅雷网盘">
         <span class="support__glow" aria-hidden="true"></span>
         <span class="support__i" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-download"></use></svg></span>
         <span class="support__t"><b>下载 XINMO 启动器</b><em>Windows 10 / 11 · 64 位安装包 · V7.0.6 · 约 896 MB</em></span>
@@ -293,8 +293,8 @@ setTimeout(function(){if(!window.__r9)h.classList.remove("r9-cover");},3000);})(
 <script src="./common/xm/xm-se.js?v=r20"></script>
 <script src="./common/xm/r6.js?v=r20"></script>
 <script src="./common/xm/r9.js?v=r20"></script>
-<script src="./common/xm/r17-dl-config.js?v=r22"></script>
-<script src="./common/xm/r18-dl.js?v=r20"></script>
+<script src="./common/xm/r17-dl-config.js?v=r23"></script>
+<script src="./common/xm/r18-dl.js?v=r23"></script>
 <!-- r7：旧 index bundle 已停用（移动布局下其 GSAP/Lenis 滚动时间线会把页面自动拽到底部，
      且内含大量参考站字样）；原文件已移至站点外 backups\r7-bundle-unused\ 目录留存（可恢复） -->
 <script>

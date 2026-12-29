@@ -1,5 +1,5 @@
 /* ============================================================================
-   r18-dl.js —— 下载方式选择弹层（GitHub 安装包 ｜ GitHub 便携 ZIP ｜ 夸克网盘 ｜ 迅雷网盘）· apple-design 质感打磨版
+   r18-dl.js —— 下载方式选择弹层（GitHub 安装包 ｜ GitHub 便携 ZIP ｜ 国内加速镜像 ｜ 夸克网盘 ｜ 迅雷网盘）· apple-design 质感打磨版
    ----------------------------------------------------------------------------
    相对 r17-dl.js 的唯一行为差异（其余逻辑逐字保持，r17-dl.js 原文件保留不动）：
      §7 空间一致性 / 锚定来源：打开时把面板的 transform-origin 设为「触发它的下载大卡」中心
@@ -31,7 +31,9 @@
     /* 闪电（迅雷网盘） */
     xunlei: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.9 5.7 13.4h5.6l-1.4 7.7 8-10.8h-5.5l1-7.4Z"/></svg>',
     /* 便携 ZIP（归档盒） */
-    zip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="4.6" width="16.4" height="14.8" rx="2.2"/><path d="M3.8 9.4h16.4M10.2 4.6v4.8M13.8 4.6v4.8M10 13h4"/></svg>'
+    zip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="4.6" width="16.4" height="14.8" rx="2.2"/><path d="M3.8 9.4h16.4M10.2 4.6v4.8M13.8 4.6v4.8M10 13h4"/></svg>',
+    /* 国内加速镜像（云下载） */
+    mirror: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.2h9.4a4 4 0 0 0 .8-7.92A5.8 5.8 0 0 0 6.4 8.8a4.7 4.7 0 0 0 .8 9.4Z"/><path d="M12 11.2v5"/><path d="M9.6 13.8 12 16.4l2.4-2.6"/></svg>'
   };
   var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
@@ -50,6 +52,14 @@
     var mid = '<span class="r17-dl-card__name">' + esc(ch.name) + "</span>" +
               '<span class="r17-dl-card__sub">' + esc(ch.sub || "") + "</span>" +
               '<span class="r17-dl-card__desc">' + esc(ch.desc || "") + "</span>";
+    if (ch.links && ch.links.length) {
+      var lk = ch.links.filter(function (l) { return l && isHttpUrl(l.url); }).map(function (l) {
+        return '<a class="r17-dl-card__link" href="' + esc(String(l.url).trim()) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span>' + esc(l.label || "下载") + '</span>' + ARROW + "</a>";
+      }).join("");
+      return '<div class="r17-dl-card r17-dl-card--' + id + '" data-r17-ch="' + id + '">' +
+        top + mid + '<span class="r17-dl-card__links">' + lk + "</span></div>";
+    }
     var url = String(ch.url || "").trim();
     if (isHttpUrl(url)) {
       return '<a class="r17-dl-card r17-dl-card--' + id + '" data-r17-ch="' + id + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -172,7 +182,7 @@
   root.addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: true });
 
   window.__r17dl = {
-    version: "r18",
+    version: "r23",
     open: function () { open(document.querySelector("[data-r17-dl-open]")); },
     close: close,
     isOpen: function () { return openFlag; },
