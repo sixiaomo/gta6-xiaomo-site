@@ -1,18 +1,18 @@
 /* ============================================================================
    r17-dl-config.js —— 下载方式选择弹层「唯一配置入口」（改链接 / 改文案只动这个文件）
    ----------------------------------------------------------------------------
-   ▶ 现在 5 张卡（从左到右）：GitHub 安装包｜GitHub 便携 ZIP｜国内加速镜像｜夸克网盘｜迅雷网盘（r23 新增 ghproxy.net 镜像，r20 同步 7.0.6）
+   ▶ 现在 5 张卡（从左到右）：GitHub 安装包｜GitHub 便携 ZIP｜国内加速镜像｜夸克网盘｜迅雷网盘（r24 同步 7.0.7 全量修复版；r23 新增 ghproxy.net 镜像）
    ▶ 改链接 / 追加通道：把分享链接填进对应渠道的 url 字段即可（https://…），保存刷新后立即生效。
    ▶ url 留空 ""（或不填）时：卡片显示「链接待补充」且不可点击，不会跳转任何地址，也不编造链接。
-   ▶ GitHub 安装包卡片固定使用 GitHub Release 资产直链（v7.0.6 R7 资产 Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe，
-       939,650,600 字节，SHA256 6FEDEF56FAF70E4B7A32F38F5E7E25F8DA08E3A19D6054D93C608EC4BD0E81B4），
+   ▶ GitHub 安装包卡片固定使用 GitHub Release 资产直链（v7.0.7 全量修复版资产 Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe，
+       939,680,792 字节，SHA256 9B284DD38913F9D56E7EB1B1A6ECB534872B1B8D48099DF9391F3FC85F36AD88），
        不走腾讯云 / CloudBase —— CloudBase 只放小体积配置/接口，不放安装包。
    ============================================================================ */
 window.XM_DL_CONFIG = {
   kicker: "DOWNLOAD · 选择下载方式",
   title: "选择下载方式",
-  meta: "XINMO 7.0 启动器 · V7.0.6 · Windows 10 / 11 · 64 位 · 安装包 / 便携 ZIP",
-  note: "五条通道：GitHub 安装包 / GitHub 便携 ZIP（免安装）/ 国内加速镜像（第三方 ghproxy.net）/ 夸克网盘 / 迅雷网盘（提取码 d8yh）。安装包 Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe：939,650,600 字节，SHA256 6FEDEF56…0E81B4；便携 ZIP（1,039,480,132 字节；SHA256 F715262C…C4BABB）；下载后可用 SHA256 校验。",
+  meta: "XINMO 7.0 启动器 · V7.0.7 · Windows 10 / 11 · 64 位 · 安装包 / 便携 ZIP",
+  note: "五条通道：GitHub 安装包 / GitHub 便携 ZIP（免安装）/ 国内加速镜像（第三方 ghproxy.net）/ 夸克网盘 / 迅雷网盘（提取码 d8yh）。安装包 Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe：939,680,792 字节，SHA256 9B284DD3…36AD88；便携 ZIP（1,039,510,754 字节；SHA256 0D62C732…2984F8）；下载后可用 SHA256 校验。",
 
   channels: [
     /* ---------- 1｜GitHub 安装包（官方渠道，不要改成腾讯云 / CloudBase 地址） ---------- */
@@ -22,9 +22,9 @@ window.XM_DL_CONFIG = {
       name: "GitHub 安装包",
       sub: "GitHub Releases 资产直链 · 官方渠道",
       tag: "官方直链 · 推荐",
-      desc: "从 GitHub Releases 直接下载 Windows 安装包 Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe（939,650,600 字节；SHA256 6FEDEF56…0E81B4）。",
+      desc: "从 GitHub Releases 直接下载 Windows 安装包 Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe（939,680,792 字节；SHA256 9B284DD3…36AD88）。",
       cta: "下载安装包",
-      url: "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe"
+      url: "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe"
     },
 
     /* ---------- 2｜GitHub 便携 ZIP（免安装；R7 重打替换后资产，直链已写入） ---------- */
@@ -34,9 +34,9 @@ window.XM_DL_CONFIG = {
       name: "GitHub 便携 ZIP",
       sub: "免安装 · 解压即用",
       tag: "免安装 · 便携",
-      desc: "GitHub Releases 便携版压缩包 Xinmo70-VODKA-rc3-HAN-Portable-7.0.6.zip（1,039,480,132 字节；SHA256 F715262C…C4BABB）：免安装，解压到任意目录即用，适合不方便运行 exe 安装包的 Windows 环境。",
+      desc: "GitHub Releases 便携版压缩包 Xinmo70-VODKA-rc3-HAN-Portable-7.0.7.zip（1,039,510,754 字节；SHA256 0D62C732…2984F8）：免安装，解压到任意目录即用，适合不方便运行 exe 安装包的 Windows 环境。",
       cta: "下载便携 ZIP",
-      url: "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Portable-7.0.6.zip"
+      url: "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Portable-7.0.7.zip"
     },
 
     /* ---------- 3｜国内加速镜像（第三方 ghproxy.net；只 302 跳转到 GitHub 官方签名资产地址，不改内容，不经过腾讯云） ---------- */
@@ -48,8 +48,8 @@ window.XM_DL_CONFIG = {
       tag: "国内加速 · 第三方",
       desc: "通过第三方 GitHub 加速节点 ghproxy.net 下载官方 Release 资产（只做 302 跳转到 GitHub 签名直链，文件内容不变；若节点失效请改用 GitHub 直链或网盘）。安装包与便携 ZIP 均可下载。",
       links: [
-        { label: "下载安装包", url: "https://ghproxy.net/https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe" },
-        { label: "下载便携 ZIP", url: "https://ghproxy.net/https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Portable-7.0.6.zip" }
+        { label: "下载安装包", url: "https://ghproxy.net/https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe" },
+        { label: "下载便携 ZIP", url: "https://ghproxy.net/https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Portable-7.0.7.zip" }
       ]
     },
 
