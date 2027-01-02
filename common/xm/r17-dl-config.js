@@ -11,7 +11,7 @@ window.XM_DL_CONFIG = {
   kicker: "DOWNLOAD · 选择下载方式",
   title: "选择下载方式",
   meta: "XINMO 7.1 启动器 · V7.1 · Windows 10 / 11 · 64 位 · 安装包 / 便携 ZIP",
-  note: "五条通道：魔搭安装包（ModelScope 直链）/ GitHub 便携 ZIP（免安装，旧版 7.0.7）/ 国内加速镜像（第三方 ghproxy.net，仅缓存 GitHub 旧版 7.0.7 资产）/ 夸克网盘 / 迅雷网盘（提取码 d8yh）。安装包 XINMO-7.1-DualEngine-Setup.exe：2,933,659,440 字节，SHA256 F0F07EFE…253464。旧版 7.0.7 用户请先在应用内更新安装 7.0.7.2 过渡补丁，再检查升级到 7.1；也可以直接从本页魔搭直链下载 7.1 完整安装包，运行后覆盖安装，存档与个人配置不会被安装包覆盖。",
+  note: "五条通道：魔搭安装包（ModelScope 直链）/ 魔搭便携 ZIP（7.1 免安装解压即用）/ 国内加速镜像（第三方 ghproxy.net，仅缓存 GitHub 旧版 7.0.7 资产）/ 夸克网盘 / 迅雷网盘（提取码 d8yh）。安装包 XINMO-7.1-DualEngine-Setup.exe：2,933,659,440 字节，SHA256 F0F07EFE…253464；便携版 XINMO-7.1-DualEngine-Portable.zip：3,006,182,274 字节，SHA256 D2BC74E4…10B3B077。旧版 7.0.7 用户可直接应用内检查更新（自动先装 7.0.7.2 补丁再升 7.1）；也可以直接从本页下载 7.1 完整安装包覆盖安装，存档与个人配置不会被覆盖。",
 
   channels: [
     /* ---------- 1｜魔搭安装包（ModelScope 公开数据集直链 · 官方渠道） ---------- */
@@ -26,16 +26,16 @@ window.XM_DL_CONFIG = {
       url: "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/XINMO-7.1-DualEngine-Setup.exe"
     },
 
-    /* ---------- 2｜GitHub 便携 ZIP（免安装；ModelScope 暂未提供双引擎便携包，保留 GitHub 旧版 7.0.7 入口） ---------- */
+    /* ---------- 2｜魔搭便携 ZIP（7.1 双引擎免安装版 · ModelScope 公开数据集直链） ---------- */
     {
       id: "github-zip",
       icon: "zip",
-      name: "GitHub 便携 ZIP",
-      sub: "免安装 · 解压即用（旧版 7.0.7）",
+      name: "魔搭便携 ZIP",
+      sub: "免安装 · 解压即用（7.1 双引擎完整版）",
       tag: "免安装 · 便携",
-      desc: "GitHub Releases 便携版压缩包 Xinmo70-VODKA-rc3-HAN-Portable-7.0.7.zip（1,039,510,754 字节；SHA256 0D62C732…2984F8）：免安装，解压到任意目录即用。该包为旧版 7.0.7，双引擎 7.1 便携包暂未提供。",
+      desc: "魔搭 ModelScope 公开数据集直链下载 7.1 双引擎便携版压缩包 XINMO-7.1-DualEngine-Portable.zip（3,006,182,274 字节 / 2.80 GB；SHA256 D2BC74E4…10B3B077）：免安装，解压到任意目录直接运行 XINMO 7.1.exe 即用。",
       cta: "下载便携 ZIP",
-      url: "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Portable-7.0.7.zip"
+      url: "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/XINMO-7.1-DualEngine-Portable.zip"
     },
 
     /* ---------- 3｜国内加速镜像（第三方 ghproxy.net；只 302 跳转到 GitHub 旧版资产地址，不改内容） ---------- */
